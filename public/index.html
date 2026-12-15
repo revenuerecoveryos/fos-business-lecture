@@ -1,0 +1,49 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-h4SdKRTK/knas5RT7+K4TxGa56d3R7spI4ykFdLKD0Y='; style-src 'sha256-L0I2TByBKVO7e6blKGQLo4mN1L4fdIPE86wyJ95qXkY='; connect-src https://zqdtyixpezjofhuiaeaq.supabase.co; form-action 'none'; base-uri 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070e10"><title>FOS Business · Lecture privée</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f5fbfb;background:radial-gradient(ellipse at top left,#103436,transparent 55%),#070e10;min-height:100vh;font:16px/1.5 system-ui;overflow-wrap:anywhere;color-scheme:dark}main{max-width:670px;margin:auto;padding:24px 18px 50px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}strong{font-size:29px;letter-spacing:-1px}b,h1{color:#ffdc9b}small,footer,p{color:#bdd1d2}small,footer{font-size:14px}h1{font-size:clamp(26px,6vw,36px);line-height:1.16;margin:32px 0 12px;letter-spacing:-1px}h2{font-size:21px;margin:12px 0}article,details{background:#101d20;border:1px solid #38585c;border-radius:20px;padding:18px;margin:12px 0}button,input{font:inherit;width:100%;border-radius:14px;padding:12px;min-height:48px;color:inherit;background:#091417;border:1px solid #5b8385;margin:6px 0 12px}button{background:#123338;border-color:#509e9e;color:#a6fbf3;cursor:pointer;font-weight:650}button:disabled{opacity:.55}button.on{color:#072224;background:#88eee3}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ffd585}summary{cursor:pointer;font-weight:650;min-height:32px}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}nav button{font-size:14px;padding:9px 2px}.row button{width:auto;font-size:14px;margin:4px 0}p{white-space:pre-wrap;margin:8px 0 14px}#msg{color:#ffdc9b}#msg:empty{margin:0}footer{margin-top:24px;border-top:1px solid #325054;padding-top:12px}em{font-style:normal;color:#98f1e7}label{display:block;margin-top:12px}[hidden]{display:none!important}
+</style><main hidden><header><strong>FOS<b>✦</b></strong><small>BUSINESS · ESSAI 02</small></header>
+<section id="login"><h1>Mon espace privé</h1><p>Retrouve tes missions, tes ventes et tes échanges en lecture seule.</p>
+<article><label for="email">Adresse e-mail de connexion FOS</label><input id="email" type="email" autocomplete="email" required placeholder="Ton adresse professionnelle">
+<button id="send" class="on">Recevoir un code par e-mail</button>
+<small>Seul ce bouton demande un e-mail à Supabase. Aucun compte ne sera créé.</small>
+<label for="code">Code reçu par e-mail</label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Code à usage unique">
+<button id="enter">Ouvrir mon espace</button></article>
+<small>Si le message contient seulement un lien, ne le colle pas ici. Cette version nécessite un code numérique.</small></section>
+<p role="status" id="msg"></p>
+<section hidden id="home"><h1>Mon tableau de bord</h1><div class="row"><button id="refresh">Actualiser</button><button id="close">Fermer la session</button></div>
+<nav><button id="tasks">Missions</button><button id="sales">Ventes</button><button id="chat">Échanges</button></nav>
+<section id="view"></section></section>
+<footer>FOS Business · Lecture privée<br>La session reste en mémoire dans cet onglet. Ferme-la avant de quitter.</footer></main>
+<script>
+'use strict';
+if(window.self!==window.top){document.body.replaceChildren();throw Error('Cadre interdit')}
+const $=id=>document.getElementById(id), base='https://zqdtyixpezjofhuiaeaq.supabase.co',pub='sb_publishable_EUG_DuwCttK8ykD4Ja8DqA_HS3uKlcf';
+let access='',epoch=0,timer,tab='tasks',work,waiting=false,cool=0;
+function say(t){$('msg').textContent=t}
+function node(parent,tag,value){let n=document.createElement(tag);n.textContent=value??'';parent.append(n);return n}
+function stamp(t){return t&&Number.isFinite(Date.parse(t))?new Date(t).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'date inconnue'}
+function clearAll(t=''){epoch++;clearTimeout(timer);access='';work=null;$('view').replaceChildren();$('home').hidden=true;$('login').hidden=false;$('email').value='';$('code').value='';say(t);busy(false)}
+function busy(b){waiting=b;for(let i of ['enter','email','send','refresh','tasks','sales','chat'])$(i).disabled=b||(i==='send'&&Date.now()<cool)}
+async function post(path,body,token=''){
+const headers={apikey:pub,'Content-Type':'application/json'};if(token)headers.Authorization='Bearer '+token;
+const r=await fetch(base+path,{method:'POST',headers,body:JSON.stringify(body),credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(15000)});
+if(!r.ok)throw Error(String(r.status));return r.json()}
+function rpc(name,data={}){return post('/rest/v1/rpc/fos_owner_'+name+'_v1',data,access)}
+$('send').onclick=async()=>{if(waiting||Date.now()<cool||!$('email').reportValidity())return;
+const id=epoch;busy(true);say('Demande en cours…');try{await post('/auth/v1/otp',{email:$('email').value.trim(),create_user:false});if(epoch!==id)return;cool=Date.now()+60000;setTimeout(()=>busy(waiting),60500);say('Si ton adresse est autorisée, vérifie tes e-mails et saisis le code ici.');$('code').focus()}catch(e){if(epoch===id)say(e.message==='429'?'Trop de demandes. Patiente avant de réessayer.':'Envoi non confirmé. Vérifie ta boîte avant toute nouvelle demande.')}finally{if(epoch===id)busy(false)}};
+$('enter').onclick=async()=>{if(waiting||!$('email').reportValidity())return;const token=$('code').value.trim();if(!/^[0-9]{6,10}$/.test(token))return say('Entre le code numérique reçu.');$('code').value='';let id=++epoch;busy(true);say('Vérification…');try{const auth=await post('/auth/v1/verify',{email:$('email').value.trim(),token,type:'email'});if(epoch!==id)return;if(!auth.access_token||!(auth.expires_in>0))throw Error();access=auth.access_token;timer=setTimeout(()=>clearAll('Session terminée.'),Math.min(1800,auth.expires_in)*1000);await show('tasks')}catch(e){if(epoch===id){busy(false);say('Connexion non confirmée. Vérifie ton adresse et la validité du code.')}}};
+const view=$('view');
+function draw(items){$('list').replaceChildren();for(const x of items){const d=node($('list'),'details');node(d,'summary',x.title);node(d,'em',(x.ownerActionRequired?'Ton action est demandée · ':'')+(x.state==='A_QUALIFIER'?'À qualifier':x.state)+' · '+x.proof);node(d,'p',x.nextAction||'Prochaine étape non renseignée');node(d,'small','Mise à jour · '+stamp(x.updatedAt))}}
+async function show(t,before=null){
+let id=++epoch;busy(true);tab=t;say('Lecture en cours…');view.replaceChildren();
+try{
+if(t==='tasks'){let r=await rpc('business_work');if(epoch!==id)return;if(r.scope!=='OWNER_FOS_BUSINESS_WORK_ONLY'||!Array.isArray(r.items))throw Error();
+work=r.items;const mine=work.filter(x=>x.ownerActionRequired===true);node(view,'h2',mine.length?mine.length+' à traiter de ton côté':'Aucune action signalée pour toi');node(view,'small',work.length+' missions hors archives · lu le '+stamp(r.retrievedAt));const filter=node(view,'input');filter.placeholder='Rechercher une mission';filter.setAttribute('aria-label',filter.placeholder);node(view,'div').id='list';work.sort((a,b)=>Number(b.ownerActionRequired)-Number(a.ownerActionRequired));draw(work);filter.oninput=()=>draw(work.filter(x=>(x.title+' '+x.nextAction).toLowerCase().includes(filter.value.toLowerCase())))}
+if(t==='sales'){let r=await rpc('commerce_evidence');if(epoch!==id)return;if(r.scope!=='INTERNAL_LEDGER_ONLY')throw Error();node(view,'h2','Commandes réelles');node(view,'small','Registre interne · '+stamp(r.observedAt));for(const [k,l] of [['livePaidOrders','Commandes payées'],['liveDelivered','Livraisons'],['livePaidWebhookSessions','Sessions de paiement confirmées']]){let a=node(view,'article');node(a,'strong',Number.isInteger(r[k])?r[k]:'—');node(a,'p',l)}node(view,'p','Tests exclus. Ces nombres ne donnent ni le bénéfice ni le solde bancaire.')}
+if(t==='chat'){let r=await rpc('ai_archive_page',{p_before_key:before});if(epoch!==id)return;if(r.scope!=='OWNER_FOS_CHAT_ONLY'||!Array.isArray(r.messages))throw Error();node(view,'h2','Mes échanges');if(!r.messages.length)node(view,'p','Aucun échange sur cette page.');for(let x of r.messages.reverse()){let d=node(view,'details');node(d,'summary',x.prompt||'Demande');node(d,'small',stamp(x.createdAt));node(d,'p',x.answer||'Réponse non disponible')}if(r.nextBeforeKey)node(view,'button','Échanges précédents').onclick=()=>{show('chat',r.nextBeforeKey);window.scrollTo(0,0)}}
+$('login').hidden=true;$('email').value='';$('home').hidden=false;for(let k of ['tasks','sales','chat']){$(k).className=k===t?'on':'';$(k).setAttribute('aria-pressed',String(k===t))}say('')
+}catch(e){if(epoch!==id)return;if(!work||['401','403'].includes(e.message))clearAll('Lecture propriétaire non confirmée. Espace fermé.');else{view.replaceChildren();say('Lecture indisponible. Actualise pour réessayer.')}}finally{if(epoch===id)busy(false)}}
+for(let k of ['tasks','sales','chat'])$(k).onclick=()=>show(k);
+$('refresh').onclick=()=>show(tab);$('close').onclick=()=>clearAll('Session fermée sur cette page.');window.addEventListener('pagehide',()=>clearAll());
+document.querySelector('main').hidden=false;
+</script></html>
