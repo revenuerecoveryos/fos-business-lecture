@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; img-src 'self'; script-src 'sha256-a8P8pebsCj+fSsYwZVFB7O5JHnQNhMIL2IwhK+6DnT8='; style-src 'sha256-Tfarrva6rKwB3pHTV7MNCHicXqdZIEswEuxzfVwnoMk='; connect-src https://zqdtyixpezjofhuiaeaq.supabase.co; form-action 'none'; base-uri 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070e10"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" sizes="32x32" href="/fos32.png"><link rel="apple-touch-icon" href="/fos192.png"><title>FOS Business · Pilotage</title>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; img-src 'self'; script-src 'sha256-mYDwbVhUXw/8PNmNImQfUVNvPpYk3KWD/adImjRO+vc='; style-src 'sha256-pTm7nOwLsGNGAlCqEOXkgudsh8LaiRA/Za2rwAqMEBQ='; connect-src https://zqdtyixpezjofhuiaeaq.supabase.co; form-action 'none'; base-uri 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070e10"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" sizes="32x32" href="/fos32.png"><link rel="apple-touch-icon" href="/fos192.png"><title>FOS Business · Pilotage</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#f5fbfb;background:radial-gradient(ellipse at top left,#103436,transparent 55%),#070e10;min-height:100vh;font:16px/1.5 system-ui;overflow-wrap:anywhere;color-scheme:dark}main{max-width:670px;margin:auto;padding:24px 18px 50px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}strong{font-size:29px;letter-spacing:-1px}b,h1{color:#ffdc9b}small,footer,p{color:#bdd1d2}small,footer{font-size:14px}h1{font-size:clamp(26px,6vw,36px);line-height:1.16;margin:32px 0 12px;letter-spacing:-1px}h2{font-size:21px;margin:12px 0}article,details{background:#101d20;border:1px solid #38585c;border-radius:20px;padding:18px;margin:12px 0}button,input{font:inherit;width:100%;border-radius:14px;padding:12px;min-height:48px;color:inherit;background:#091417;border:1px solid #5b8385;margin:6px 0 12px}button{background:#123338;border-color:#509e9e;color:#a6fbf3;cursor:pointer;font-weight:650}button:disabled{opacity:.55}button.on{color:#072224;background:#88eee3}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ffd585}summary{cursor:pointer;font-weight:650;min-height:32px}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}nav button{font-size:14px;padding:9px 2px}.row button{width:auto;font-size:14px;margin:4px 0}p{white-space:pre-wrap;margin:8px 0 14px}#msg{color:#ffdc9b}#msg:empty{margin:0}footer{margin-top:24px;border-top:1px solid #325054;padding-top:12px}em{font-style:normal;color:#98f1e7}label{display:block;margin-top:12px}[hidden]{display:none!important}
 
@@ -73,15 +73,42 @@ label.opt{display:flex;align-items:center;gap:12px;margin:12px 0}#keep20{min-hei
 #view .cap10 h2{color:var(--ink)}#view .cap10 .grid10 small{color:var(--muted)}
 #view .chips button.on,button.on{border:1px solid transparent}button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--glow)}
 #home .row h1{font-size:26px}#msg{scroll-margin:20px}#login #quick .on{background:linear-gradient(115deg,#abf5e5,#94dce7)}
-</style><main hidden><header><strong><img alt="" width="42" height="42" src="/fos192.png"> FOS</strong><small>BUSINESS · PILOTAGE 20</small><button id="switch20" aria-label="Changer de thème">Aurore</button></header><div id="sky20"><h1>Mon espace<br><b>FOS Business</b></h1></div><p role="status" id="msg"></p>
-<section id="login"><h1>Bienvenue</h1><article id="quick" hidden><button class="on" id="unlock">Déverrouiller FOS</button><small>Ou utilise ton code e-mail ci-dessous.</small></article>
+body:not(.dawn){--base:#040607;--tile:#101617;--edge:#425455;--ink:#f7f8f6;--glow:#68efe8;--gold:#ffda99;--fill:#0a1012;--wash:#091113;--muted:#bdc9ca;background:#040607}
+main{padding:16px 14px calc(118px + env(safe-area-inset-bottom))}header{margin:0 0 18px}header strong{display:flex;align-items:center;font-size:30px;letter-spacing:-1.6px}header strong span{color:var(--gold);font-size:23px}header small{color:var(--glow);font-size:11px;letter-spacing:1.6px}#switch20,#lock06{font-size:13px;border-radius:28px;color:var(--gold);padding:7px 12px}
+#sky20{display:none}body #login h1,body #home .row h1,#view .cap10 h2{font:720 29px/1.2 system-ui;letter-spacing:-1px;margin:6px 0}#home h1 span,#login h1 span{color:var(--gold)}
+body:not(.dawn) button.on,body:not(.dawn) #use05,body:not(.dawn) #view .chips button.on{background:linear-gradient(120deg,#a4fff3,#50d9d3);color:#051d21}
+#home nav{position:fixed;inset:auto 0 0;max-width:692px;margin:0 auto;padding:5px 4px calc(6px + env(safe-area-inset-bottom));border:1px solid var(--edge);border-bottom:0;border-radius:22px 22px 0 0;box-shadow:0 -6px 30px #0005}
+#home nav button{margin:0;background:transparent;border:0;padding:4px 1px;color:var(--muted);font-size:12px}
+#home nav button.on{color:var(--glow);background:var(--tile);box-shadow:inset 0 -2px var(--glow)}
+#home nav button:before{content:'';display:block;margin:auto;width:36px;height:34px;background:center/contain no-repeat;filter:grayscale(1)}
+#home nav button.on:before{filter:none}#home nav #talk:before{background-image:url(/i3.svg)}#home nav #tasks:before{background-image:url(/i0.svg)}#home nav #sales:before{background-image:url(/i4.svg)}#home nav #chat:before{background-image:url(/i5.svg)}
+#view .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+#view .pair button,#view .voice,body:not(.dawn) #login article{border:1.6px solid transparent;border-radius:24px;background:linear-gradient(130deg,#1b2426,#0f1315 55%,#080a0b) padding-box,linear-gradient(136deg,#5a6364,#e0e7e5,#363b40,#919998,#393d40) border-box;color:#fff;box-shadow:inset 0 0 0 2px #ffffff0a}
+#view .pair button{position:relative;text-align:left;margin:0;padding:15px 12px 0;font-weight:700;line-height:1.23;font-size:clamp(16px,4.7vw,22px);letter-spacing:-.6px;min-width:0}
+#view .pair button:before{content:'';display:block;width:43px;height:43px;background:url(/i0.svg) center/contain;filter:drop-shadow(0 0 7px #00e9eb55);margin:0 0 12px}
+#view .pair button+button:before{background-image:url(/i1.svg);filter:drop-shadow(0 0 7px #ff5daa55)}
+#view .pair button:after{content:'';display:block;height:86px;background:url(/equilibre.svg) center/contain no-repeat;margin:4px 0}
+#view .pair button+button:after{background-image:url(/essor.svg)}
+#view .pair small{display:block;color:#cad2d4;font:14px/1.35 system-ui;letter-spacing:0;margin-top:5px}
+#view .pair em{position:absolute;right:15px;top:17px;font:26px/1.3 system-ui;color:#eee}
+#view .voice{padding:16px;margin:14px 0}#view .voice h2{margin:0;display:flex;align-items:center;gap:12px;font-size:21px;letter-spacing:-.6px}#view .voice h2:before{content:'';width:42px;height:42px;background:url(/i2.svg) center/contain;flex-shrink:0}
+#view .voice h2+ p{margin:10px 0;color:#cad2d4;font-size:14px}
+#view .voice h2+p:after{content:'';display:block;height:46px;background:url(/onde.svg) center/100% 100% no-repeat;margin:5px -16px}
+#view .next22{display:block;color:var(--ink);background:var(--tile);padding:12px 15px;text-align:left;line-height:1.35;font-size:16px;margin:0;border-left:3px solid var(--glow)}#view .next22 small{display:block;color:var(--glow);text-transform:uppercase;letter-spacing:1.6px;font-size:11px;margin:0 0 4px}
+#view .cap10 h2{font-size:23px}#view article,#view details{scroll-margin:20px}html{scroll-padding-bottom:104px}
+body.dawn #view .voice,body.dawn #view .pair button{background:#fffaf6;color:#241d2c;border-color:#967985}body.dawn #view .voice h2+p,body.dawn #view .pair small,body.dawn #view .pair em{color:#544558}
+@media(max-width:365px){#view .pair{gap:7px}#view .pair button{padding:11px 8px 0}main{padding-inline:10px}#view .pair small{font-size:12px}#home nav button{font-size:11px}}
+#phone22{margin:0 0 0 auto;width:auto;min-height:44px;border-radius:28px;padding:7px 12px;font-size:13px}#home #device20:not([open]){display:none}#home #refresh{margin:0;background:transparent;border:0;text-align:left;font-size:14px;padding:4px 0;min-height:44px}#view .pair{margin-top:5px}
+@media(max-width:365px){body #home .row h1{font-size:21px}#lock06,#phone22{padding-inline:8px}}
+</style><main hidden><header><strong>FOS<span>✦</span></strong><small>BUSINESS · 22</small><button id="switch20" aria-label="Changer de thème">Clair</button></header><div id="sky20"><h1>Mon espace<br><b>FOS Business</b></h1></div><p role="status" id="msg"></p>
+<section id="login"><h1>Bienvenue <span>✦</span></h1><article id="quick" hidden><button class="on" id="unlock">Déverrouiller FOS</button><small>Ou utilise ton code e-mail ci-dessous.</small></article>
 <article><label for="email">Mon adresse professionnelle</label><input id="email" type="email" autocomplete="email" required placeholder="nom@exemple.fr">
 <button id="send" class="on">Recevoir un code par e-mail</button>
 <small>Un seul envoi à la fois. Aucun compte créé.</small>
 <label for="code">Mon code à usage unique</label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Saisis ton code">
 <button id="enter">Ouvrir mon espace</button></article>
 <details><summary>Je ne reçois pas mon code</summary><p>Vérifie l’adresse et les indésirables. Si le service refuse l’envoi, aucun code n’est parti pour cette tentative. Ne multiplie pas les demandes. Utilise le déverrouillage rapide s’il est disponible ou une session encore ouverte.</p><p>Si tu as déjà reçu un code encore valide et inutilisé, saisis-le directement. Ne colle pas de lien ici.</p></details><details><summary>Nouveau téléphone ou appareil perdu ?</summary><p>Garde cette adresse dans tes favoris synchronisés.</p><p class="now">https://fos-business-lecture.onrender.com/</p><p>Sur ton nouveau téléphone, ouvre cette adresse et installe FOS. Depuis son icône, indique la même adresse professionnelle puis demande un code. Tes dossiers enregistrés sont reliés à ton compte. Les brouillons locaux et le déverrouillage rapide ne sont pas transférés.</p><p>En cas de perte, protège ta messagerie et verrouille l’ancien téléphone à distance. Depuis un appareil sûr, connecte-toi puis choisis Mon téléphone et mes accès → Couper les autres sessions. Les accès déjà délivrés restent valides jusqu’à expiration.</p><small>Sans accès à la messagerie, récupère-la d’abord auprès de ton fournisseur. Ne communique jamais ton code.</small></details></section>
-<section hidden id="home"><div class="row"><h1>Mon pilotage</h1><button id="lock06">Verrouiller</button></div><button id="access20">Configurer mon accès rapide</button><details id="device20"><summary>Mon téléphone et mes accès</summary><label class="opt"><input id="keep20" type="checkbox">Reprendre après actualisation</label><small>Sur mon appareil privé uniquement. Autoriser cet onglet à conserver temporairement mon accès lors d’un rechargement. FOS le reprend sous 60 secondes, sans prolonger les 30 minutes. Toute personne contrôlant cet onglet peut accéder à ma session. Verrouiller avant de quitter.</small><hr><small id="hint06"></small><button id="remember" hidden>Activer le déverrouillage pour 7 jours</button><button id="forget" hidden>Oublier cet appareil</button><p>Téléphone perdu ? Sécurise ta messagerie et verrouille l’appareil à distance. Depuis un appareil sûr, coupe les autres sessions.</p><button id="others">Couper les autres sessions</button><button id="close">Fermer la session</button><small>Fermer la session efface aussi l’ouverture rapide sur ce navigateur.</small></details><button id="refresh">↻  Actualiser sans me déconnecter</button>
+<section hidden id="home"><div class="row"><h1>Bonjour <span>✦</span></h1><button id="phone22" aria-label="Mon téléphone et mes accès" aria-controls="device20">Accès</button><button id="lock06">Verrouiller</button></div><button id="access20">Configurer mon accès rapide</button><details id="device20"><summary>Mon téléphone et mes accès</summary><label class="opt"><input id="keep20" type="checkbox">Reprendre après actualisation</label><small>Sur mon appareil privé uniquement. Autoriser cet onglet à conserver temporairement mon accès lors d’un rechargement. FOS le reprend sous 60 secondes, sans prolonger les 30 minutes. Toute personne contrôlant cet onglet peut accéder à ma session. Verrouiller avant de quitter.</small><hr><small id="hint06"></small><button id="remember" hidden>Activer le déverrouillage pour 7 jours</button><button id="forget" hidden>Oublier cet appareil</button><p>Téléphone perdu ? Sécurise ta messagerie et verrouille l’appareil à distance. Depuis un appareil sûr, coupe les autres sessions.</p><button id="others">Couper les autres sessions</button><button id="close">Fermer la session</button><small>Fermer la session efface aussi l’ouverture rapide sur ce navigateur.</small></details><button id="refresh">↻  Actualiser sans me déconnecter</button>
 <nav><button id="talk">Accueil</button><button id="tasks">Missions</button><button id="sales">Ventes</button><button id="chat">Archives</button></nav>
 <section id="view"></section></section>
 <aside id="installBox"><button hidden id="install">Installer FOS sur mon téléphone</button><details><summary>Ajouter FOS à mon écran d’accueil</summary><p>Dans le menu ⋮, ouvre cette page dans ton navigateur habituel si nécessaire. Choisis « Installer » si ce choix est proposé, plutôt que « Créer un raccourci ». Ouvre ensuite l’icône FOS avant de te connecter.</p></details></aside><footer>FOS Business · Accès privé<br>Verrouillage après 30 min maximum ou au retour après une minute en arrière-plan. Le code e-mail reste disponible.</footer></main>
@@ -310,7 +337,7 @@ function simulator10(where){
 }
 function focus10(r){
  const {title,body,mine,checks,missing,channels,top,blocks,facts,b,p}=tri10(r)
- const hero=node(view,'article');hero.className='cap10'
+ const hero=node(view,'article');hero.className='cap10';hero.id='priorite22';hero.tabIndex=-1
  node(hero,'small',mine.length?'MES DÉCISIONS':'MA PRIORITÉ').className='flag10'
  node(hero,'h2',title);node(hero,'p',String(body||'Suite à préciser.').split('Historique conservé')[0].slice(0,320))
  const grid=node(hero,'div');grid.className='grid10'
@@ -319,7 +346,7 @@ function focus10(r){
  node(hero,'small','Contrôle automatique · '+stamp(p.at)+' · '+r.items.length+' missions hors archives')
  const tools=node(hero,'div');tools.className='actions'
  action(tools,'Voir les missions',()=>show('tasks'),'on')
- action(tools,'Écrire à FOS',()=>{$('question04').focus();$('question04').scrollIntoView?.({block:'center'})})
+ action(tools,'Écrire à FOS',()=>{if(!$('question04'))return;$('question04').focus();$('question04').scrollIntoView?.({block:'center'})})
  const d=detail(view,'Découverte et qualité')
  node(d,'small','Analyse locale à chaque lecture · bilan du '+stamp(b?.checked))
  if(!b)node(d,'p','Bilan indisponible. Les données commerciales restent à vérifier.')
@@ -340,11 +367,17 @@ function focus10(r){
 }
 
 function talk(r){
- focus10(r);
+ const {title,mine,blocks}=tri10(r)
+ const pair=node(view,'div');pair.className='pair'
+ for(const [name,caption,target] of [['Mes priorités',mine.length?mine.length+' à décider':r.items.length+' missions','tasks'],['Mon argent','Ventes et suivi','sales']]){
+ const card=action(pair,name,()=>show(target));node(card,'small',caption);node(card,'em','›').setAttribute('aria-hidden','true')}
+ const tip=action(view,'',()=>{const el=$('priorite22');el?.scrollIntoView?.({block:'start'});el?.focus?.()},'next22')
+ node(tip,'small',mine.length?'À décider':'À regarder en premier');node(tip,'span',title==='Éclaircir le blocage'&&blocks[0]?.action?String(blocks[0].action).slice(0,150):title)
+ 
  const data=Array.isArray(r.fil)?r.fil:null;
- if(!data){node(view,'p','Conversation indisponible. Aucun envoi effectué.');return}
- const a=node(view,'article');node(a,'h2','Parler à FOS');node(a,'p','Priorités, ventes et marges · réponses calculées à partir de tes registres.');
- const input=node(a,'textarea');input.id='question04';input.maxLength=1100;input.rows=4;input.placeholder='Que faut-il vérifier pour vendre davantage ?';input.setAttribute('aria-label','Ta demande professionnelle');
+ if(!data){focus10(r);node(view,'p','Conversation indisponible. Aucun envoi effectué.');return}
+ const a=node(view,'article');a.className='voice';node(a,'h2','Conversation FOS');node(a,'p','On avance sur quoi aujourd’hui ?');
+ const input=node(a,'textarea');input.id='question04';input.maxLength=1100;input.rows=2;input.placeholder='Que faut-il vérifier pour vendre davantage ?';input.setAttribute('aria-label','Ta demande professionnelle');
  if(pending&&data.some(v=>v.key===pending.key)){highlight=pending.key;draft='';pending=null}
  input.value=draft;input.oninput=()=>{draft=input.value};
  const examples=document.createElement('div');examples.className='chips';
@@ -363,6 +396,7 @@ function talk(r){
  action(a,'Rétablir le texte sans renvoyer',()=>{input.value=draft=pending.msg;input.oninput();input.focus()});
  action(a,'Abandonner la tentative locale',()=>{pending=null;draft='';talkReset()})}
  function talkReset(){view.replaceChildren();talk(r)}
+ focus10(r);
  const rows=data.filter(x=>x.kind!=='bilan'),b=data.find(x=>x.kind==='bilan');
  const selected=rows.find(x=>x.key===highlight)||rows[0];
  function entry(x,parent,open){
@@ -534,10 +568,11 @@ $('keep20').onchange=()=>{
 }
 $('switch20').onclick=()=>{
  const light=document.body.classList.toggle('dawn')
- $('switch20').textContent=light?'Nuit':'Aurore'
+ $('switch20').textContent=light?'Nuit':'Clair'
  try{localStorage.setItem('fos.theme20',light?'dawn':'night')}catch{}
 }
 try{if(localStorage.getItem('fos.theme20')==='dawn'){document.body.classList.add('dawn');$('switch20').textContent='Nuit'}}catch{}
+$('phone22').onclick=()=>{const d=$('device20');d.open=!d.open;if(d.open)d.scrollIntoView?.({block:'start'})}
 $('access20').onclick=()=>{$('device20').open=true;$('device20').scrollIntoView({block:'start'})}
 window.addEventListener('pagehide',leave20)
 window.addEventListener('storage',e=>{if(e.key===wait20)quota20()})
