@@ -1,8 +1,21 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-h4SdKRTK/knas5RT7+K4TxGa56d3R7spI4ykFdLKD0Y='; style-src 'sha256-L0I2TByBKVO7e6blKGQLo4mN1L4fdIPE86wyJ95qXkY='; connect-src https://zqdtyixpezjofhuiaeaq.supabase.co; form-action 'none'; base-uri 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070e10"><title>FOS Business · Lecture privée</title>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+5y08vmiz2UFLcZimWFE0PAmvL3DogQc3FOewl1I1KM='; style-src 'sha256-054bkq2fqz5cH9eaxIxoZtM+OF3T0U1XU/NKNsyavqA='; connect-src https://zqdtyixpezjofhuiaeaq.supabase.co; form-action 'none'; base-uri 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070e10"><title>FOS Business · Pilotage</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#f5fbfb;background:radial-gradient(ellipse at top left,#103436,transparent 55%),#070e10;min-height:100vh;font:16px/1.5 system-ui;overflow-wrap:anywhere;color-scheme:dark}main{max-width:670px;margin:auto;padding:24px 18px 50px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}strong{font-size:29px;letter-spacing:-1px}b,h1{color:#ffdc9b}small,footer,p{color:#bdd1d2}small,footer{font-size:14px}h1{font-size:clamp(26px,6vw,36px);line-height:1.16;margin:32px 0 12px;letter-spacing:-1px}h2{font-size:21px;margin:12px 0}article,details{background:#101d20;border:1px solid #38585c;border-radius:20px;padding:18px;margin:12px 0}button,input{font:inherit;width:100%;border-radius:14px;padding:12px;min-height:48px;color:inherit;background:#091417;border:1px solid #5b8385;margin:6px 0 12px}button{background:#123338;border-color:#509e9e;color:#a6fbf3;cursor:pointer;font-weight:650}button:disabled{opacity:.55}button.on{color:#072224;background:#88eee3}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ffd585}summary{cursor:pointer;font-weight:650;min-height:32px}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}nav button{font-size:14px;padding:9px 2px}.row button{width:auto;font-size:14px;margin:4px 0}p{white-space:pre-wrap;margin:8px 0 14px}#msg{color:#ffdc9b}#msg:empty{margin:0}footer{margin-top:24px;border-top:1px solid #325054;padding-top:12px}em{font-style:normal;color:#98f1e7}label{display:block;margin-top:12px}[hidden]{display:none!important}
-</style><main hidden><header><strong>FOS<b>✦</b></strong><small>BUSINESS · ESSAI 02</small></header>
-<section id="login"><h1>Mon espace privé</h1><p>Retrouve tes missions, tes ventes et tes échanges en lecture seule.</p>
+
+#view h2{margin-top:22px}#view article:first-child{margin-top:4px;background:linear-gradient(125deg,#14383b,#0d1e23);border-color:#396467}
+#view article:first-child h2{margin:0 0 6px;font-size:19px}
+#view summary{min-height:44px}#view details p{line-height:1.55}
+#view details details{background:#091417;padding:12px;font-size:15px;margin-bottom:0}
+#view details details summary{color:#aac9cc;font-weight:500;min-height:36px}
+#view .chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+#view .chips button{font-size:14px;padding:8px 11px;width:auto;margin:0;min-height:44px}
+#view article p{margin:8px 0}#view .now{color:#fff;font-weight:550}
+#view .kicker{display:block;color:#a6fbf3;letter-spacing:1.4px;font-size:12px;text-transform:uppercase;font-weight:bold}
+#view input::placeholder{color:#adc3c5}
+#view details[open]>summary{margin-bottom:10px}
+@media(max-width:360px){main{padding:16px 12px}.row button{padding:8px}.row{gap:4px}article,details{padding:14px}}
+</style><main hidden><header><strong>FOS<b>✦</b></strong><small>BUSINESS · PILOTAGE 03</small></header>
+<section id="login"><h1>Mon espace privé</h1><p>Suis tes missions, les contrôles automatiques et tes ventes. Tes dossiers restent en lecture seule.</p>
 <article><label for="email">Adresse e-mail de connexion FOS</label><input id="email" type="email" autocomplete="email" required placeholder="Ton adresse professionnelle">
 <button id="send" class="on">Recevoir un code par e-mail</button>
 <small>Seul ce bouton demande un e-mail à Supabase. Aucun compte ne sera créé.</small>
@@ -10,7 +23,7 @@
 <button id="enter">Ouvrir mon espace</button></article>
 <small>Si le message contient seulement un lien, ne le colle pas ici. Cette version nécessite un code numérique.</small></section>
 <p role="status" id="msg"></p>
-<section hidden id="home"><h1>Mon tableau de bord</h1><div class="row"><button id="refresh">Actualiser</button><button id="close">Fermer la session</button></div>
+<section hidden id="home"><h1>Mon pilotage</h1><div class="row"><button id="refresh">Actualiser</button><button id="close">Fermer la session</button></div>
 <nav><button id="tasks">Missions</button><button id="sales">Ventes</button><button id="chat">Échanges</button></nav>
 <section id="view"></section></section>
 <footer>FOS Business · Lecture privée<br>La session reste en mémoire dans cet onglet. Ferme-la avant de quitter.</footer></main>
@@ -33,12 +46,55 @@ $('send').onclick=async()=>{if(waiting||Date.now()<cool||!$('email').reportValid
 const id=epoch;busy(true);say('Demande en cours…');try{await post('/auth/v1/otp',{email:$('email').value.trim(),create_user:false});if(epoch!==id)return;cool=Date.now()+60000;setTimeout(()=>busy(waiting),60500);say('Si ton adresse est autorisée, vérifie tes e-mails et saisis le code ici.');$('code').focus()}catch(e){if(epoch===id)say(e.message==='429'?'Trop de demandes. Patiente avant de réessayer.':'Envoi non confirmé. Vérifie ta boîte avant toute nouvelle demande.')}finally{if(epoch===id)busy(false)}};
 $('enter').onclick=async()=>{if(waiting||!$('email').reportValidity())return;const token=$('code').value.trim();if(!/^[0-9]{6,10}$/.test(token))return say('Entre le code numérique reçu.');$('code').value='';let id=++epoch;busy(true);say('Vérification…');try{const auth=await post('/auth/v1/verify',{email:$('email').value.trim(),token,type:'email'});if(epoch!==id)return;if(!auth.access_token||!(auth.expires_in>0))throw Error();access=auth.access_token;timer=setTimeout(()=>clearAll('Session terminée.'),Math.min(1800,auth.expires_in)*1000);await show('tasks')}catch(e){if(epoch===id){busy(false);say('Connexion non confirmée. Vérifie ton adresse et la validité du code.')}}};
 const view=$('view');
-function draw(items){$('list').replaceChildren();for(const x of items){const d=node($('list'),'details');node(d,'summary',x.title);node(d,'em',(x.ownerActionRequired?'Ton action est demandée · ':'')+(x.state==='A_QUALIFIER'?'À qualifier':x.state)+' · '+x.proof);node(d,'p',x.nextAction||'Prochaine étape non renseignée');node(d,'small','Mise à jour · '+stamp(x.updatedAt))}}
+
+function draw(items){
+ const list=$('list');list.replaceChildren();
+ if(!items.length)node(list,'p','Aucune mission dans cette sélection.');
+ for(const x of items){
+ const d=node(list,'details');node(d,'summary',x.title);
+ const labels={A_QUALIFIER:'À qualifier',ACTIF:'Active',DOCUMENTE:'Documentée',TESTE:'Testée',PROUVE:'Prouvée',DECLARE:'Déclarée'};
+ node(d,'em',(x.ownerActionRequired?'Ton action est demandée · ':'')+(labels[x.state]||x.state)+' · Niveau de preuve — '+(labels[x.proof]||x.proof));
+ if(x.review){
+ const v=x.review;node(d,'p',v.reason+' · '+v.owner);node(d,'small','Échéance de revue · '+stamp(v.due));
+ node(d,'p','Suite proposée').className='kicker';node(d,'p',v.step).className='now';
+ node(d,'small','Analyse du '+stamp(v.checked)+' · La revue reste ouverte.');
+ }
+ const txt=x.nextAction||'',cut=txt.indexOf('Historique conservé');
+ node(d,'p','Texte de la fiche').className='kicker';node(d,'p',(cut<0?txt:txt.slice(0,cut))||'Prochaine étape non renseignée');
+ if(cut>=0){const h=node(d,'details');node(h,'summary','Historique conservé');node(h,'p',txt.slice(cut+'Historique conservé'.length))}
+ node(d,'small','Fiche mise à jour · '+stamp(x.updatedAt))
+ }}
+function dashboard(r){
+ const a=node(view,'article'),p=r.pilot;
+ if(!p){node(a,'h2','État du moteur indisponible')}
+ else{
+ const age=Date.parse(r.retrievedAt)-Date.parse(p.at),lag=Date.parse(r.retrievedAt)-Date.parse(p.reviewRun);
+ const fresh=age>=0&&age<20*60000,reviewOK=p.reviewState==='OK'&&lag>=0&&lag<20*60000;
+ node(a,'h2',!fresh?'Contrôle à vérifier':p.paused||p.sync!=='OK'||!reviewOK?'Suivi à vérifier':'Contrôle automatique reçu');
+ node(a,'small','Dernier passage · '+stamp(p.at)+' · toutes les 15 min');
+ node(a,'p',p.done+' nouveaux résultats · '+p.steady+' inchangés · '+p.paused+' suspendus');
+ node(a,'small','Traitements internes des priorités, capacités et ventes.');
+ node(a,'p',p.seen+' obligations suivies · '+p.due+' revues échues · '+p.failures+' en échec');
+ node(a,'p',reviewOK?p.newReviews+' nouvelles analyses au dernier passage. Dernier changement le '+stamp(p.lastReview)+'.':'Analyse des revues à confirmer.');
+ if(p.match==='CONCORDANT'&&Number.isInteger(p.missing))node(a,'small',p.missing+' canaux à qualifier sur '+p.channels+'.');else node(a,'small','Mesures commerciales à vérifier.')
+ }
+ const mine=work.filter(x=>x.ownerActionRequired===true),reviews=work.filter(x=>x.review);
+ node(view,'h2',mine.length?mine.length+' missions demandent ton action':'Aucun geste demandé dans ces missions');
+ node(view,'small',work.length+' missions hors archives · lu le '+stamp(r.retrievedAt));
+ work.sort((a,b)=>Number(b.ownerActionRequired)-Number(a.ownerActionRequired)||Number(!!b.review)-Number(!!a.review));
+ const chips=node(view,'div');chips.className='chips';
+ const filter=node(view,'input');filter.value='';filter.placeholder='Rechercher une mission';filter.setAttribute('aria-label',filter.placeholder);
+ node(view,'div').id='list';let chosen=work;
+ const paint=()=>draw(chosen.filter(x=>[x.title,x.nextAction,x.review?.step].join(' ').toLowerCase().includes(filter.value.toLowerCase())));
+ const options=[['Toutes',work],['Revues',reviews],['Pour moi',mine],['À qualifier',work.filter(x=>x.state==='A_QUALIFIER')]];
+ const buttons=options.map(([label,rows])=>{const b=node(chips,'button',label+' · '+rows.length);b.onclick=()=>{chosen=rows;buttons.forEach(t=>{t.className=t===b?'on':'';t.setAttribute('aria-pressed',String(t===b))});paint()};return b});
+ filter.oninput=paint;buttons[0].onclick()
+}
 async function show(t,before=null){
 let id=++epoch;busy(true);tab=t;say('Lecture en cours…');view.replaceChildren();
 try{
 if(t==='tasks'){let r=await rpc('business_work');if(epoch!==id)return;if(r.scope!=='OWNER_FOS_BUSINESS_WORK_ONLY'||!Array.isArray(r.items))throw Error();
-work=r.items;const mine=work.filter(x=>x.ownerActionRequired===true);node(view,'h2',mine.length?mine.length+' à traiter de ton côté':'Aucune action signalée pour toi');node(view,'small',work.length+' missions hors archives · lu le '+stamp(r.retrievedAt));const filter=node(view,'input');filter.placeholder='Rechercher une mission';filter.setAttribute('aria-label',filter.placeholder);node(view,'div').id='list';work.sort((a,b)=>Number(b.ownerActionRequired)-Number(a.ownerActionRequired));draw(work);filter.oninput=()=>draw(work.filter(x=>(x.title+' '+x.nextAction).toLowerCase().includes(filter.value.toLowerCase())))}
+work=r.items;dashboard(r)}
 if(t==='sales'){let r=await rpc('commerce_evidence');if(epoch!==id)return;if(r.scope!=='INTERNAL_LEDGER_ONLY')throw Error();node(view,'h2','Commandes réelles');node(view,'small','Registre interne · '+stamp(r.observedAt));for(const [k,l] of [['livePaidOrders','Commandes payées'],['liveDelivered','Livraisons'],['livePaidWebhookSessions','Sessions de paiement confirmées']]){let a=node(view,'article');node(a,'strong',Number.isInteger(r[k])?r[k]:'—');node(a,'p',l)}node(view,'p','Tests exclus. Ces nombres ne donnent ni le bénéfice ni le solde bancaire.')}
 if(t==='chat'){let r=await rpc('ai_archive_page',{p_before_key:before});if(epoch!==id)return;if(r.scope!=='OWNER_FOS_CHAT_ONLY'||!Array.isArray(r.messages))throw Error();node(view,'h2','Mes échanges');if(!r.messages.length)node(view,'p','Aucun échange sur cette page.');for(let x of r.messages.reverse()){let d=node(view,'details');node(d,'summary',x.prompt||'Demande');node(d,'small',stamp(x.createdAt));node(d,'p',x.answer||'Réponse non disponible')}if(r.nextBeforeKey)node(view,'button','Échanges précédents').onclick=()=>{show('chat',r.nextBeforeKey);window.scrollTo(0,0)}}
 $('login').hidden=true;$('email').value='';$('home').hidden=false;for(let k of ['tasks','sales','chat']){$(k).className=k===t?'on':'';$(k).setAttribute('aria-pressed',String(k===t))}say('')
