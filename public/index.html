@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UYlZavb9uUInSDTcKK9Sxn1MAXCQUot/rwFbc9yuDaw='; style-src 'sha256-uQ0vGAzTrokD+SGq8AcFzrMpglUUAr8c1gJK8CTiLPA='; connect-src https://zqdtyixpezjofhuiaeaq.supabase.co; form-action 'none'; base-uri 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070e10"><title>FOS Business · Pilotage</title>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VPIsiuqN8JDkmuMeX0DFxZhJyY56/lqW5RKIH/z07yE='; style-src 'sha256-P/gv41HEcqYvtMrtqWuMHvLY2zPQNaguWOKvVBXGyes='; connect-src https://zqdtyixpezjofhuiaeaq.supabase.co; form-action 'none'; base-uri 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070e10"><title>FOS Business · Pilotage</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#f5fbfb;background:radial-gradient(ellipse at top left,#103436,transparent 55%),#070e10;min-height:100vh;font:16px/1.5 system-ui;overflow-wrap:anywhere;color-scheme:dark}main{max-width:670px;margin:auto;padding:24px 18px 50px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}strong{font-size:29px;letter-spacing:-1px}b,h1{color:#ffdc9b}small,footer,p{color:#bdd1d2}small,footer{font-size:14px}h1{font-size:clamp(26px,6vw,36px);line-height:1.16;margin:32px 0 12px;letter-spacing:-1px}h2{font-size:21px;margin:12px 0}article,details{background:#101d20;border:1px solid #38585c;border-radius:20px;padding:18px;margin:12px 0}button,input{font:inherit;width:100%;border-radius:14px;padding:12px;min-height:48px;color:inherit;background:#091417;border:1px solid #5b8385;margin:6px 0 12px}button{background:#123338;border-color:#509e9e;color:#a6fbf3;cursor:pointer;font-weight:650}button:disabled{opacity:.55}button.on{color:#072224;background:#88eee3}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ffd585}summary{cursor:pointer;font-weight:650;min-height:32px}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}nav button{font-size:14px;padding:9px 2px}.row button{width:auto;font-size:14px;margin:4px 0}p{white-space:pre-wrap;margin:8px 0 14px}#msg{color:#ffdc9b}#msg:empty{margin:0}footer{margin-top:24px;border-top:1px solid #325054;padding-top:12px}em{font-style:normal;color:#98f1e7}label{display:block;margin-top:12px}[hidden]{display:none!important}
 
@@ -23,7 +23,15 @@ textarea:focus-visible{outline:3px solid #ffdc9b}
 .actions{display:grid;grid-template-columns:1fr 1.25fr;gap:7px}.actions button{padding:9px 4px;font-size:15px}
 #view em{display:block;margin-top:12px}
 #view details[open] small{line-height:1.55}
-</style><main hidden><header><strong>FOS<b>✦</b></strong><small>BUSINESS · PILOTAGE 04</small></header>
+
+.assist05 small{display:block;color:#a6fbf3;line-height:1.45}
+.tools05{display:flex;gap:8px;margin-top:6px}
+.tools05 button,#undo05{font-size:14px;padding:8px;min-height:44px;margin:6px 0}
+#use05{background:#ffdc9b;color:#142222;border-color:#ffdc9b}
+textarea::placeholder{opacity:1;color:#c0dbd9}
+textarea:placeholder-shown{border-color:#65acaa}
+[hidden]{display:none!important}
+</style><main hidden><header><strong>FOS<b>✦</b></strong><small>BUSINESS · PILOTAGE 05</small></header>
 <section id="login"><h1>Mon espace privé</h1><p>Interroge tes registres et lance un suivi interne des ventes ou des priorités.</p>
 <article><label for="email">Adresse e-mail de connexion FOS</label><input id="email" type="email" autocomplete="email" required placeholder="Ton adresse professionnelle">
 <button id="send" class="on">Recevoir un code par e-mail</button>
@@ -158,22 +166,81 @@ async function submit04(kind,key){
  }catch(e){if(epoch===id)say('Réception incertaine. Utilise Actualiser pour vérifier le fil avant de réessayer.')}
  finally{if(id===epoch){busy(false);$('question04').disabled=false}}
 }
+function ideas05(data,r){
+ const options=[],add=(why,q)=>{if(!options.some(x=>x.q===q))options.push({why,q})};
+ const last=data.filter(x=>x.kind!=='bilan'&&!x.stopped).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at))[0];
+ const b=data.find(x=>x.kind==='bilan'),p=r.pilot||{},facts=b?.status==='ANALYSE'?b.result:null;
+ const mostRecent=String(last?.text||'');
+ const channels=['Pinterest','Instagram','Facebook','YouTube','TikTok'];
+ const channel=channels.find(c=>mostRecent.toLowerCase().includes(c.toLowerCase()));
+ if(work?.some(x=>x.ownerActionRequired))add('Pour toi','Quelles missions demandent mon intervention et quelle est la prochaine étape ?');
+ if(channel)add('Dernier sujet','Quelles données manquent sur '+channel+' pour comprendre les ventes ?');
+ else if(/prix|marge|rentab|coût/i.test(mostRecent))add('Dernier sujet','Quelles données de vente me manquent pour évaluer ma marge ?');
+ else if(last?.result?.channels?.length)add('Dernier sujet','Quels canaux de vente faut-il vérifier en priorité, et pourquoi ?');
+ else if(last?.result?.reviews?.length)add('Dernier sujet','Quelles revues sont en retard et quelles preuves restent à vérifier ?');
+ if(p.failures>0||facts?.blocks?.length)add('Blocage à examiner','Qu’est-ce qui bloque, qui s’en charge et quelle est la prochaine étape ?');
+ const missing=facts?.channels?.find(c=>channels.includes(c.canal)&&c.manques?.length);
+ if(missing)add('Mesures manquantes','Que manque-t-il sur '+missing.canal+' pour évaluer les ventes ?');
+ if(p.due>0)add('Revues en attente','Quelles missions sont en retard et quelles preuves faut-il actualiser ?');
+ add('Point de direction','Fais le point sur mes priorités, mes blocages et mes ventes. Que reste-t-il à faire ?');
+ add('Ventes','Sur quels canaux de vente manque-t-il des mesures fiables ?');
+ add('Priorités','Quelles sont mes priorités et les prochaines étapes pour chaque dossier ?');
+ const fresh=options.filter(x=>!data.some(v=>!v.stopped&&v.kind==='suivi'&&v.text===x.q)&&x.q!==mostRecent);
+ return fresh.length?fresh:options;
+}
+function assist05(a,input,data,r,preview){
+ const choices=ideas05(data,r);let pos=0,accepted='',composing=false,wasBlank=false;
+ const bar=node(a,'div');bar.className='assist05';
+ const hint=node(bar,'small');hint.id='hint05';hint.setAttribute('aria-live','polite');
+ input.setAttribute('aria-describedby','hint05');
+ const tools=node(bar,'div');tools.className='tools05';
+ const use=action(tools,'Utiliser',()=>apply(true));use.id='use05';
+ const next=action(tools,'Autre idée',()=>{if(!input.value&&!pending){pos=(pos+1)%choices.length;paint()}});next.id='next05';
+ const undo=action(bar,'Retirer la suggestion',()=>{if(accepted&&accepted===input.value){accepted='';input.value='';sync();input.focus()}});undo.id='undo05';
+ function paint(){
+  const blank=!input.value&&!pending,choice=choices[pos],intact=!!accepted&&accepted===input.value;
+  input.placeholder=blank?choice.q:'Ta demande professionnelle';
+  hint.textContent=blank?choice.why+' · Appuie sur Espace ou Utiliser pour reprendre la phrase.':intact?'Phrase reprise. Tu peux la modifier avant de choisir une action.':'';
+  tools.hidden=!blank;undo.hidden=!intact;bar.hidden=!blank&&!intact;
+  input.rows=blank?Math.max(4,Math.ceil(choice.q.length/23)+1):4;
+ }
+ function sync(){draft=input.value;if(input.value!==accepted)accepted='';paint();preview()}
+ function apply(focus){
+  if(waiting||pending||composing||input.disabled||input.value)return;
+  accepted=choices[pos].q;input.value=accepted;sync();if(focus)input.focus();
+  input.setSelectionRange?.(input.value.length,input.value.length)
+ }
+ input.oncompositionstart=()=>{composing=true;wasBlank=false};
+ input.oncompositionend=()=>{composing=false;sync()};
+ input.onbeforeinput=e=>{
+  wasBlank=!input.value&&!draft;
+  if(wasBlank&&e.data===' '&&e.inputType==='insertText'&&!e.isComposing&&!composing&&!pending&&!waiting&&e.cancelable){e.preventDefault();apply(false);wasBlank=false}
+ };
+ input.oninput=e=>{
+  if(!draft&&input.value===' '&&!pending&&!waiting&&!composing&&e&&!e.isComposing&&e.inputType==='insertText'&&(wasBlank||e.data===' '||e.data==null)){
+   input.value='';wasBlank=false;apply(false);return
+  }
+  wasBlank=false;sync()
+ };
+ paint();preview()
+}
+
 function talk(r){
  const data=Array.isArray(r.fil)?r.fil:null;
  if(!data){node(view,'p','Conversation indisponible. Aucun envoi effectué.');return}
- const a=node(view,'article');node(a,'h2','Parler à FOS');node(a,'p','Priorités, blocages, ventes, canaux et marges. Réponses calculées depuis les registres FOS, sans IA générative.');
+ const a=node(view,'article');node(a,'h2','Parler à FOS');node(a,'p','Priorités, ventes et marges · réponses calculées à partir de tes registres.');
  const input=node(a,'textarea');input.id='question04';input.maxLength=1100;input.rows=4;input.placeholder='Que faut-il vérifier pour vendre davantage ?';input.setAttribute('aria-label','Ta demande professionnelle');
  if(pending&&data.some(v=>v.key===pending.key)){highlight=pending.key;draft='';pending=null}
  input.value=draft;input.oninput=()=>{draft=input.value};
- const examples=node(a,'div');examples.className='chips';
- for(const [label,sample] of [['Priorités','Quelles sont les priorités et les revues en retard ?'],['Ventes','Que manque-t-il pour comprendre les ventes par canal ?'],['Marge','Simule ma marge avec prix 4,90 coût 2,00']])action(examples,label,()=>{input.value=draft=sample;input.oninput();input.focus()});
+ const examples=document.createElement('div');examples.className='chips';
+ for(const [label,sample] of [['Priorités','Quelles sont les priorités et les revues en retard ?'],['Ventes','Que manque-t-il pour comprendre les ventes par canal ?'],['Marge','Simule ma marge avec prix 4,90 coût 2,00']])action(examples,label,()=>{if(input.value||pending){say('Ton texte est conservé. Vide le champ avant de choisir un exemple.');return}input.value=draft=sample;input.oninput();input.focus()});
  const preview=node(a,'div');
  const updatePreview=()=>{preview.replaceChildren();if(/prix|marge|coût|cout|rentab/i.test(input.value)){
  const hit=input.value.replaceAll(',','.').match(/prix[ :=]+([0-9]{1,7}(?:[.][0-9]{1,2})?)[^0-9]+co[uû]t[ :=]+([0-9]{1,7}(?:[.][0-9]{1,2})?)(?:[^0-9.]|$)/i);
  if(hit){const cents=Math.round(Number(hit[1])*100)-Math.round(Number(hit[2])*100);
  node(preview,'p','Simulation · '+(cents/100).toLocaleString('fr-FR',{style:'currency',currency:'EUR'})+' par vente après le coût indiqué. Hors autres charges.')}
  }};
- input.oninput=()=>{draft=input.value;updatePreview()};updatePreview();
+ assist05(a,input,data,r,updatePreview);a.append(examples);
  const buttons=node(a,'div');buttons.className='actions';
  action(buttons,'Demander',()=>submit04('question'), 'on');action(buttons,'Suivre toutes les 15 min',()=>submit04('suivi'));
  node(a,'small','Les deux options enregistrent ta demande privée. Le suivi recalcule le diagnostic à chaque passage. Aucun envoi externe, achat ni publication. Évite les secrets et les données personnelles.');
@@ -187,8 +254,8 @@ function talk(r){
  const d=detail(parent,x.text);d.open=open;resultBox(d,x);
  links04(d,x.text);
  if(x.kind==='suivi'&&!x.stopped)action(d,'Arrêter ce suivi',()=>submit04('stop',x.key));
- action(d,'Reprendre cette demande',()=>{input.value=draft=x.text;input.oninput();input.focus();input.scrollIntoView({block:'center'})});
- action(d,'Poser une question sur ce sujet',()=>{input.value=draft=x.text.slice(0,800)+' — ';input.oninput();input.focus();input.scrollIntoView({block:'center'})});
+ action(d,'Reprendre cette demande',()=>{if(input.value||pending){say('Ton brouillon est conservé. Vide le champ avant de reprendre une autre demande.');return}input.value=draft=x.text;input.oninput();input.focus();input.scrollIntoView({block:'center'})});
+ action(d,'Poser une question sur ce sujet',()=>{if(input.value||pending){say('Ton brouillon est conservé. Vide le champ avant de reprendre une autre demande.');return}input.value=draft=x.text.slice(0,800)+' — ';input.oninput();input.focus();input.scrollIntoView({block:'center'})});
  }
  if(selected){node(view,'h2','Ton échange');entry(selected,view,true)}
  if(b){const box=node(view,'article');node(box,'h2','Bilan de direction');resultBox(box,b)}
