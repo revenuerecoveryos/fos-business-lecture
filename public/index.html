@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VPIsiuqN8JDkmuMeX0DFxZhJyY56/lqW5RKIH/z07yE='; style-src 'sha256-P/gv41HEcqYvtMrtqWuMHvLY2zPQNaguWOKvVBXGyes='; connect-src https://zqdtyixpezjofhuiaeaq.supabase.co; form-action 'none'; base-uri 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070e10"><title>FOS Business · Pilotage</title>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; img-src 'self'; script-src 'sha256-bnN88JtGvXAe394sBhnIxDzu0Fc51GO12JZ9JiVcgcs='; style-src 'sha256-tkW7A+v7GnMdJzNwetjZmQ29t6REbKJ6BqIn4AEBJ0I='; connect-src https://zqdtyixpezjofhuiaeaq.supabase.co; form-action 'none'; base-uri 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070e10"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/fos192.png"><title>FOS Business · Pilotage</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#f5fbfb;background:radial-gradient(ellipse at top left,#103436,transparent 55%),#070e10;min-height:100vh;font:16px/1.5 system-ui;overflow-wrap:anywhere;color-scheme:dark}main{max-width:670px;margin:auto;padding:24px 18px 50px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}strong{font-size:29px;letter-spacing:-1px}b,h1{color:#ffdc9b}small,footer,p{color:#bdd1d2}small,footer{font-size:14px}h1{font-size:clamp(26px,6vw,36px);line-height:1.16;margin:32px 0 12px;letter-spacing:-1px}h2{font-size:21px;margin:12px 0}article,details{background:#101d20;border:1px solid #38585c;border-radius:20px;padding:18px;margin:12px 0}button,input{font:inherit;width:100%;border-radius:14px;padding:12px;min-height:48px;color:inherit;background:#091417;border:1px solid #5b8385;margin:6px 0 12px}button{background:#123338;border-color:#509e9e;color:#a6fbf3;cursor:pointer;font-weight:650}button:disabled{opacity:.55}button.on{color:#072224;background:#88eee3}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ffd585}summary{cursor:pointer;font-weight:650;min-height:32px}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}nav button{font-size:14px;padding:9px 2px}.row button{width:auto;font-size:14px;margin:4px 0}p{white-space:pre-wrap;margin:8px 0 14px}#msg{color:#ffdc9b}#msg:empty{margin:0}footer{margin-top:24px;border-top:1px solid #325054;padding-top:12px}em{font-style:normal;color:#98f1e7}label{display:block;margin-top:12px}[hidden]{display:none!important}
 
@@ -31,19 +31,18 @@ textarea:focus-visible{outline:3px solid #ffdc9b}
 textarea::placeholder{opacity:1;color:#c0dbd9}
 textarea:placeholder-shown{border-color:#65acaa}
 [hidden]{display:none!important}
-</style><main hidden><header><strong>FOS<b>✦</b></strong><small>BUSINESS · PILOTAGE 05</small></header>
-<section id="login"><h1>Mon espace privé</h1><p>Interroge tes registres et lance un suivi interne des ventes ou des priorités.</p>
+#msg:empty{display:none}#msg:not(:empty){border-left:3px solid #85eedd;padding:8px 12px;color:#edfffc}#installBox details{padding:10px 14px;margin:15px 0;color:#9beee4}#installBox summary{font-size:15px}#lock06{margin:0 0 6px}#home>details{margin:10px 0}#home>details summary{color:#8cefe1}#quick{margin-bottom:14px}#quick button{margin-top:0}</style><main hidden><header><strong>FOS<b>✦</b></strong><small>BUSINESS · PILOTAGE 06</small></header><aside id="installBox"><button hidden id="install">Installer FOS sur mon téléphone</button><details><summary>Ajouter FOS à mon écran d’accueil</summary><p>Dans le menu ⋮, ouvre cette page dans ton navigateur habituel si nécessaire. Choisis Installer ou Ajouter à l’écran d’accueil. Ouvre ensuite l’icône FOS avant de te connecter.</p></details></aside><p role="status" id="msg"></p>
+<section id="login"><h1>Mon espace privé</h1><article id="quick" hidden><button class="on" id="unlock">Déverrouiller FOS</button><small>Ou utilise ton code e-mail ci-dessous.</small></article>
 <article><label for="email">Adresse e-mail de connexion FOS</label><input id="email" type="email" autocomplete="email" required placeholder="Ton adresse professionnelle">
 <button id="send" class="on">Recevoir un code par e-mail</button>
 <small>Seul ce bouton demande un e-mail à Supabase. Aucun compte ne sera créé.</small>
 <label for="code">Code reçu par e-mail</label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Code à usage unique">
 <button id="enter">Ouvrir mon espace</button></article>
 <small>Si le message contient seulement un lien, ne le colle pas ici. Cette version nécessite un code numérique.</small></section>
-<p role="status" id="msg"></p>
-<section hidden id="home"><h1>Mon pilotage</h1><div class="row"><button id="refresh">Actualiser</button><button id="close">Fermer la session</button></div>
+<section hidden id="home"><h1>Mon pilotage</h1><button id="lock06">Verrouiller</button><details><summary>Mon téléphone et mes accès</summary><small id="hint06"></small><button id="remember" hidden>Activer le déverrouillage pour 7 jours</button><button id="forget" hidden>Oublier cet appareil</button><p>Téléphone perdu ? Sécurise ta messagerie et verrouille l’appareil à distance. Depuis un appareil sûr, coupe les autres sessions.</p><button id="others">Couper les autres sessions</button></details><div class="row"><button id="refresh">Actualiser</button><button id="close">Fermer la session</button></div>
 <nav><button id="talk">Conversation</button><button id="tasks">Missions</button><button id="sales">Ventes</button><button id="chat">Archives</button></nav>
 <section id="view"></section></section>
-<footer>FOS Business · Accès privé<br>La session reste en mémoire dans cet onglet. Ferme-la avant de quitter.</footer></main>
+<footer>FOS Business · Accès privé<br>Verrouillage après 30 min maximum ou au retour après une minute en arrière-plan. Le code e-mail reste disponible.</footer></main>
 <script>
 'use strict';
 if(window.self!==window.top){document.body.replaceChildren();throw Error('Cadre interdit')}
@@ -52,16 +51,16 @@ let access='',epoch=0,timer,tab='tasks',work,waiting=false,cool=0;
 function say(t){$('msg').textContent=t}
 function node(parent,tag,value){let n=document.createElement(tag);n.textContent=value??'';parent.append(n);return n}
 function stamp(t){return t&&Number.isFinite(Date.parse(t))?new Date(t).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'date inconnue'}
-function clearAll(t=''){epoch++;clearTimeout(timer);access='';work=null;draft='';pending=null;highlight=null;$('view').replaceChildren();$('home').hidden=true;$('login').hidden=false;$('email').value='';$('code').value='';say(t);busy(false)}
+function clearAll(t=''){epoch++;clearTimeout(timer);access='';renewal='';fromCode=false;work=null;ready06();draft='';pending=null;highlight=null;$('view').replaceChildren();$('home').hidden=true;$('login').hidden=false;$('email').value='';$('code').value='';say(t);busy(false)}
 function busy(b){waiting=b;for(let i of ['enter','email','send','refresh','talk','tasks','sales','chat'])$(i).disabled=b||(i==='send'&&Date.now()<cool)}
 async function post(path,body,token=''){
 const headers={apikey:pub,'Content-Type':'application/json'};if(token)headers.Authorization='Bearer '+token;
 const r=await fetch(base+path,{method:'POST',headers,body:JSON.stringify(body),credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(15000)});
-if(!r.ok)throw Error(String(r.status));return r.json()}
+if(!r.ok)throw Error(String(r.status));if(path.startsWith('/auth/v1/logout?'))return;return r.json()}
 function rpc(name,data={}){return post('/rest/v1/rpc/fos_owner_'+name+'_v1',data,access)}
 $('send').onclick=async()=>{if(waiting||Date.now()<cool||!$('email').reportValidity())return;
 const id=epoch;busy(true);say('Demande en cours…');try{await post('/auth/v1/otp',{email:$('email').value.trim(),create_user:false});if(epoch!==id)return;cool=Date.now()+60000;setTimeout(()=>busy(waiting),60500);say('Si ton adresse est autorisée, vérifie tes e-mails et saisis le code ici.');$('code').focus()}catch(e){if(epoch===id)say(e.message==='429'?'Trop de demandes. Patiente avant de réessayer.':'Envoi non confirmé. Vérifie ta boîte avant toute nouvelle demande.')}finally{if(epoch===id)busy(false)}};
-$('enter').onclick=async()=>{if(waiting||!$('email').reportValidity())return;const token=$('code').value.trim();if(!/^[0-9]{6,10}$/.test(token))return say('Entre le code numérique reçu.');$('code').value='';let id=++epoch;busy(true);say('Vérification…');try{const auth=await post('/auth/v1/verify',{email:$('email').value.trim(),token,type:'email'});if(epoch!==id)return;if(!auth.access_token||!(auth.expires_in>0))throw Error();access=auth.access_token;timer=setTimeout(()=>clearAll('Session terminée.'),Math.min(1800,auth.expires_in)*1000);await show('talk')}catch(e){if(epoch===id){busy(false);say('Connexion non confirmée. Vérifie ton adresse et la validité du code.')}}};
+$('enter').onclick=async()=>{if(waiting||!$('email').reportValidity())return;const token=$('code').value.trim();if(!/^[0-9]{6,10}$/.test(token))return say('Entre le code numérique reçu.');$('code').value='';let id=++epoch;busy(true);say('Vérification…');try{const auth=await post('/auth/v1/verify',{email:$('email').value.trim(),token,type:'email'});if(epoch!==id)return;if(!auth.access_token||!(auth.expires_in>0))throw Error();start06(auth,true);await show('talk')}catch(e){if(epoch===id){busy(false);say('Connexion non confirmée. Vérifie ton adresse et la validité du code.')}}};
 const view=$('view');
 
 function draw(items){
@@ -270,9 +269,95 @@ if(t==='tasks'||t==='talk'){let r=await rpc('business_work');if(epoch!==id)retur
 work=r.items;if(t==="talk")talk(r);else dashboard(r)}
 if(t==='sales'){let r=await rpc('commerce_evidence');if(epoch!==id)return;if(r.scope!=='INTERNAL_LEDGER_ONLY')throw Error();node(view,'h2','Commandes réelles');node(view,'small','Registre interne · '+stamp(r.observedAt));for(const [k,l] of [['livePaidOrders','Commandes payées'],['liveDelivered','Livraisons'],['livePaidWebhookSessions','Sessions de paiement confirmées']]){let a=node(view,'article');node(a,'strong',Number.isInteger(r[k])?r[k]:'—');node(a,'p',l)}node(view,'p','Tests exclus. Ces nombres ne donnent ni le bénéfice ni le solde bancaire.')}
 if(t==='chat'){let r=await rpc('ai_archive_page',{p_before_key:before});if(epoch!==id)return;if(r.scope!=='OWNER_FOS_CHAT_ONLY'||!Array.isArray(r.messages))throw Error();node(view,'h2','Archives des échanges antérieurs');if(!r.messages.length)node(view,'p','Aucun échange sur cette page.');for(let x of r.messages.reverse()){let d=node(view,'details');node(d,'summary',x.prompt||'Demande');node(d,'small',stamp(x.createdAt));node(d,'p',x.answer||'Réponse non disponible')}if(r.nextBeforeKey)node(view,'button','Échanges précédents').onclick=()=>{show('chat',r.nextBeforeKey);window.scrollTo(0,0)}}
-$('login').hidden=true;$('email').value='';$('home').hidden=false;for(let k of ['talk','tasks','sales','chat']){$(k).className=k===t?'on':'';$(k).setAttribute('aria-pressed',String(k===t))}say('')
+ready06();$('login').hidden=true;$('email').value='';$('home').hidden=false;for(let k of ['talk','tasks','sales','chat']){$(k).className=k===t?'on':'';$(k).setAttribute('aria-pressed',String(k===t))}say('')
 }catch(e){if(epoch!==id)return;if(!work||['401','403'].includes(e.message))clearAll('Lecture propriétaire non confirmée. Espace fermé.');else{view.replaceChildren();say('Lecture indisponible. Actualise pour réessayer.')}}finally{if(epoch===id)busy(false)}}
 for(let k of ['talk','tasks','sales','chat'])$(k).onclick=()=>show(k);
-$('refresh').onclick=()=>show(tab);$('close').onclick=()=>clearAll('Session fermée sur cette page.');window.addEventListener('pagehide',()=>clearAll());
+$('refresh').onclick=()=>show(tab);$('lock06').onclick=()=>clearAll('Espace verrouillé.');
+$('close').onclick=async()=>{
+if(authBusy)return;
+const token=access;let removed=true;try{window.localStorage?.removeItem(vault)}catch{removed=false}
+clearAll('Espace fermé.');const id=epoch;
+if(token)try{await post('/auth/v1/logout?scope=local',{},token);if(epoch===id)say(removed?'Session fermée.':'Session fermée, effacement local non confirmé.')}catch{if(epoch===id)say('Espace fermé ici. Révocation serveur non confirmée.')}
+};window.addEventListener('pagehide',()=>clearAll());
+const vault='fos.business.06',week=604800000;
+let renewal='',authBusy=false,offer=null,fromCode=false,hideAt=0;
+function stored(){try{const v=JSON.parse(localStorage.getItem(vault));if(v&&Date.now()>=v.start&&Date.now()<v.start+week)return v;if(v)localStorage.removeItem(vault)}catch{}return null}
+function ready06(){
+ const v=stored();
+ $('quick').hidden=!v;$('remember').hidden=!!v||!renewal||!fromCode;
+ $('forget').hidden=!v;
+ $('hint06').textContent=v?'Ouverture rapide jusqu’au '+stamp(v.start+week)+'.':'Le code e-mail reste disponible.';
+}
+function random06(n){return crypto.getRandomValues(new Uint8Array(n))}
+async function key06(v){
+ const cred=await navigator.credentials.get({publicKey:{challenge:random06(32),userVerification:'required',timeout:60000,
+ allowCredentials:[{type:'public-key',id:new Uint8Array(v.id)}],extensions:{prf:{eval:{first:new Uint8Array(v.salt)}}}}});
+ const raw=cred.getClientExtensionResults().prf?.results?.first;
+ if(!raw||raw.byteLength!==32)throw Error('unsupported')
+ return crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt'])
+}
+function params06(v){return {name:'AES-GCM',iv:new Uint8Array(v.iv),additionalData:new TextEncoder().encode(JSON.stringify([vault,v.start,v.id,v.salt]))}}
+async function seal06(v,key,token,id){
+ if(!token)throw Error()
+ const x={...v,iv:[...random06(12)]};
+ x.box=[...new Uint8Array(await crypto.subtle.encrypt(params06(x),key,new TextEncoder().encode(token)))];
+ if(epoch!==id||Date.now()>=v.start+week||document.hidden)throw Error()
+ localStorage.setItem(vault,JSON.stringify(x));ready06()
+}
+async function exclusive06(fn){
+ if(waiting||authBusy)return
+ authBusy=true;busy(true);const id=epoch
+ try{await navigator.locks.request(vault,{ifAvailable:true},async lock=>{
+ if(!lock||epoch!==id)throw Error()
+ await fn(id)
+ })}catch{if(id===epoch)say('Ouverture rapide indisponible ou annulée. Le code e-mail reste utilisable.')}
+ finally{authBusy=false;if(id===epoch)busy(false);ready06();if(document.hidden&&access)clearAll()}
+}
+$('remember').onclick=()=>exclusive06(async id=>{
+ if(!access||!fromCode||!work||!renewal||stored())throw Error()
+ if(!confirm('Sur ton appareil personnel uniquement. Créer une clé d’accès éventuellement synchronisée par ton gestionnaire et chiffrer le renouvellement ici pour 7 jours ? Toute personne capable de déverrouiller cette clé pourrait ouvrir FOS.'))return
+ const salt=random06(32)
+ const cred=await navigator.credentials.create({publicKey:{rp:{name:'FOS Business'},user:{id:random06(32),name:'FOS Business',displayName:'Mon espace FOS'},challenge:random06(32),timeout:60000,attestation:'none',pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',residentKey:'required',userVerification:'required'},extensions:{prf:{eval:{first:salt}}}}})
+ if(epoch!==id||!cred.getClientExtensionResults().prf?.enabled)throw Error()
+ const v={start:Date.now(),id:[...new Uint8Array(cred.rawId)],salt:[...salt]}
+ const key=await key06(v)
+ await seal06(v,key,renewal,id);renewal='';say('Ouverture rapide activée. Utilise Verrouiller pour quitter.')
+})
+$('unlock').onclick=()=>exclusive06(async id=>{
+ const v=stored();if(!v||access)throw Error()
+ const key=await key06(v)
+ const token=new TextDecoder().decode(await crypto.subtle.decrypt(params06(v),key,new Uint8Array(v.box)))
+ if(epoch!==id||document.hidden||JSON.stringify(stored())!==JSON.stringify(v))throw Error()
+ localStorage.removeItem(vault)
+ const auth=await post('/auth/v1/token?grant_type=refresh_token',{refresh_token:token})
+ if(epoch!==id||!auth.access_token||!(auth.expires_in>0)||!auth.refresh_token||document.hidden)throw Error()
+ await seal06(v,key,auth.refresh_token,id)
+ if(epoch!==id)return
+ start06(auth,false);await show('talk')
+})
+function start06(auth,otp){
+ access=auth.access_token;fromCode=otp;renewal=otp?auth.refresh_token||'':'';
+ timer=setTimeout(()=>clearAll('Session verrouillée.'),Math.min(1800,auth.expires_in)*1000)
+}
+$('forget').onclick=()=>exclusive06(async()=>{
+ if(!confirm('Effacer l’ouverture rapide sur ce navigateur ? La clé restera dans ton gestionnaire.'))return
+ localStorage.removeItem(vault);say('Ouverture rapide effacée ici.')
+})
+$('others').onclick=async()=>{
+ if(waiting||!work||!access||!confirm('Couper le renouvellement de toutes les autres sessions du même compte Supabase, y compris les autres navigateurs ? Les accès déjà émis restent valides jusqu’à expiration. Sécurise aussi ta messagerie.'))return
+ const id=epoch;busy(true)
+ try{await post('/auth/v1/logout?scope=others',{},access);if(id===epoch)say('Renouvellement des autres sessions coupé. Les accès déjà émis expirent séparément.')}
+ catch{if(id===epoch)say('Révocation non confirmée.')}finally{if(id===epoch)busy(false)}
+}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();offer=e;$('install').hidden=false})
+$('install').onclick=async()=>{if(!offer)return;const p=offer;offer=null;$('install').hidden=true;try{await p.prompt()}catch{say('Utilise le menu Installer de ton navigateur.')}}
+window.addEventListener('appinstalled',()=>{$('installBox').hidden=true})
+if(window.matchMedia?.('(display-mode: standalone)').matches)$('installBox').hidden=true
+document.addEventListener?.('visibilitychange',()=>{
+ if(document.hidden){hideAt=Date.now();$('home').style.visibility='hidden'}
+ else{$('home').style.visibility='';if(hideAt&&access&&!authBusy&&Date.now()-hideAt>=60000)clearAll('Espace verrouillé.');hideAt=0;ready06()}
+})
+ready06()
+
 document.querySelector('main').hidden=false;
 </script></html>
