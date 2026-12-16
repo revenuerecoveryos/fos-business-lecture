@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; img-src 'self' data:; script-src 'sha256-k96PDMBPiqssNfKJY/1vhkR/Muubf/ygzAikt/LRXXs='; style-src 'sha256-3X+V1rjhbjfl7YpJQl+nwhVrSD73aRJ/U1SRzrG5bpE='; connect-src https://zqdtyixpezjofhuiaeaq.supabase.co; form-action 'none'; base-uri 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070e10"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" sizes="32x32" href="/fos32.png"><link rel="apple-touch-icon" href="/fos192.png"><title>FOS Business · Pilotage</title>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; img-src 'self' data:; script-src 'sha256-utbr0AG5XYeqVQzroORcUCT/+CaiGGTeQmLl6ch6YKE='; style-src 'sha256-/mtVSeIFUVFeiRwQ3Fwrlk4zFFibVtBKcPCejPMTYDg='; connect-src https://zqdtyixpezjofhuiaeaq.supabase.co; form-action 'none'; base-uri 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070e10"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" sizes="32x32" href="/fos32.png"><link rel="apple-touch-icon" href="/fos192.png"><title>FOS Business · Pilotage</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#f5fbfb;background:radial-gradient(ellipse at top left,#103436,transparent 55%),#070e10;min-height:100vh;font:16px/1.5 system-ui;overflow-wrap:anywhere;color-scheme:dark}main{max-width:670px;margin:auto;padding:24px 18px 50px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}strong{font-size:29px;letter-spacing:-1px}b,h1{color:#ffdc9b}small,footer,p{color:#bdd1d2}small,footer{font-size:14px}h1{font-size:clamp(26px,6vw,36px);line-height:1.16;margin:32px 0 12px;letter-spacing:-1px}h2{font-size:21px;margin:12px 0}article,details{background:#101d20;border:1px solid #38585c;border-radius:20px;padding:18px;margin:12px 0}button,input{font:inherit;width:100%;border-radius:14px;padding:12px;min-height:48px;color:inherit;background:#091417;border:1px solid #5b8385;margin:6px 0 12px}button{background:#123338;border-color:#509e9e;color:#a6fbf3;cursor:pointer;font-weight:650}button:disabled{opacity:.55}button.on{color:#072224;background:#88eee3}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ffd585}summary{cursor:pointer;font-weight:650;min-height:32px}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}nav button{font-size:14px;padding:9px 2px}.row button{width:auto;font-size:14px;margin:4px 0}p{white-space:pre-wrap;margin:8px 0 14px}#msg{color:#ffdc9b}#msg:empty{margin:0}footer{margin-top:24px;border-top:1px solid #325054;padding-top:12px}em{font-style:normal;color:#98f1e7}label{display:block;margin-top:12px}[hidden]{display:none!important}
 
@@ -221,7 +221,14 @@ body.dawn #view .voice .vox38 button{background:#243553;color:white}
 #univers58 h3{margin:16px 0 5px;color:var(--glow)}
 #univers58 details{margin:12px 0 0;padding:8px;background:var(--base)}
 #univers58 details button{margin-top:9px}
-</style><main hidden><header><strong>FOS<span>✦</span></strong><small>BUSINESS · 58</small><button id="switch20" aria-label="Changer de thème">Clair</button></header><div id="sky20"><h1>Mon espace<br><b>FOS Business</b></h1></div><p role="status" id="msg"></p>
+#univers58 .vue59{background:var(--base);padding:14px;border:1px solid var(--edge);border-radius:18px;margin-top:12px}
+#univers58 .vue59 strong,#univers58 .signal59 strong{color:var(--glow)}
+#univers58 .vue59 p,#univers58 .signal59 p{font-size:15px;margin:6px 0;line-height:1.55}
+#univers58 .vue59 button{margin-top:8px;color:var(--glow)}
+#univers58 .signal59:not(:empty){border-left:2px solid var(--glow);padding-left:12px;margin:15px 0}
+#univers58 .choix58,#univers58 h3{scroll-margin-top:74px}
+#univers58 .choix58{grid-template-columns:repeat(auto-fit,minmax(min(46%,132px),1fr))}
+</style><main hidden><header><strong>FOS<span>✦</span></strong><small>BUSINESS · 59</small><button id="switch20" aria-label="Changer de thème">Clair</button></header><div id="sky20"><h1>Mon espace<br><b>FOS Business</b></h1></div><p role="status" id="msg"></p>
 <section id="login"><h1>Bienvenue <span>✦</span></h1><article id="quick" hidden><button class="on" id="unlock">Déverrouiller FOS</button><small>Ou utilise ton code e-mail ci-dessous.</small></article>
 <article><label for="email">Mon adresse professionnelle</label><input id="email" type="email" autocomplete="email" required placeholder="nom@exemple.fr">
 <button id="send" class="on">Recevoir un code par e-mail</button>
@@ -1131,14 +1138,106 @@ function protect38(){
 function univers58(parent,r,champ){
  const zone=detail(parent,'Mon univers FOS')
  zone.id='univers58'
- node(zone,'small','Cartographie privée · lecture seule. Les pôles indiquent quoi vérifier. Aucun agent n’est lancé ici.')
+ node(zone,'small','18 pôles · lecture privée du dernier bilan. Aucun agent lancé ici.')
  const bilan=node(zone,'div');bilan.className='orbit58'
  const date=node(zone,'small')
+ const cadre=node(zone,'div');cadre.className='vue59'
+ const priorite=node(cadre,'strong')
+ const motif=node(cadre,'p')
+ const croissance=node(cadre,'p')
+ const etat=node(cadre,'small')
+ const acces=node(cadre,'div')
+ const cible=action(acces,'Voir le contrôle',()=>{verifier();if(frais)choisir59(ordre59().i)})
+ const ouvrir=action(acces,'Acquisition',()=>{verifier();if(frais)choisir59(12)})
+ const noms={CLICS:'clics',VISITES:'visites',DATE_A_REVOIR:'période',SOURCE_NON_COMPLETE:'source incomplète'}
+ function ordre59(){
+  const p=r.pilot||{}, meme=r.fil?.find(x=>x.kind==='bilan')?.result||{}
+  const lignes=Array.isArray(r.items)?r.items:[]
+  const decision=lignes.filter(x=>x?.ownerActionRequired===true)
+  const blocs=Array.isArray(meme.blocks)?meme.blocks:[]
+  const canaux=Array.isArray(meme.channels)?meme.channels:[]
+  const valides=canaux.filter(c=>typeof c?.canal==='string'&&c.canal.trim()&&Array.isArray(c.manques))
+  const incomplet=!valides.length||valides.length!==canaux.length||p.match!=='CONCORDANT'||p.channels!==valides.length||new Set(valides.map(c=>c.canal.trim().toLowerCase())).size!==valides.length
+  const manques=valides.filter(c=>c.manques.length)
+  const sources=manques.filter(c=>c.manques.some(k=>k!=='CLICS'&&k!=='VISITES'))
+  const mesurer=!incomplet&&Number.isSafeInteger(p.missing)&&p.missing===manques.length
+  const suite=lignes.filter(x=>!String(x?.review?.step||x?.nextAction||'').trim())
+  const niveau=k=>lignes.filter(x=>x?.proof===k).length
+  const reliquat=lignes.length-niveau('PROUVE')-niveau('TESTE')-niveau('DECLARE')-niveau('DOCUMENTE')
+  const labels=[p.due,p.seen,p.failures]
+  const invalide=labels.some(x=>!Number.isSafeInteger(x)||x<0)||p.due>p.seen||p.failures>p.seen
+  const prior=invalide?[17,'Revoir les compteurs','Au moins un total du suivi est absent ou incohérent.']:
+   decision.length?[1,'Décision signalée',decision.length+' fiche(s) demandent ton attention. Vérifie le mandat dans Missions.']:
+   p.failures||blocs.length?[1,'Éclaircir le blocage','Vérifier l’effet et les coûts avant toute reprise.']:
+   p.due||suite.length?[17,'Contrôler les suites','Rapprocher les revues et les fiches sans prochaine étape.']:
+   [12,'Priorité acquisition','Vérifier le parcours avant de diffuser davantage.']
+  const diagnostic=!mesurer?'Mesures à rapprocher du bilan.':sources.length?'Sources ou périodes à vérifier · '+sources.length:manques.length?'Canaux avec des mesures manquantes · '+manques.length:'Aucun manque signalé. Attribution à confirmer.'
+  return {i:prior[0],titre:prior[1],raison:prior[2],diagnostic,mesurer,manques,sources,valides,suite,lignes,niveau,reliquat}
+ }
+ function choisir59(i){
+  actif=i;rendre()
+  titre.focus?.({preventScroll:true});titre.scrollIntoView?.({block:'start'})
+ }
+ function age59(){
+  if(!frais)return
+  const p=r.pilot,b=r.fil.find(x=>x.kind==='bilan')
+  const fin=Math.min(...[r.retrievedAt,p.at,p.reviewRun].map(t=>Date.parse(t)+1200000),Date.parse(b.checked)+1500000)
+  const n=Math.ceil((fin-Date.now())/60000)
+  const lib='Contrôle local · bilan à actualiser dans '+(n>1?n+' min au plus':'moins d’une minute')+'.'
+  if(etat.textContent!==lib)etat.textContent=lib
+ }
+ function guider59(){
+  cible.hidden=!frais;ouvrir.hidden=!frais
+  if(!frais){priorite.textContent='Lecture prudente';motif.textContent='Actualise avant de décider.';croissance.textContent='';etat.textContent='';return}
+  const a=ordre59()
+  priorite.textContent=a.titre;motif.textContent=a.raison
+  croissance.textContent='Acquisition · '+a.diagnostic
+  cible.textContent='Voir · '+sujets[a.i][0]
+  ouvrir.hidden=a.i===12
+  age59()
+ }
  const choix=node(zone,'div');choix.className='choix58'
  const titre=node(zone,'h3')
  const cap=node(zone,'p')
  const preuve=node(zone,'p')
+ titre.tabIndex=-1
+ const signal=node(zone,'div');signal.className='signal59'
  const liens=node(zone,'div')
+ function signal59(){
+  signal.replaceChildren()
+  const ligne=t=>node(signal,'p',t)
+  if(actif===13){
+   const largeur=zone.clientWidth
+   ligne(largeur?'Largeur du panneau · '+largeur+' px. '+(zone.scrollWidth>largeur+1?'Débordement horizontal détecté.':'Aucun débordement horizontal mesuré sur ce panneau.'):'Ouvre ce panneau pour mesurer son affichage.')
+   action(signal,'Revérifier cet écran',()=>{verifier();signal59()})
+  }
+  if(!frais)return
+  const a=ordre59(),p=r.pilot
+  if(actif===12||actif===2){
+   ligne(a.diagnostic)
+   if(!a.mesurer){ligne('Une donnée absente ne signifie jamais zéro visite.');return}
+   const suite=[...a.sources,...a.manques.filter(c=>!a.sources.includes(c))]
+   for(const c of suite){
+    const elems=[...new Set(c.manques.map(k=>Object.hasOwn(noms,k)?noms[k]:'mesure à vérifier'))]
+    const date=String(c.date_utc||'').slice(0,10)
+    node(signal,'strong',String(c.canal)+' · '+elems.join(', '))
+    ligne('Source · '+(/^\d{4}-\d{2}-\d{2}$/.test(date)?date:'date à vérifier')+'. '+(c.manques.includes('CLICS')&&c.manques.includes('VISITES')?'Mesure les clics puis rapproche les visites.':c.manques.includes('VISITES')?'Rapproche les sorties et les arrivées.':'Vérifie la source et la période.'))
+   }
+   ligne('Une sortie ne prouve ni arrivée, ni vente, ni remise du bon fichier.')
+  }else if(actif===17||actif===11){
+   ligne('Suivi des revues · '+stamp(p.reviewRun)+' (Paris).')
+   ligne('Fiches sans suite lisible · '+a.suite.length+' sur '+a.lignes.length+' chargées. Les objectifs hors de cette liste restent à contrôler.')
+   for(const x of a.suite.slice(0,3))ligne(String(x.title||'Titre absent'))
+  }else if([14,15,1,0].includes(actif)){
+   ligne('Niveaux inscrits sur les fiches chargées')
+   for(const [k,l] of [['DECLARE','Déclarées'],['DOCUMENTE','Documentées'],['TESTE','Testées'],['PROUVE','Prouvées']])ligne(l+' · '+a.niveau(k))
+   if(a.reliquat)ligne('Autres ou inconnues · '+a.reliquat)
+   ligne('Usage effectif à vérifier séparément.')
+  }else if(actif===16||actif===7){
+   ligne('Bénéfice réel indéterminé dans cette lecture. Toute simulation de marge reste une hypothèse.')
+  }
+ }
+
  const sujets=[
  ['Méthodes','sphère méthode vérification cause risque effet','Quel effet utile dois-je constater, et quelle cause pourrait fausser tous les contrôles à la fois ?','Vérifie la source, le droit d’agir, la cible et l’utilisation. Cherche un contre-exemple et un moyen de revenir en arrière.'],
  ['Fiabilité IA','preuve réponse résultat erreur contrôle automatisation','Une réponse a-t-elle changé quelque chose au bon endroit ?','Compare la cible avant et après. Une tâche terminée ne prouve ni le résultat ni son usage.'],
@@ -1152,6 +1251,12 @@ function univers58(parent,r,champ){
  ['Alliés et acheteurs','allié acheteur client partenaire confiance retour','Qui bénéficie du progrès et qui pourrait en subir un effet indirect ?','Vérifie la promesse, la compréhension, la réception et les possibilités de recours.'],
  ['Achats pro','achat assurance fournisseur déplacement garantie','Quel choix couvre réellement le besoin au meilleur coût total ?','Compare qualité, exclusions, délais, retours, contraintes et coût du temps. Envisage de ne rien acheter.'],
  ['Continuité','reprise mémoire restauration révocation succession','Que se passe-t-il si plusieurs copies reviennent au même état ancien ?','Vérifie la dernière révocation et les effets déjà consommés auprès d’une source indépendante avant de reprendre.']
+ ,['Acquisition','acquisition diffusion visibilité clic visite trafic audience impression conversion campagne attribution','Où perd-on la trace entre l’exposition, le clic et l’arrivée ?','Commence par le premier maillon mal mesuré. Compare le même article sur le même canal et la même période avant d’augmenter la diffusion.'],
+ ['Interface','interface écran mobile lisibilité affichage navigation accessibilité voix','Puis-je lire et agir sur cet écran sans perdre le fil ?','Vérifie aussi le zoom, le clavier, la dictée et le retour après interruption sur ton appareil.'],
+ ['Intelligence','intelligence hypothèse contradiction intuition déduction omission apprentissage agent','Quelle observation contredirait la conclusion ?','Distingue ce qui est supposé, exprimé, autorisé et constaté. Recherche un contrôle qui ne partage pas la même cause d’erreur.'],
+ ['Succès et principes','succès principe réussite qualité usage objectif efficacité','La preuve porte-t-elle sur le résultat que l’on cherchait ?','Examine l’usage réel, les effets indirects et les coûts. Un niveau de preuve sur une fiche ne certifie pas sa consommation.'],
+ ['Richesse','richesse bénéfice rentabilité actif valeur patrimoine profit capital','Que reste-t-il réellement après dépenses, retours et fiscalité ?','Sépare chiffre d’affaires, bénéfice, trésorerie et valeur durable. Compare aussi le temps humain et le risque de dépendance.'],
+ ['Relève à 500 ans','relève transmission indépendance génération conservation continuité interruption échéance archive','Qui détecte la panne du suivi lui-même ?','Teste une reprise indépendante, la lecture des pièces et la détection des échéances manquantes. Préserve les refus et les effets déjà produits à chaque changement de support.']
  ]
  let actif=0, frais=fresh35(r)
  const boutons=[]
@@ -1160,6 +1265,7 @@ function univers58(parent,r,champ){
   boutons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===actif)))
   titre.textContent=nom;cap.textContent=question;preuve.textContent=attendu
   liens.replaceChildren()
+  signal59()
   if(!frais){node(liens,'small','Actualise le bilan avant de rapprocher les fiches.');return}
   const termes=terms04(mots)
   const proches=(r.items||[]).map(x=>{
@@ -1175,6 +1281,7 @@ function univers58(parent,r,champ){
  }
  function resume(){
   bilan.replaceChildren()
+  guider59()
   const p=r.pilot||{}
   date.textContent='Lecture · '+stamp(r.retrievedAt)+' (Paris)'
   if(!frais){node(bilan,'strong','Bilan à actualiser');return}
@@ -1184,12 +1291,13 @@ function univers58(parent,r,champ){
   }
  }
  function verifier(){
-  if(frais&&!fresh35(r)){frais=false;resume();rendre()}
+  if(frais&&!fresh35(r)){frais=false;resume();rendre()}else if(zone.open&&frais)age59()
  }
  for(const [i,s] of sujets.entries()){
-  action(choix,s[0],()=>{verifier();actif=i;rendre()})
+  action(choix,s[0],()=>{verifier();choisir59(i)})
   boutons.push(choix.children[choix.children.length-1])
  }
+ action(zone,'Revenir aux pôles',()=>{boutons[actif].focus?.();choix.scrollIntoView?.({block:'start'})})
  const lire=detail(zone,'Relire les intentions du brouillon')
  node(lire,'small','Repères par mots-clés dans ton texte actuel. Aucune sauvegarde, modification ou transmission par cet outil.')
  const resultat=node(lire,'div')
@@ -1214,7 +1322,7 @@ function univers58(parent,r,champ){
  lire.ontoggle=()=>{if(lire.open)analyser();else resultat.replaceChildren()}
  champ.relire58=()=>{if(lire.open)analyser()}
  action(lire,'Relire le brouillon actuel',analyser)
- zone.ontoggle=()=>{if(zone.open){verifier();if(lire.open)analyser()}}
+ zone.ontoggle=()=>{if(zone.open){verifier();if(actif===13)signal59();if(lire.open)analyser()}}
  resume();rendre()
  return verifier
 }
@@ -1447,7 +1555,7 @@ window.addEventListener('appinstalled',()=>{$('installBox').hidden=true})
 if(window.matchMedia?.('(display-mode: standalone)').matches)$('installBox').hidden=true
 document.addEventListener?.('visibilitychange',()=>{
  if(document.hidden){hideAt=Date.now();$('home').style.visibility='hidden'}
- else{$('home').style.visibility='';if(access&&(Date.now()>=until20||(hideAt&&!authBusy&&Date.now()-hideAt>=60000)))clearAll('Espace verrouillé.');hideAt=0;ready06()}
+ else{$('home').style.visibility='';if(access&&(Date.now()>=until20||(hideAt&&!authBusy&&Date.now()-hideAt>=60000)))clearAll('Espace verrouillé.');hideAt=0;$('brief35')?.check35?.();ready06()}
 })
 ready06()
 
