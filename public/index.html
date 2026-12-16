@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; img-src 'self' data:; script-src 'sha256-lFIcN0CFDxvMogwg7CprTgZzom2a07ScRtWxq3UD1o4='; style-src 'sha256-kR06k4olFmeJkcdhnCgjjD4qBEZN15nigKjZL7UooyY='; connect-src https://zqdtyixpezjofhuiaeaq.supabase.co; form-action 'none'; base-uri 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070e10"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" sizes="32x32" href="/fos32.png"><link rel="apple-touch-icon" href="/fos192.png"><title>FOS Business · Pilotage</title>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; img-src 'self' data:; script-src 'sha256-Nl+FD01I8nXSABcThZmdmfpNKa2QtNmDxbApPKeZ8c4='; style-src 'sha256-NjjUcnqr4pR1akSBGZCAHv/9HoOKDTE+OzeM34gFCyU='; connect-src https://zqdtyixpezjofhuiaeaq.supabase.co; form-action 'none'; base-uri 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070e10"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" sizes="32x32" href="/fos32.png"><link rel="apple-touch-icon" href="/fos192.png"><title>FOS Business · Pilotage</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#f5fbfb;background:radial-gradient(ellipse at top left,#103436,transparent 55%),#070e10;min-height:100vh;font:16px/1.5 system-ui;overflow-wrap:anywhere;color-scheme:dark}main{max-width:670px;margin:auto;padding:24px 18px 50px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}strong{font-size:29px;letter-spacing:-1px}b,h1{color:#ffdc9b}small,footer,p{color:#bdd1d2}small,footer{font-size:14px}h1{font-size:clamp(26px,6vw,36px);line-height:1.16;margin:32px 0 12px;letter-spacing:-1px}h2{font-size:21px;margin:12px 0}article,details{background:#101d20;border:1px solid #38585c;border-radius:20px;padding:18px;margin:12px 0}button,input{font:inherit;width:100%;border-radius:14px;padding:12px;min-height:48px;color:inherit;background:#091417;border:1px solid #5b8385;margin:6px 0 12px}button{background:#123338;border-color:#509e9e;color:#a6fbf3;cursor:pointer;font-weight:650}button:disabled{opacity:.55}button.on{color:#072224;background:#88eee3}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ffd585}summary{cursor:pointer;font-weight:650;min-height:32px}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}nav button{font-size:14px;padding:9px 2px}.row button{width:auto;font-size:14px;margin:4px 0}p{white-space:pre-wrap;margin:8px 0 14px}#msg{color:#ffdc9b}#msg:empty{margin:0}footer{margin-top:24px;border-top:1px solid #325054;padding-top:12px}em{font-style:normal;color:#98f1e7}label{display:block;margin-top:12px}[hidden]{display:none!important}
 
@@ -207,7 +207,7 @@ body.dawn #view .voice .vox38 button{background:#243553;color:white}
 #view .docs38 b{color:var(--ink)}
 #view .vox38 textarea:empty{display:block;width:100%;margin:8px 0}
 #view .vox38 div{min-width:0}
-</style><main hidden><header><strong>FOS<span>✦</span></strong><small>BUSINESS · 47</small><button id="switch20" aria-label="Changer de thème">Clair</button></header><div id="sky20"><h1>Mon espace<br><b>FOS Business</b></h1></div><p role="status" id="msg"></p>
+#parcours51 button{width:100%;margin:4px 0;min-height:46px;color:var(--ink);background:var(--tile);border:1px solid var(--edge);text-align:left}#parcours51 button[aria-pressed=true]{border:2px solid var(--glow);font-weight:bold}#parcours51 label{display:block;color:var(--ink);margin:8px 0}#parcours51 input{width:100%;min-height:44px;font-size:16px}#versions54 button,#versions54 input{display:block;width:100%;margin:8px 0;min-height:44px;font-size:16px}#versions54 label{display:block;margin:10px 0}#versions54 details details{padding:9px}#versions54 input[type=file]{padding:4px}#versions54 details details[open] summary{margin-bottom:10px}</style><main hidden><header><strong>FOS<span>✦</span></strong><small>BUSINESS · 55</small><button id="switch20" aria-label="Changer de thème">Clair</button></header><div id="sky20"><h1>Mon espace<br><b>FOS Business</b></h1></div><p role="status" id="msg"></p>
 <section id="login"><h1>Bienvenue <span>✦</span></h1><article id="quick" hidden><button class="on" id="unlock">Déverrouiller FOS</button><small>Ou utilise ton code e-mail ci-dessous.</small></article>
 <article><label for="email">Mon adresse professionnelle</label><input id="email" type="email" autocomplete="email" required placeholder="nom@exemple.fr">
 <button id="send" class="on">Recevoir un code par e-mail</button>
@@ -227,7 +227,7 @@ let access='',epoch=0,timer,tab='tasks',work,waiting=false,cool=0;
 function say(t){$('msg').textContent=t}
 function node(parent,tag,value){let n=document.createElement(tag);n.textContent=value??'';parent.append(n);return n}
 function stamp(t){return t&&Number.isFinite(Date.parse(t))?new Date(t).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'date inconnue'}
-function clearAll(t=''){forget20();until20=0;$('keep20').checked=false;$('device20').open=false;epoch++;clearTimeout(timer);access='';renewal='';fromCode=false;work=null;ready06();draft='';pending=null;highlight=null;$('view').replaceChildren();$('home').hidden=true;$('login').hidden=false;$('email').value='';$('code').value='';say(t);busy(false)}
+function clearAll(t=''){forget20();until20=0;$('keep20').checked=false;$('device20').open=false;epoch++;clearTimeout(timer);access='';renewal='';fromCode=false;work=null;ready06();copie54='';draft='';pending=null;highlight=null;$('view').replaceChildren();$('home').hidden=true;$('login').hidden=false;$('email').value='';$('code').value='';say(t);busy(false)}
 function busy(b){waiting=b;const tool=$('doc38');if(tool)tool.inert=b;for(let i of ['enter','email','send','refresh','talk','tasks','sales','chat'])$(i).disabled=b||(i==='send'&&Date.now()<cool)}
 async function post(path,body,token=''){
 const headers={apikey:pub,'Content-Type':'application/json'};if(token)headers.Authorization='Bearer '+token;
@@ -285,6 +285,108 @@ function dashboard(r,ownerOnly=false){
  const options=[['Toutes',work],['Revues',reviews],['Pour moi',mine],['À qualifier',work.filter(x=>x.state==='A_QUALIFIER')]];
  const buttons=options.map(([label,rows])=>{const b=node(chips,'button',label+' · '+rows.length);b.onclick=()=>{chosen=rows;buttons.forEach(t=>{t.className=t===b?'on':'';t.setAttribute('aria-pressed',String(t===b))});paint()};return b});
  filter.oninput=paint;buttons[ownerOnly&&fresh35(r)?2:0].onclick()
+}
+let copie54=''
+function proteger54(e){
+ const q=$('question04')
+ if(draft||copie54||q?.value||q?.dictating38?.()||q?.overflow47?.()||$('doc38')?.dirty38?.()){
+  e.preventDefault();e.returnValue=true
+ }
+}
+window.addEventListener('beforeunload',proteger54)
+function versions54(a,input){
+ const zone=node(a,'div');zone.id='versions54'
+ const etat=node(zone,'small');etat.id='etat54'
+ const panneau=detail(zone,'Protéger mon texte')
+ node(panneau,'small','Une seule copie temporaire dans cet onglet. Le verrouillage, la fermeture ou le rechargement effacent les deux versions en mémoire. Les pages PDF restent à télécharger séparément.')
+ const avis=node(panneau,'p');avis.setAttribute('role','status')
+ function libre(){
+  if(input.dictating38?.()||input.overflow47?.()||input.disabled||pending){avis.textContent='Termine la dictée et récupère toute phrase en attente avant de continuer.';return false}
+  return true
+ }
+ const garder=action(panneau,'Garder cette version',()=>{
+  if(!libre()||!input.value.trim())return
+  if(copie54&&!window.confirm('Remplacer la copie temporaire précédente ?'))return
+  copie54=input.value;actualiser();avis.textContent='Copie en mémoire. Tu peux modifier le texte.'
+ })
+ const revenir=action(panneau,'Échanger les versions',()=>{
+  if(!libre()||!copie54)return
+  const ancienne=input.value
+  input.value=copie54;copie54=ancienne;input.oninput()
+  avis.textContent=copie54?'Versions échangées. Tu peux refaire le même geste pour revenir.':'Texte rétabli dans le brouillon.'
+ })
+ const selection=action(panneau,'Sélectionner pour copier',()=>{
+  if(!libre())return
+  input.focus();input.select();avis.textContent='Choisis Copier dans le menu de ton appareil.'
+ })
+ const effacer=action(panneau,'Effacer la copie',()=>{
+  if(!libre()||!window.confirm('Effacer la copie temporaire et garder le texte du champ ?'))return
+  copie54='';actualiser();avis.textContent='Copie effacée.'
+ })
+ function actualiser(){
+  avis.textContent=''
+  zone.hidden=false
+  garder.disabled=!input.value.trim()||input.value===copie54
+  selection.disabled=!input.value
+  revenir.hidden=effacer.hidden=!copie54
+  revenir.textContent=input.value?'Échanger les versions':'Rétablir la copie'
+  etat.textContent=(input.value?'Brouillon non envoyé':'Champ vide')+(copie54?' · copie temporaire':' · sans copie')
+ }
+ archive55(panneau,input,libre);input.actualiser54=actualiser;actualiser()
+}
+async function coffre55(phrase,payload,lire){
+ if(typeof phrase!=='string'||phrase.length<16||phrase.length>160||!phrase.trim())throw Error()
+ const entete=new TextEncoder().encode('FOS-B/55/BROUILLON/1')
+ const bytes=lire?payload:new TextEncoder().encode(JSON.stringify(payload))
+ if(!(bytes instanceof Uint8Array)||!bytes.length||bytes.length>16384||lire&&bytes.length<46)throw Error()
+ const sel=lire?bytes.slice(0,16):random06(16),iv=lire?bytes.slice(16,28):random06(12)
+ const mat=await crypto.subtle.importKey('raw',new TextEncoder().encode(phrase),'PBKDF2',false,['deriveKey'])
+ const cle=await crypto.subtle.deriveKey({name:'PBKDF2',salt:sel,iterations:600000,hash:'SHA-256'},mat,{name:'AES-GCM',length:256},false,[lire?'decrypt':'encrypt'])
+ const param={name:'AES-GCM',iv,additionalData:entete}
+ if(lire){
+  const res=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await crypto.subtle.decrypt(param,cle,bytes.slice(28))))
+  if(!Array.isArray(res)||res.length!==2||!res.every(t=>typeof t==='string'&&t.length<=1100)||!res.some(Boolean))throw Error()
+  return res
+ }
+ if(!Array.isArray(payload)||payload.length!==2||!payload.every(t=>typeof t==='string'&&t.length<=1100)||!payload.some(Boolean))throw Error()
+ return new Uint8Array([...sel,...iv,...new Uint8Array(await crypto.subtle.encrypt(param,cle,bytes))])
+}
+function archive55(p,input,libre){
+ if(!globalThis.crypto?.subtle||!globalThis.TextEncoder){node(p,'small','Sauvegarde chiffrée indisponible sur cet appareil.');return}
+ const d=detail(p,'Enregistrer ou rouvrir un fichier chiffré')
+ node(d,'small','Uniquement le texte et sa copie, sans les PDF. Utilise une phrase unique de 16 caractères minimum. Garde-la séparément. Si tu la perds, le fichier sera illisible.')
+ const champ=(nom,type)=>{const a=node(node(d,'label',nom),'input');a.type=type;a.autocomplete='off';a.spellcheck=false;return a}
+ const mdp=champ('Phrase de sauvegarde','password');mdp.maxLength=160
+ const conf=champ('Pour enregistrer, confirme la phrase','password');conf.maxLength=160
+ const msg=node(d,'p');msg.setAttribute('role','status')
+ let occupe=false
+ async function go(lire){
+  if(occupe||!libre())return
+  const phrase=mdp.value
+  if(phrase.length<16||!phrase.trim()||(!lire&&phrase!==conf.value)){msg.textContent='Vérifie la longueur et la confirmation de la phrase.';return}
+  if(lire&&(input.value||copie54)){msg.textContent='Pour préserver tes textes, ouvre le fichier avec un champ et une copie vides.';return}
+  const fichier=fic.files?.[0]
+  if(lire&&(!fichier||fichier.size>16384)){msg.textContent='Choisis une sauvegarde FOS de 16 Ko maximum.';return}
+  if(!lire&&!input.value&&!copie54){msg.textContent='Aucun brouillon à enregistrer.';return}
+  const depart=[input.value,copie54],id=epoch
+  occupe=true;mdp.value=conf.value='';msg.textContent='Traitement local…'
+  try{
+   const res=await coffre55(phrase,lire?new Uint8Array(await fichier.arrayBuffer()):depart,lire)
+   if(epoch!==id||!input.isConnected||waiting||!libre()||input.value!==depart[0]||copie54!==depart[1]){msg.textContent='Opération annulée. Ton texte a changé ou est occupé.';return}
+   if(lire){
+    input.value=res[0];copie54=res[1];input.oninput();fic.value=''
+    msg.textContent='Texte rétabli. Vérifie-le avant tout envoi.'
+   }else{
+    const url=URL.createObjectURL(new Blob([res],{type:'application/octet-stream'}))
+    try{const lien=document.createElement('a');lien.download='Brouillon-FOS-'+Date.now()+'.fos';lien.href=url;lien.click()}finally{setTimeout(()=>URL.revokeObjectURL(url),30000)}
+    msg.textContent='Téléchargement demandé. Vérifie le fichier dans tes téléchargements avant de quitter.'
+   }
+  }catch{msg.textContent='Opération impossible. Vérifie le fichier et la phrase. Ton texte reste inchangé.'}finally{occupe=false}
+ }
+ action(d,'Télécharger la sauvegarde',()=>go(false))
+ const fic=champ('Ouvrir une sauvegarde existante','file');fic.accept='.fos'
+ action(d,'Rétablir sans envoyer',()=>go(true))
+ d.ontoggle=()=>{if(!d.open){mdp.value=conf.value='';fic.value=''}}
 }
 let draft='',pending=null,highlight=null;
 function terms04(s){
@@ -418,7 +520,7 @@ function assist05(a,input,data,r,preview){
   tools.hidden=!blank;undo.hidden=!intact;bar.hidden=!blank&&!intact;
   input.rows=blank?Math.max(3,Math.ceil(choice.q.length/26)+1):intact?Math.max(4,Math.ceil(choice.q.length/22)+1):4;
  }
- function sync(){draft=input.value;if(input.value!==accepted)accepted='';paint();preview()}
+ function sync(){draft=input.value;input.actualiser54?.();if(input.value!==accepted)accepted='';paint();preview()}
  function apply(focus){
   if(waiting||pending||composing||input.disabled||input.value)return;
   accepted=choices[pos].q;input.value=accepted;sync();if(focus)input.focus();
@@ -469,6 +571,42 @@ function profit10(price,cost,fixed,goal,rate){
  const visits=Number((BigInt(units)*10000n+BigInt(t)-1n)/BigInt(t))
  return {margin,units,visits}
 }
+function parcours51(where){
+ const zone=detail(where,'Que vérifier avant de vendre ?')
+ zone.id='parcours51'
+ node(zone,'small','Choisis une situation. Aide locale, sans envoi ni changement de dossier.')
+ const menu=node(zone,'div'),panel=node(zone,'div')
+ panel.setAttribute('aria-live','polite')
+ const items=[
+ ['Paiement à vérifier','Éviter un deuxième paiement','Retrouve la commande initiale et sa preuve de paiement. Vérifie ensuite le produit, le droit d’accès et la livraison de cette même commande. Si le reçu manque, ne relance rien.'],
+ ['Offres proches','Éviter un achat en double','Vérifie ce que la personne possède déjà. Compare les contenus communs et indique ce que la nouvelle offre ajoute. Si le besoin est déjà couvert, aide à retrouver le fichier.'],
+ ['Temps et matériel','Quel temps faut-il vraiment prévoir ?','Distingue préparation et utilisation. Compte séparément les pages communes, les exemplaires individuels et les options. Vérifie le numéro de page dans le lecteur PDF.'],
+ ['Visites sans vente','Trouver la première preuve manquante','Distingue le clic sortant, l’arrivée attribuée, la commande payée et la livraison. Sans référence commune, garde ces mesures séparées.'],
+ ['Rentabilité','Combien reste-t-il réellement ?','Déduis remboursements, commissions et coûts sur la même période. Garde les montants inconnus en attente. Le simulateur ci-dessous utilise uniquement les valeurs saisies.']
+ ]
+ const buttons=items.map(([label,title,body],index)=>{
+  const b=node(menu,'button',label);b.type='button';b.setAttribute('aria-pressed','false')
+  b.onclick=()=>{
+   buttons.forEach((v,j)=>v.setAttribute('aria-pressed',String(j===index)))
+   panel.replaceChildren();node(panel,'h3',title);node(panel,'p',body)
+   if(index===2){
+    const inputs=['Préparation (min)','Utilisation (min)','Pages communes','Pages par personne','Personnes'].map(name=>{
+     const l=node(panel,'label',name),i=node(l,'input');i.setAttribute('inputmode','numeric');i.setAttribute('autocomplete','off');i.maxLength=5;return i
+    })
+    const out=node(panel,'p')
+    function calc(){
+     const vals=inputs.map(i=>/^[0-9]{1,5}$/.test(i.value.trim())?Number(i.value.trim()):null)
+     const [a,b,c,d,e]=vals
+     out.textContent=(a!==null&&b!==null&&b>0?'Total estimé · '+(a+b)+' min':'Durées à compléter')+' · '+(c!==null&&d!==null&&e!==null&&e>0?(c+d*e)+' feuilles recto, hors options':'Impression à préciser')
+    }
+    inputs.forEach(i=>i.oninput=calc);calc()
+    node(panel,'small','Calcul ponctuel. Changer de choix ou quitter la page efface ces valeurs.')
+   }
+  }
+  return b
+ })
+}
+
 function simulator10(where){
  const d=detail(where,'Simuler la rentabilité')
  node(d,'p','Combien de ventes et de visites pour atteindre ton objectif ?')
@@ -772,7 +910,7 @@ function voix38(parent,input,pdf){
       const box=el('div',''),title=document.createElement('label'),saved=document.createElement('textarea'),clear=document.createElement('button')
       title.textContent='Phrase hors brouillon · non envoyée'
       saved.value=words;saved.readOnly=true;saved.rows=3;title.append(saved)
-      clear.type='button';clear.textContent='Effacer cette phrase';clear.onclick=()=>{saved.value='';box.remove()}
+      clear.type='button';clear.textContent='Effacer cette phrase';clear.onclick=()=>{if(window.confirm('As-tu récupéré cette phrase hors brouillon ? Confirme pour l’effacer.')){saved.value='';box.remove()}}
       box.append(title);box.append(clear);saved.focus?.();saved.select?.()
       return
      }
@@ -1023,7 +1161,7 @@ function talk(r){
  node(preview,'small','Pour éviter un calcul incomplet, indique un seul prix et un coût total en euros. Exemple · prix 10 coût 3. Tu peux aussi garder ta question telle quelle.')
  }
  }};
- assist05(a,input,ok?data:[],ok?r:{neutral35:true},updatePreview);
+ versions54(a,input);assist05(a,input,ok?data:[],ok?r:{neutral35:true},updatePreview);
  const buttons=node(a,'div');buttons.className='actions';buttons.id='submit35';buttons.hidden=!!pending||!input.value.trim();
  action(buttons,'Poser ma question',()=>submit04('question'), 'on');action(buttons,'Suivre toutes les 15 min',()=>submit04('suivi'));
  const note=node(a,'small','Ta question reste dans ton espace privé. Le suivi la réexamine toutes les 15 min. Aucun envoi externe.');note.id='privacy35';note.hidden=buttons.hidden;
@@ -1111,10 +1249,10 @@ if($('question04')?.dictating38?.())return say('Termine ta dictée avant de chan
  let read35=null;let id=++epoch;busy(true);tab=t;say('Lecture en cours…');view.replaceChildren();
 try{
 if(t==='tasks'||t==='talk'){let r=await rpc('business_work');if(epoch!==id)return;if(r.scope!=='OWNER_FOS_BUSINESS_WORK_ONLY'||!Array.isArray(r.items))throw Error();
-work=r.items;read35=r.fil;if(t==="talk")talk(r);else dashboard(r,ownerOnly)}
+work=r.items;read35=r.fil;if(t==="talk")talk(r);else {dashboard(r,ownerOnly);if(copie54||draft){const card=node(view,'article');node(card,'h3','À reprendre');node(card,'p','Un texte reste dans cet onglet jusqu’au verrouillage.');action(card,'Reprendre le texte',()=>show('talk'))}}}
 if(t==='sales'){let r=await rpc('commerce_evidence');if(epoch!==id)return;if(r.scope!=='INTERNAL_LEDGER_ONLY')throw Error();node(view,'h2','Commandes réelles');node(view,'small','Registre interne · '+stamp(r.observedAt));for(const [k,l] of [['livePaidOrders','Commandes payées'],['liveDelivered','Livraisons'],['livePaidWebhookSessions','Sessions de paiement confirmées']]){let a=node(view,'article');node(a,'strong',Number.isSafeInteger(r[k])&&r[k]>=0?r[k]:'—');node(a,'p',l);if(k==='livePaidOrders'){
 const aide=a;node(aide,'strong','Un paiement ne prouve pas la livraison.');node(aide,'p',!r.observedAt||!Number.isFinite(Date.parse(r.observedAt))?'Date du relevé inconnue. Actualise les chiffres avant de conclure.':conseil42(r));node(aide,'small','Les sessions de paiement servent au contrôle. Ne les additionne pas aux commandes.')
-}}node(view,'p','Tests exclus. Ces nombres ne donnent ni le bénéfice ni le solde bancaire.')}
+}}node(view,'p','Tests exclus. Ces nombres ne donnent ni le bénéfice ni le solde bancaire.');parcours51(view);simulator10(view)}
 if(t==='chat'){let r=await rpc('ai_archive_page',{p_before_key:before});if(epoch!==id)return;if(r.scope!=='OWNER_FOS_CHAT_ONLY'||!Array.isArray(r.messages))throw Error();node(view,'h2','Archives des échanges antérieurs');if(!r.messages.length)node(view,'p','Aucun échange sur cette page.');for(let x of r.messages.reverse()){let d=node(view,'details');node(d,'summary',x.prompt||'Demande');node(d,'small',stamp(x.createdAt));node(d,'p',x.answer||'Réponse non disponible')}if(r.nextBeforeKey)node(view,'button','Échanges précédents').onclick=()=>{show('chat',r.nextBeforeKey);window.scrollTo(0,0)}}
 ready06();$('login').hidden=true;$('email').value='';$('home').hidden=false;for(let k of ['talk','tasks','sales','chat']){$(k).className=k===t?'on':'';$(k).setAttribute('aria-pressed',String(k===t))}say('');return read35
 }catch(e){if(epoch!==id)return;if(!work||['401','403'].includes(e.message))clearAll('Lecture propriétaire non confirmée. Espace fermé.');else{view.replaceChildren();say('Lecture indisponible. Actualise pour réessayer.')}}finally{if(epoch===id)busy(false)}}
