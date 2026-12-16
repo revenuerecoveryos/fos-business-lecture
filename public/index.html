@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; img-src 'self' data:; script-src 'sha256-jXA0JRX6cjbur0tva9p2bgYmFWBWUQ4MfazJ4E7gIqY='; style-src 'sha256-cz520dO6hTFfkxXooqxtwvW+nyn7zqr76HmMwxFQHRc='; connect-src https://zqdtyixpezjofhuiaeaq.supabase.co; form-action 'none'; base-uri 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070e10"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" sizes="32x32" href="/fos32.png"><link rel="apple-touch-icon" href="/fos192.png"><title>FOS Business · Pilotage</title>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; img-src 'self' data:; script-src 'sha256-N65TpCEnz9c5YIHeEBXMWZRtbQx7TcOb0wTRBXPq2oY='; style-src 'sha256-BDIreWLyRySy5Zc3jWrUXXzvDbtfDCGjDua9cibmmsk='; connect-src https://zqdtyixpezjofhuiaeaq.supabase.co; form-action 'none'; base-uri 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070e10"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" sizes="32x32" href="/fos32.png"><link rel="apple-touch-icon" href="/fos192.png"><title>FOS Business · Pilotage</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#f5fbfb;background:radial-gradient(ellipse at top left,#103436,transparent 55%),#070e10;min-height:100vh;font:16px/1.5 system-ui;overflow-wrap:anywhere;color-scheme:dark}main{max-width:670px;margin:auto;padding:24px 18px 50px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}strong{font-size:29px;letter-spacing:-1px}b,h1{color:#ffdc9b}small,footer,p{color:#bdd1d2}small,footer{font-size:14px}h1{font-size:clamp(26px,6vw,36px);line-height:1.16;margin:32px 0 12px;letter-spacing:-1px}h2{font-size:21px;margin:12px 0}article,details{background:#101d20;border:1px solid #38585c;border-radius:20px;padding:18px;margin:12px 0}button,input{font:inherit;width:100%;border-radius:14px;padding:12px;min-height:48px;color:inherit;background:#091417;border:1px solid #5b8385;margin:6px 0 12px}button{background:#123338;border-color:#509e9e;color:#a6fbf3;cursor:pointer;font-weight:650}button:disabled{opacity:.55}button.on{color:#072224;background:#88eee3}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ffd585}summary{cursor:pointer;font-weight:650;min-height:32px}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}nav button{font-size:14px;padding:9px 2px}.row button{width:auto;font-size:14px;margin:4px 0}p{white-space:pre-wrap;margin:8px 0 14px}#msg{color:#ffdc9b}#msg:empty{margin:0}footer{margin-top:24px;border-top:1px solid #325054;padding-top:12px}em{font-style:normal;color:#98f1e7}label{display:block;margin-top:12px}[hidden]{display:none!important}
 
@@ -537,7 +537,30 @@ body:is(.dawn,:not(.dawn)) #home #view.page62-sales>article.nombre62:nth-of-type
 #home #view article.brief34:has(>h2+p)>h2{max-width:none}
 #home #view article.brief34 .compte62,#home #view article.brief34 .link34{clear:both}
 @media(min-width:570px){#home #view article.brief34:has(>h2+p):before{width:205px;height:135px}}
-</style><main hidden><header><strong>FOS<span>✦</span></strong><small>BUSINESS · 65</small><button id="switch20" aria-label="Changer de thème">Clair</button></header><div id="sky20"><h1>Mon espace<br><b>FOS Business</b></h1></div><p role="status" id="msg"></p>
+/* Garde une marge sous la dictée sur les petits écrans et le clavier réduit. */
+@media(max-width:350px) {
+ main:has(#home:not([hidden])){padding-top:6px}
+ main:has(#home:not([hidden])) header{margin-bottom:6px}
+ #home>.row{top:8px}
+ body:is(.dawn,:not(.dawn)) #home #view article.brief34:first-child{padding:10px 11px 0;margin-bottom:8px}
+ #home #view article.brief34 .compte62>div button{font-size:12px}
+ #home #view .voice>h2{font-size:18px;margin-bottom:4px}
+ #home #view article.brief34 .cause62>summary{min-height:44px;padding:6px 0}
+ #home #view .voice .vox38{margin-top:5px}
+ #home #view .voice #question04{line-height:1.26;min-height:56px;padding:6px 10px}
+}
+#home #view #direct63:not([hidden]){border-left:3px solid var(--glow);border-radius:8px 18px 18px 8px}
+#home #view .lecture63 strong+small{margin-top:6px}
+#home #view .lecture63 strong+small.signe66{font:650 14px/1.45 system-ui;color:var(--gold);margin:7px 0}
+#home #view article.brief34 .lecture63 small.signe66{color:#ffdc91}
+#home #view .lecture62 .retour66 p{margin:0 0 12px}
+#home #view .lecture62 .retour66 strong{font:700 17px/1.35 system-ui;color:var(--rose64);display:block;margin:4px 0}
+#home #view .lecture62 .retour66 summary{color:var(--rose64)}
+@media(max-height:475px){
+ #home #view .voice #question04{scroll-margin:12px 0 90px}
+ #home #view .voice button{scroll-margin:10px 0 88px}
+}
+</style><main hidden><header><strong>FOS<span>✦</span></strong><small>BUSINESS · 66</small><button id="switch20" aria-label="Changer de thème">Clair</button></header><div id="sky20"><h1>Mon espace<br><b>FOS Business</b></h1></div><p role="status" id="msg"></p>
 <section id="login"><h1>Bienvenue <span>✦</span></h1><article id="quick" hidden><button class="on" id="unlock">Déverrouiller FOS</button><small>Ou utilise ton code e-mail ci-dessous.</small></article>
 <article><label for="email">Mon adresse professionnelle</label><input id="email" type="email" autocomplete="email" required placeholder="nom@exemple.fr">
 <button id="send" class="on">Recevoir un code par e-mail</button>
@@ -1611,6 +1634,8 @@ function atelier64(signal,actif,r,champ,a,trace){
    note('Lecture des missions affichées. Aucun budget engagé.')
    return
   }
+  const dernier=infos.situer('progres')
+  if(dernier)partie('Dernière fiche analysée',dernier)
   partie('Qui s’en charge ?',infos.consulter('revues')[1])
   const ouverts=rows.filter(x=>trace(x))
   const n=k=>ouverts.filter(x=>trace(x)?.[0]===k).length
@@ -1982,6 +2007,34 @@ function univers58(parent,r,champ){
 }
 
 // Une lecture locale des seules données déjà chargées. Aucun mandat issu d'une question.
+// Une seule analyse datée, et un extrait limité au bloc courant de la fiche.
+function couverture66(x,r){
+ if(!x||!fresh35(r)||vigilance61(x)||x.ownerActionRequired!==false||x.state!=='ACTIF'||x.proof!=='DOCUMENTE'||typeof x.nextAction!=='string')return ''
+ const courant=x.nextAction.split(/\r?\nHistorique conservé(?:\r?\n|$)/u)[0].trim()
+ const capture=courant.match(/^FOS · (\d{2}\/\d{2} \d{2}:\d{2}) Paris · ([1-9]\d{0,2}) pages?, (0|[1-9]\d{0,3})\/([1-9]\d{0,3}) repères HTML\. [0-3]\d\/[01]\d [0-2]\d:[0-5]\d · Registre global · \d+ commandes? payées? hors tests\. Chercher une intention d’achat datée\. Aucun achat test ni relance\.$/u)
+ if(!capture||+capture[3]>+capture[4])return ''
+ const analyse=Date.parse(x.review?.checked),lecture=Date.parse(r.retrievedAt)
+ if(!Number.isFinite(analyse)||!Number.isFinite(lecture)||lecture<analyse||lecture-analyse>1200000||Date.parse(r.pilot?.lastReview)!==analyse)return ''
+ if(Date.now()<lecture||Date.now()-analyse>=1200000)return ''
+ try{
+ const fmt=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})
+ const instant=t=>Object.fromEntries(fmt.formatToParts(t).map(k=>[k.type,k.value]))
+ let correspond=false
+ for(let i=0;i<=15;i++){
+   const k=instant(analyse-i*60000)
+   if(capture[1]===k.day+'/'+k.month+' '+k.hour+':'+k.minute)correspond=true
+ }
+ if(!correspond)return ''
+ return 'Contrôle du '+capture[1]+' (Paris) · '+capture[2]+(+capture[2]===1?' page examinée. ':' pages examinées. ')+capture[3]+(+capture[3]===1?' élément repéré sur ':' éléments repérés sur ')+capture[4]+'. Ce contrôle ne mesure ni les visites ni les achats.'
+ }catch{return ''}
+}
+function acces66(){
+ return 'Si le paiement est déjà confirmé, retrouve d’abord la commande sur le canal d’achat. Vérifie le droit d’accès, le bon lot et sa réouverture. Ne demande pas un second paiement. Une livraison déclarée ne confirme pas que la personne a pu ouvrir les fichiers.'
+}
+function signal66(){
+ return 'Une visite, un clic et une ouverture de paiement sont trois étapes différentes. Pour situer le frein, il faut les relier à la même offre, au même canal et aux mêmes dates, en écartant les essais. L’ouverture du paiement seule ne prouve ni l’intention d’une personne ni une vente.'
+}
+
 function questions63(r){
  const p=r.pilot||{},rows=r.items||[],ids=liste62(rows)
  const decidable=ids&&rows.every(x=>typeof x.ownerActionRequired==='boolean')
@@ -2029,6 +2082,7 @@ function questions63(r){
  }
  const consulter=k=>{
   if(!fresh35(r))return ['Bilan à actualiser','Actualise avant de décider.']
+  if(k==='acces')return ['Accès après achat',acces66()]
   if(k==='revues')return ['Qui s’en charge ?',personnes()]
   if(k==='echec')return ['Ce qui bloque',panne()]
   if(k==='ventes')return ['Les ventes',commercial()]
@@ -2042,14 +2096,17 @@ function questions63(r){
   const t=match62(txt).replace(/[^a-z0-9]+/g,' ').trim()
   if(!t||t.length>240)return []
   const sujets=[
-    ['decision',/\b(valid(er|ation|ations)|arbitrer|arbitrages?|decisions?|sans moi|besoin de moi|mon avis|a moi|pour moi|dois je|mon intervention)\b/],
-    ['echec',/\b(bloqu(e|ent|age|ages|er)|pannes?|echoue|echecs?|problemes?|coince|freins?)\b/],
-    ['revues',/\b(qui s en (charge|occupe)|responsables?|en retard|retards?|revues?|echeances?|travaille|en cours)\b/],
-    ['ventes',/\b(ventes?|clients?|commandes?|livraisons?|canaux|acheteurs?|argent|chiffre d affaires|acquisition|vendu|gagne|revenus?)\b/],
-    ['progres',/\b(neuf|nouvelles?|avance(es?|r)?|bilan|progres|resultats?|ou en (est|es|suis|sommes)|le point|quoi de nouveau|priorites?|derniere analyse)\b/]]
-  return sujets.filter(([,re])=>re.test(t)).map(([k])=>k)
+    ['acces',/\b(deja paye[es]*|paye deux fois|repai[et]|payer (a nouveau|encore|de nouveau)|recuperer (mon|mes|son|ses|le|les) (achat|pdf|fichier|lien|coffret)s?|rouvrir|reouvrir|double paiement)\b/],
+    ['decision',/\b(valid(er|ation|ations)|arbitrer|arbitrages?|decisions?|sans moi|besoin de moi|mon avis|a moi|pour moi|dois je|mon intervention|je fais quoi|j ai quoi a faire|que dois je faire|je dois (faire|agir|intervenir|valider)|c est a moi de|tu as besoin de moi)\b/],
+    ['echec',/\b(bloqu(e|ent|age|ages|er)|pannes?|echoue|echecs?|problemes?|coince|freins?|ca bloque|ce qui cloche|qu est ce qui (ne )?va pas|ne marche pas|a rate|a plante)\b/],
+    ['revues',/\b(qui s en (charge|occupe)|responsables?|en retard|retards?|revues?|echeances?|travaille|en cours|qui fait quoi|qui gere|qui s y colle|tu bosses sur quoi|qui (y )?bosse|qui (le )?fait)\b/],
+    ['ventes',/\b(ventes?|clients?|commandes?|livraisons?|canaux|acheteurs?|argent|chiffre d affaires|acquisition|vendu|gagne|revenus?|chiffres? de vente|ca rapporte|on vend|ca se vend|ventes?|achete|achetent|paniers?|paiements?|clics?|visites?|conversion|intentions? d achat)\b/],
+    ['progres',/\b(neuf|nouvelles?|avance(es?|r)?|bilan|progres|resultats?|ou en (est|es|suis|sommes)|le point|quoi de nouveau|priorites?|derniere analyse|j en suis ou|on en est ou|t en es ou|ca donne quoi|ca en est ou|quoi de fait|as (tu )?fait|a ete fait|a change|a bouge|ca avance|tu en es ou|tu en es ou sur)\b/]]
+  const codes=sujets.filter(([,re])=>re.test(t)).map(([k])=>k)
+  return codes.includes('acces')&&!/\b(ventes?|canaux|visites?|conversion|combien|marge|acquisition)\b/.test(t)?codes.filter(k=>k!=='ventes'):codes
  }
- return {lire,consulter,unique,source,bilan:bilan?.checked}
+ const situer=k=>!['progres','ventes'].includes(k)?'':couverture66(unique(),r)
+ return {lire,consulter,unique,source,situer,bilan:bilan?.checked}
 }
 function ajouts63(hero,r,info){
  const stats=hero.querySelector?.('.compte62')
@@ -2071,7 +2128,10 @@ function ajouts63(hero,r,info){
    panel.hidden=!actif;panel.replaceChildren()
    if(!actif)return
    const [label,texte]=info.consulter(options[i])
-   node(panel,'strong',label);node(panel,'p',texte)
+   node(panel,'strong',label)
+   const precis=info.situer(options[i])
+   if(precis)node(panel,'small',precis).className='signe66'
+   node(panel,'p',texte)
   }
  }
  stats.after(panel)
@@ -2082,9 +2142,13 @@ function local63(destination,valeur,info,r){
  destination.hidden=questions.length===0||!fresh35(r)
  if(destination.hidden)return
  node(destination,'small','Lecture locale · par mots-clés')
+ let situe=false
  for(const k of questions){
   const [titre,texte]=info.consulter(k)
-  node(destination,'strong',titre);node(destination,'p',texte)
+  node(destination,'strong',titre)
+  const precis=!situe&&info.situer(k)
+  if(precis){node(destination,'small',precis).className='signe66';situe=true}
+  node(destination,'p',texte)
  }
  node(destination,'small','Bilan · '+stamp(info.bilan)+' (Paris). Passage interne · '+stamp(r.pilot.at)+' (Paris). Cette lecture ne lance aucune action.')
 }
@@ -2110,7 +2174,8 @@ function talk(r){
   if(ok&&!mine.length&&sansDecision)node(hero,'small','Tu n’as rien à décider sur '+(r.items.length===1?'cette mission':'ces '+r.items.length+' missions')+'.').className='perimetre62'
   const avertir63=mine.length?vigilance61(mine[0]):!blocks.length&&!p.failures?vigilance61(tri10(r).checks[0]):''
   const explication=echec?(recherche?'Une recherche a échoué.':'Une mission a échoué.')+' Effets et coût à vérifier avant toute relance.':short(body)||'Consulte les dernières preuves.'
-  node(hero,'p',!ok?'Le suivi est incomplet ou trop ancien. Actualise avant de décider.':avertir63||(mine.length?short(title)||'Consulte la mission concernée.':echecSeul65?'Il faut vérifier son résultat et son coût avant de réessayer.':explication))
+  const sujet66=echecSeul65&&recherche&&/\bfiabilit[eé]\b/iu.test(match62(echec.title))&&/\bmemoire\b/u.test(match62(echec.title))
+  node(hero,'p',!ok?'Le suivi est incomplet ou trop ancien. Actualise avant de décider.':avertir63||(mine.length?short(title)||'Consulte la mission concernée.':echecSeul65?sujet66?'Fiabilité et mémoire · Vérifier le résultat et le coût avant toute relance.':'Il faut vérifier son résultat et son coût avant de réessayer.':explication))
   if(ok){
    const stats=node(hero,'div');stats.className='compte62'
    for(const [n,texte] of [[p.done,p.done===1||p.done===0?'Nouveauté':'Nouveautés'],[p.due,'En retard'],[p.failures,p.failures===1?'Échec':'Échecs']]){
@@ -2283,7 +2348,7 @@ if(t==='sales'){let r=await rpc('commerce_evidence');if(epoch!==id)return;if(r.s
  const fiables=valide&&chiffres.every(n=>Number.isSafeInteger(n)&&n>=0)
  const zero=fiables&&chiffres.every(n=>n===0)
  node(aide,'h3',!fiables?'Relevé à vérifier':zero?'Aucune vente enregistrée ici':new Set(chiffres).size!==1?'Les totaux diffèrent':'Livraisons à confirmer')
- node(aide,'p',!valide?'Date du relevé inconnue. Actualise les chiffres avant de conclure.':zero?'On ignore combien de personnes ont vu l’offre ou commencé un achat. Impossible de dire où elles s’arrêtent.':conseil42(r))
+ node(aide,'p',!valide?'Date du relevé inconnue. Actualise les chiffres avant de conclure.':zero?'Il manque les visites et les débuts de paiement. Sans ces chiffres, on ne sait pas où les acheteurs s’arrêtent.':conseil42(r))
  const chemin63=detail(aide,'Où se perd une vente ?');chemin63.className='parcours63'
  for(const [nom,point] of [
   ['Visibilité','Qui a vu cette offre sur ce canal et sur quelle période ?'],
@@ -2296,7 +2361,14 @@ if(t==='sales'){let r=await rpc('commerce_evidence');if(epoch!==id)return;if(r.s
  ]){
   const repere=detail(chemin63,nom);node(repere,'p',point)
  }
+ node(chemin63,'p',signal66())
  node(chemin63,'small','Questions de contrôle. Aucun suivi de visite ajouté.')
+ const retour66=detail(aide,'Le client a déjà payé ?')
+ retour66.className='retour66'
+ node(retour66,'strong','Retrouver son achat')
+ node(retour66,'p',acces66())
+ node(retour66,'strong','Si le paiement est incertain')
+ node(retour66,'p','Rapproche la commande et son règlement sur le canal d’origine. Ce bilan ne permet pas de confirmer un achat individuel.')
  const info=detail(aide,'Comment lire ces chiffres')
  const technique65=view.querySelector?.('article.nombre62:nth-of-type(3)')
  if(technique65&&fiables&&new Set(chiffres).size===1)info.append(technique65)
@@ -2485,6 +2557,26 @@ $('access20').onclick=()=>{$('device20').open=true;$('device20').scrollIntoView(
 window.addEventListener('pagehide',leave20)
 window.addEventListener('storage',e=>{if(e.key===wait20)quota20()})
 quota20()
+// Conserver la saisie visible sur réduction sans toucher au focus ni au texte.
+function recadrer66(){
+ const q=$('question04')
+ if(!q||document.activeElement!==q||q.hidden||!q.isConnected||typeof window.requestAnimationFrame!=='function')return
+ window.requestAnimationFrame(()=>{
+  if(document.activeElement!==q||!q.isConnected||q.disabled||window.visualViewport?.scale>1.01)return
+  const port=window.visualViewport
+  const haut=(port?.offsetTop||0)+6
+  const frame=(port?.height||window.innerHeight)+(port?.offsetTop||0)
+  const barre=document.querySelector('#home nav')?.getBoundingClientRect?.()
+  const bas=Math.min(frame,barre&&barre.top>haut?barre.top:frame)-8
+  const b=q.getBoundingClientRect(),h=bas-haut
+  if(h<64||!b.height||(b.top>=haut&&b.bottom<=bas)||(h<b.height&&b.top<=haut&&b.bottom>=bas))return
+  const delta=b.top-haut-Math.max(0,(h-b.height)/2)
+  if(Math.abs(delta)>1)window.scrollTo({top:Math.max(0,window.scrollY+delta),left:0,behavior:'instant'})
+ })
+}
+window.addEventListener?.('resize',recadrer66)
+window.visualViewport?.addEventListener?.('resize',recadrer66)
+
 window.setInterval?.(()=>{quota20();$('brief35')?.check35?.();if(access&&Date.now()>=until20)clearAll('Session verrouillée.')},1000)
 
 document.querySelector('main').hidden=false;recover20();
