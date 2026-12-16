@@ -1,0 +1,82 @@
+name: Test du message de réception FOS 35
+on:
+  push:
+    branches: [fos-ux-37]
+    paths: [.github/workflows/fos-ux-37.yml]
+permissions: {}
+concurrency: fos-ux-37
+jobs:
+  texte:
+    if: github.repository_id == '1498057580' && github.event.before == '0d28b9caf7305387bede3629ffb17bccfe36fd26' && github.run_number == 1 && github.run_attempt == 1 && github.ref == 'refs/heads/fos-ux-37'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    outputs:
+      data: ${{ steps.infer.outputs.data }}
+    steps:
+      - name: Préparer les dépendances
+        run: |
+          set -eu
+          test "$(date -u +%s)" -lt "$(date -ud '2026-12-16 12:30' +%s)"
+          python3 -m venv v
+          v/bin/pip install -q --only-binary=:all: --index-url https://download.pytorch.org/whl/cpu torch==2.8.0+cpu
+          v/bin/pip install -q --only-binary=:all: transformers==4.57.3 safetensors==0.6.2
+          mkdir model
+          for f in config.json tokenizer.json tokenizer_config.json vocab.json merges.txt model.safetensors; do
+            curl -fsSL --proto '=https' --proto-redir '=https' --max-time 240 "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/7ae557604adf67be50417f59c2c2f167def9a775/$f" -o "model/$f"
+          done
+          echo 'fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe  model/model.safetensors' | sha256sum -c -
+      - id: infer
+        name: Proposer une seule variante
+        run: |
+          set -eu
+          test "$(date -u +%s)" -lt "$(date -ud '2026-12-16 12:30' +%s)"
+          env -i HOME="$RUNNER_TEMP" PATH="/usr/bin:/bin" HF_HUB_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1 v/bin/python - <<'PY'
+          import torch,json
+          from transformers import AutoTokenizer,AutoModelForCausalLM
+          torch.set_num_threads(2)
+          t=AutoTokenizer.from_pretrained('model',local_files_only=True,trust_remote_code=False)
+          m=AutoModelForCausalLM.from_pretrained('model',local_files_only=True,use_safetensors=True,trust_remote_code=False,dtype=torch.float32).eval()
+          prompt="Remplace le message technique « Réception incertaine » dans une application mobile par une phrase naturelle en français de dix mots maximum. Dis que tu ne sais pas encore si la demande a été reçue. Aucune instruction ou promesse. Donne seulement la phrase."
+          x=t.apply_chat_template([dict(role='user',content=prompt)],tokenize=True,add_generation_prompt=True,return_tensors='pt')
+          assert x.shape[1]<=192
+          with torch.inference_mode():
+              y=m.generate(x,attention_mask=torch.ones_like(x),max_new_tokens=40,do_sample=False,num_beams=1,pad_token_id=t.eos_token_id)
+          z=y[0,x.shape[1]:]
+          json.dump(dict(candidate=t.decode(z,skip_special_tokens=True).strip(),input=x.shape[1],output=len(z)),open('fragment.json','w'))
+          PY
+          echo "data=$(base64 -w0 fragment.json)" >> "$GITHUB_OUTPUT"
+  preuve:
+    if: github.run_number == 1 && github.run_attempt == 1
+    needs: texte
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      attestations: write
+      id-token: write
+    steps:
+      - name: Tester la variante dans la notification
+        env:
+          PROPOSITION: ${{ needs.texte.outputs.data }}
+        run: |
+          python3 - <<'PY'
+          import json,base64,os,re,hashlib
+          a=json.loads(base64.b64decode(os.environ['PROPOSITION'],validate=True))
+          s=a['candidate']
+          assert type(s)==str and len(s)<=512 and 0<a['input']<=192 and 0<a['output']<=40
+          message=s+' Vérifie le fil sans renvoyer la demande.'
+          checks={'court':0<len(s.split())<=10 and len(message)<=110,'simple':s.isprintable() and not re.search(r'[<>@:/{}]|https|[0-9]',s),'incertitude':bool(re.search(r'pas encore|ne sai[st] pas|sans confirmation|pas sûr|pas certain|incertain|pas pu',s.lower())),'objet':bool(re.search(r'demande|message|envoi|réception|reçu',s.lower())),'aucune_relance':not re.search('renvo|réessa|relanc|cliqu|recommenc|envoie|sera |bientôt',s.lower())}
+          a.update(checks=checks,decision='RELECTURE' if all(checks.values()) else 'ECARTER',baseline='68ebfcdbd1cb21f1f57f07b76613ab743f6264f9',model='Qwen/Qwen2.5-0.5B-Instruct',revision='7ae557604adf67be50417f59c2c2f167def9a775',commit=os.environ['GITHUB_SHA'],run=os.environ['GITHUB_RUN_ID'],attempt=int(os.environ['GITHUB_RUN_ATTEMPT']),publication=False)
+          raw=json.dumps(a,sort_keys=True,separators=(',',':')).encode()
+          open('ux37.json','wb').write(raw)
+          print('FOS37_B64='+base64.b64encode(raw).decode())
+          print('FOS37_SHA='+hashlib.sha256(raw).hexdigest())
+          PY
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: ux37.json
+          create-storage-record: false
+      - name: Vérifier la signature et la révision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh attestation verify ux37.json --repo "$GITHUB_REPOSITORY" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/fos-ux-37.yml" --source-digest "$GITHUB_SHA" --deny-self-hosted-runners
