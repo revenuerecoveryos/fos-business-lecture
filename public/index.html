@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; img-src 'self' data:; script-src 'sha256-utbr0AG5XYeqVQzroORcUCT/+CaiGGTeQmLl6ch6YKE='; style-src 'sha256-/mtVSeIFUVFeiRwQ3Fwrlk4zFFibVtBKcPCejPMTYDg='; connect-src https://zqdtyixpezjofhuiaeaq.supabase.co; form-action 'none'; base-uri 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070e10"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" sizes="32x32" href="/fos32.png"><link rel="apple-touch-icon" href="/fos192.png"><title>FOS Business · Pilotage</title>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; img-src 'self' data:; script-src 'sha256-QcfvwNWRBqQw733aDZCf8bv6C6OmTUuhuvYXXl9B++k='; style-src 'sha256-KbzCqVlXGuPSZdZ24CiJrTlGRBlFhYRutNkjB3Y08MM='; connect-src https://zqdtyixpezjofhuiaeaq.supabase.co; form-action 'none'; base-uri 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070e10"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" sizes="32x32" href="/fos32.png"><link rel="apple-touch-icon" href="/fos192.png"><title>FOS Business · Pilotage</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#f5fbfb;background:radial-gradient(ellipse at top left,#103436,transparent 55%),#070e10;min-height:100vh;font:16px/1.5 system-ui;overflow-wrap:anywhere;color-scheme:dark}main{max-width:670px;margin:auto;padding:24px 18px 50px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}strong{font-size:29px;letter-spacing:-1px}b,h1{color:#ffdc9b}small,footer,p{color:#bdd1d2}small,footer{font-size:14px}h1{font-size:clamp(26px,6vw,36px);line-height:1.16;margin:32px 0 12px;letter-spacing:-1px}h2{font-size:21px;margin:12px 0}article,details{background:#101d20;border:1px solid #38585c;border-radius:20px;padding:18px;margin:12px 0}button,input{font:inherit;width:100%;border-radius:14px;padding:12px;min-height:48px;color:inherit;background:#091417;border:1px solid #5b8385;margin:6px 0 12px}button{background:#123338;border-color:#509e9e;color:#a6fbf3;cursor:pointer;font-weight:650}button:disabled{opacity:.55}button.on{color:#072224;background:#88eee3}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ffd585}summary{cursor:pointer;font-weight:650;min-height:32px}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}nav button{font-size:14px;padding:9px 2px}.row button{width:auto;font-size:14px;margin:4px 0}p{white-space:pre-wrap;margin:8px 0 14px}#msg{color:#ffdc9b}#msg:empty{margin:0}footer{margin-top:24px;border-top:1px solid #325054;padding-top:12px}em{font-style:normal;color:#98f1e7}label{display:block;margin-top:12px}[hidden]{display:none!important}
 
@@ -228,7 +228,13 @@ body.dawn #view .voice .vox38 button{background:#243553;color:white}
 #univers58 .signal59:not(:empty){border-left:2px solid var(--glow);padding-left:12px;margin:15px 0}
 #univers58 .choix58,#univers58 h3{scroll-margin-top:74px}
 #univers58 .choix58{grid-template-columns:repeat(auto-fit,minmax(min(46%,132px),1fr))}
-</style><main hidden><header><strong>FOS<span>✦</span></strong><small>BUSINESS · 59</small><button id="switch20" aria-label="Changer de thème">Clair</button></header><div id="sky20"><h1>Mon espace<br><b>FOS Business</b></h1></div><p role="status" id="msg"></p>
+#univers58 .suivi60>details{border:1px solid var(--edge);padding:12px}
+#univers58 .suivi60 details details{border-top:1px solid var(--edge);border-radius:0;padding:8px 0}
+#univers58 .suivi60 summary{line-height:1.55;min-height:44px;overflow-wrap:anywhere;white-space:normal}
+#univers58 .suivi60 strong{color:var(--glow);font-size:15px;line-height:1.6}
+#univers58 .suivi60>p{border-left:2px solid var(--glow);padding-left:12px}
+#univers58 .suivi60 p{line-height:1.5;font-size:15px}
+</style><main hidden><header><strong>FOS<span>✦</span></strong><small>BUSINESS · 60</small><button id="switch20" aria-label="Changer de thème">Clair</button></header><div id="sky20"><h1>Mon espace<br><b>FOS Business</b></h1></div><p role="status" id="msg"></p>
 <section id="login"><h1>Bienvenue <span>✦</span></h1><article id="quick" hidden><button class="on" id="unlock">Déverrouiller FOS</button><small>Ou utilise ton code e-mail ci-dessous.</small></article>
 <article><label for="email">Mon adresse professionnelle</label><input id="email" type="email" autocomplete="email" required placeholder="nom@exemple.fr">
 <button id="send" class="on">Recevoir un code par e-mail</button>
@@ -276,7 +282,7 @@ function draw(items,current=true){
  node(d,'small','Fiche mise à jour · '+stamp(x.updatedAt))
  }}
 function dashboard(r,ownerOnly=false){
- const a=node(view,'article'),p=r.pilot;
+ const a=node(view,'article'),p=r.pilot;let mesure59
  if(!p){node(a,'h2','État du moteur indisponible')}
  else{
  const age=Date.parse(r.retrievedAt)-Date.parse(p.at),lag=Date.parse(r.retrievedAt)-Date.parse(p.reviewRun);
@@ -287,13 +293,14 @@ function dashboard(r,ownerOnly=false){
  node(a,'small','Traitements internes des priorités, capacités et ventes.');
  node(a,'p',count35(p.seen,'obligation suivie','obligations suivies')+' · '+count35(p.due,'revue échue','revues échues')+' · '+p.failures+' en échec');
  node(a,'p',reviewOK?count35(p.newReviews,'nouvelle analyse','nouvelles analyses')+' au dernier passage. Dernier changement le '+stamp(p.lastReview)+'.':'Analyse des revues à confirmer.');
- if(p.match==='CONCORDANT'&&Number.isInteger(p.missing))node(a,'small',count35(p.missing,'canal','canaux')+' à qualifier sur '+p.channels+'.');else node(a,'small','Mesures commerciales à vérifier.')
+ mesure59=node(a,'small','Mesures commerciales à vérifier.')
  }
  const mine=work.filter(x=>x.ownerActionRequired===true),reviews=work.filter(x=>x.review);
  const status35=node(view,'h2')
  let current35=fresh35(r)
  const validate35=()=>{
  if(!current35&&p)a.children[0].textContent='Contrôle à actualiser'
+ if(mesure59)mesure59.textContent=current35&&canaux59(r.fil.find(x=>x.kind==='bilan')?.result,p).mesurer?count35(p.missing,'canal','canaux')+' à qualifier sur '+p.channels+'.':'Mesures commerciales à vérifier.'
  status35.textContent=!current35?'Missions à actualiser':mine.length===1?'Une mission pour toi':mine.length?mine.length+' missions pour toi':'Aucun geste demandé dans ces missions'}
  status35.id='brief35';validate35()
  status35.check35=()=>{if(current35&&!fresh35(r)){current35=false;validate35();paint()}}
@@ -429,20 +436,21 @@ function links04(parent,question){
 
 function action(parent,label,fn,style=''){const b=node(parent,'button',label);b.onclick=()=>{if(!waiting)return fn()};b.className=style;return b}
 function detail(el,label){const d=node(el,'details');node(d,'summary',label);return d}
-function resultBox(box,x,history=false){
+function resultBox(box,x,history=false,doute=false){
  const r=x.result||{};
  node(box,'small',(x.stopped?'Suivi arrêté':x.kind==='question'?'Question ponctuelle':x.kind==='bilan'?'Bilan automatique':'Suivi programmé')+' · '+stamp(x.at));
  if(x.status==='ERREUR')node(box,'p','Le contrôle a échoué. Le résultat ci-dessous est le dernier conservé.');
  if(x.status==='EN_ATTENTE')node(box,'p','En attente du premier contrôle du serveur.');
  if(r.answer)node(box,'p',r.answer).className='now';
- if(r.next){node(box,'em',history?'Étape consignée · à vérifier':'Prochaine étape proposée');node(box,'p',r.next)}
+ if(doute)node(box,'small','Mesures à rapprocher du bilan. Vérifie les noms et les totaux des canaux.')
+ if(r.next){node(box,'em',history||doute?'Étape consignée · à vérifier':'Prochaine étape proposée');node(box,'p',r.next)}
  if(x.checked&&x.kind!=='question'&&!x.stopped&&Date.now()-Date.parse(x.checked)>25*60000)node(box,'p','Dernier contrôle ancien. Actualise pour vérifier la reprise.');
  if(x.checked)node(box,'small','Contrôle · '+stamp(x.checked)+'  /  Résultat · '+stamp(x.changed));
  if(x.previous)node(box,'small',' · Version précédente du '+stamp(x.previous));
  if(r.blocks?.length){const d=detail(box,'Blocages à instruire · '+r.blocks.length);for(const v of r.blocks){node(d,'em',v.owner);node(d,'p',v.action);node(d,'small',v.when)}}
- if(r.channels?.length){const d=detail(box,'Diagnostic par canal · '+r.channels.length);
- for(const c of r.channels){node(d,'em',c.canal==='Owned site'?'Site direct':c.canal);node(d,'p',c.step);
- node(d,'small','Source · '+(c.date_utc?String(c.date_utc).slice(0,10):'date inconnue')+' · '+(c.manques||[]).map(k=>({SOURCE_NON_COMPLETE:'source incomplète',DATE_A_REVOIR:'période à revoir',CLICS:'clics manquants',VISITES:'visites manquantes'})[k]||k).join(', '))}}
+ if(Array.isArray(r.channels)&&r.channels.length){const d=detail(box,(doute?'Canaux consignés · à vérifier · ':'Diagnostic par canal · ')+r.channels.length);
+ for(const c of r.channels){if(!c||typeof c.canal!=='string'){node(d,'small','Canal à vérifier.');continue}node(d,'em',c.canal==='Owned site'?'Site direct':c.canal);node(d,'p',c.step);
+ node(d,'small','Source · '+(c.date_utc?String(c.date_utc).slice(0,10):'date inconnue')+' · '+(Array.isArray(c.manques)?c.manques.filter(k=>typeof k==='string'):[]).map(k=>({SOURCE_NON_COMPLETE:'source incomplète',DATE_A_REVOIR:'période à revoir',CLICS:'clics manquants',VISITES:'visites manquantes'})[k]||k).join(', '))}}
  if(r.axes){const d=detail(box,'Pistes commerciales · '+Object.keys(r.axes).length);for(const [k,v] of Object.entries(r.axes)){node(d,'em',k.charAt(0).toUpperCase()+k.slice(1)+' · '+v.etat.replaceAll('_',' ').toLowerCase());node(d,'p',v.suite);node(d,'small',v.preuve||'Preuve manquante')}}
  if(r.reviews?.length){const d=detail(box,'Revues · '+r.reviews.length);for(const v of r.reviews){node(d,'em',v.title);node(d,'p',v.step);node(d,'small',v.reason)}}
 }
@@ -499,7 +507,8 @@ function ideas05(data,r){
  const b=data.find(x=>x.kind==='bilan'),p=r.pilot||{},facts=b?.status==='ANALYSE'?b.result:null;
  const mostRecent=String(last?.text||'');
  const channels=['Pinterest','Instagram','Facebook','YouTube','TikTok'];
- const channel=channels.find(c=>mostRecent.toLowerCase().includes(c.toLowerCase()));
+ const mesure=canaux59(facts,p)
+ const channel=!mesure.doute&&channels.find(c=>mostRecent.toLowerCase().includes(c.toLowerCase()));
  if(!r.neutral35&&work?.some(x=>x.ownerActionRequired))add('Pour toi','Dis-moi juste ce qui attend mon intervention, pourquoi et ce que tu as déjà vérifié.');
  if(channel)add('Dernier sujet','Allez, on avance sur '+channel+'. Dis-moi ce qui bloque les ventes, ce que les chiffres prouvent et quel test préparer en premier.');
  else if(/autono|sans relanc|encha[iî]ne|24 h|tout seul/i.test(mostRecent))add('Suivi des missions','Allez, on enchaîne. Fais le point sur les missions, les résultats vérifiés et les blocages. Quelle est la prochaine priorité ?');
@@ -507,7 +516,7 @@ function ideas05(data,r){
  else if(last?.result?.channels?.length)add('Dernier sujet','Quels canaux de vente faut-il vérifier en priorité, et pourquoi ?');
  else if(last?.result?.reviews?.length)add('Dernier sujet','Quelles revues sont en retard et quelles preuves restent à vérifier ?');
  if(p.failures>0||facts?.blocks?.length)add('Blocage à examiner','Allez, on enchaîne. Dis-moi ce qui bloque, qui s’en charge et quelles missions peuvent avancer sans moi.');
- const missing=facts?.channels?.find(c=>channels.includes(c.canal)&&c.manques?.length);
+ const missing=mesure.mesurer&&mesure.manques.find(c=>channels.includes(c.canal));
  if(missing)add('Mesures manquantes','Que manque-t-il sur '+missing.canal+' pour évaluer les ventes ?');
  if(p.due>0)add('Revues en attente','Quelles missions sont en retard et quelles preuves faut-il actualiser ?');
  add('Point de direction','C’est parti, on fait le point. Qu’est-ce qui a avancé sur mes priorités et mes ventes ? Qu’est-ce qui reste à faire ?');
@@ -569,7 +578,8 @@ function tri10(r){
  const lag=Date.parse(r.retrievedAt)-Date.parse(p.at)
  const checks=rows.filter(x=>x.review).sort((a,b)=>(Date.parse(a.review.due)||Infinity)-(Date.parse(b.review.due)||Infinity))
  const missing=rows.filter(x=>!(x.nextAction||'').trim()&&!x.review?.step)
- const channels=(facts.channels||[]).filter(x=>x.manques?.length)
+ const mesure=canaux59(facts,p)
+ const channels=mesure.mesurer?mesure.manques:[]
  const top=channels.find(c=>c.manques.some(m=>['CLICS','VISITES'].includes(m)))||channels[0]
  const blocks=facts.blocks||[]
  const urgent=mine[0]||checks[0]
@@ -578,9 +588,20 @@ function tri10(r){
  else if(!(lag>=0&&lag<1200000)||p.sync!=='OK'){title='Vérifier le dernier passage';body='Les chiffres disponibles peuvent avoir changé. Actualise avant de décider.'}
  else if(blocks.length||p.failures){title='Éclaircir le blocage';body=blocks[0]?.action||'Vérifier le résultat précédent avant toute relance.'}
  else if(checks.length){title=urgent.title;body=urgent.review.step||urgent.nextAction}
+ else if(mesure.doute){title='Rapprocher les mesures';body='Vérifie les noms et les totaux des canaux avant de choisir une mesure.'}
  else if(top){title='Compléter les mesures · '+top.canal;body=top.step}
  else{title='Vérifier les résultats';body=facts.next||'Consulte les missions et les résultats enregistrés.'}
- return {title,body,mine,checks,missing,channels,top,blocks,facts,b,p}
+ return {title,body,mine,checks,missing,channels,top,blocks,facts,b,p,doute:mesure.doute}
+}
+function canaux59(faits,p){
+ const liste=Array.isArray(faits?.channels)?faits.channels:[]
+ const valides=liste.filter(c=>typeof c?.canal==='string'&&c.canal.trim()&&Array.isArray(c.manques)&&c.manques.every(k=>typeof k==='string'&&k.trim()))
+ const noms=new Set(valides.map(c=>c.canal.normalize('NFC').trim().replace(/\s+/gu,' ').toLowerCase()))
+ const manques=valides.filter(c=>c.manques.length)
+ const sources=manques.filter(c=>c.manques.some(k=>k!=='CLICS'&&k!=='VISITES'))
+ const mesurer=liste.length>0&&valides.length===liste.length&&noms.size===liste.length&&p?.match==='CONCORDANT'&&p.channels===liste.length&&p.missing===manques.length
+ const doute=!mesurer&&(faits?.channels!==undefined||p?.channels!==undefined||p?.missing!==undefined||p?.match!==undefined)
+ return {mesurer,doute,valides,manques,sources}
 }
 function profit10(price,cost,fixed,goal,rate){
  const parse=s=>/^\d{1,9}([,.]\d{1,2})?$/.test(s.trim())?Math.round(Number(s.replace(',','.'))*100):NaN
@@ -644,7 +665,7 @@ function simulator10(where){
  paint();node(d,'small','Inclure commissions, acquisition, retours et coût de livraison. Seules les charges saisies sont déduites. Simulation avant impôt sur le bénéfice, sans prévision de demande.')
 }
 function focus10(r,view34=view){
- const {title,body,mine,checks,missing,channels,top,blocks,facts,b,p}=tri10(r)
+ const {title,body,mine,checks,missing,channels,top,blocks,facts,b,p,doute}=tri10(r)
  const hero=node(view34,'article');hero.className='cap10';hero.id='priorite22';hero.tabIndex=-1
  node(hero,'small',mine.length?'MES DÉCISIONS':'MA PRIORITÉ').className='flag10'
  node(hero,'h2',title);node(hero,'p',String(body||'Suite à préciser.').split('Historique conservé')[0].slice(0,320))
@@ -661,6 +682,7 @@ function focus10(r,view34=view){
  if(blocks.length)node(d,'p','À vérifier avant de poursuivre · '+(blocks[0].action||'consulter la fiche en échec'))
  node(d,'p',count35(missing.length,'mission','missions')+' sans prochaine étape renseignée · '+count35(checks.length,'revue visible','revues visibles')+'.')
  for(const x of missing)node(d,'small',x.title).className='gap10'
+ if(doute)node(d,'p','Mesures à rapprocher du bilan. Vérifie les noms et les totaux des canaux.')
  if(top){
  node(d,'em','Première mesure à compléter · '+top.canal)
  node(d,'p',top.step||'Comparer les visites et les achats sur la même période.')
@@ -1155,12 +1177,7 @@ function univers58(parent,r,champ){
   const lignes=Array.isArray(r.items)?r.items:[]
   const decision=lignes.filter(x=>x?.ownerActionRequired===true)
   const blocs=Array.isArray(meme.blocks)?meme.blocks:[]
-  const canaux=Array.isArray(meme.channels)?meme.channels:[]
-  const valides=canaux.filter(c=>typeof c?.canal==='string'&&c.canal.trim()&&Array.isArray(c.manques))
-  const incomplet=!valides.length||valides.length!==canaux.length||p.match!=='CONCORDANT'||p.channels!==valides.length||new Set(valides.map(c=>c.canal.trim().toLowerCase())).size!==valides.length
-  const manques=valides.filter(c=>c.manques.length)
-  const sources=manques.filter(c=>c.manques.some(k=>k!=='CLICS'&&k!=='VISITES'))
-  const mesurer=!incomplet&&Number.isSafeInteger(p.missing)&&p.missing===manques.length
+  const {mesurer,valides,manques,sources}=canaux59(meme,p)
   const suite=lignes.filter(x=>!String(x?.review?.step||x?.nextAction||'').trim())
   const niveau=k=>lignes.filter(x=>x?.proof===k).length
   const reliquat=lignes.length-niveau('PROUVE')-niveau('TESTE')-niveau('DECLARE')-niveau('DOCUMENTE')
@@ -1195,6 +1212,48 @@ function univers58(parent,r,champ){
   cible.textContent='Voir · '+sujets[a.i][0]
   ouvrir.hidden=a.i===12
   age59()
+ }
+ const suivi=node(zone,'div')
+ suivi.className='suivi60'
+ const traces60=new Map([
+  ['Échec enregistré. Vérifier les effets et les coûts éventuels sans relancer.',['Échec','Quel effet a déjà eu lieu et quel coût reste réservé ? Ne relance rien.']],
+  ['Résultat disponible. Vérifier son utilisation et conserver la preuve avant de conclure.',['Résultat','Qui a utilisé le résultat et quelle modification peut-on relire sur la cible ?']],
+  ['Réponse enregistrée. Vérifier l’effet sur la cible avant de conclure. Ne pas répéter la demande.',['Réponse','Quelle preuve indépendante montre que la réponse a été appliquée ? Ne répète pas la demande.']]
+ ])
+ function trace60(x){
+  return x?.state==='A_QUALIFIER'&&x.proof==='DECLARE'&&x.ownerActionRequired===false?traces60.get(x.nextAction):undefined
+ }
+ function controles60(){
+  suivi.replaceChildren()
+  if(!frais)return
+  const p=r.pilot,a=ordre59(),lignes=a.lignes
+  const ids=new Set()
+  if(!Array.isArray(r.items)||lignes.some(x=>typeof x?.id!=='string'||!x.id.trim()||ids.has(x.id.trim().toLowerCase())||!ids.add(x.id.trim().toLowerCase()))){
+   node(suivi,'small','Liste à rapprocher · référence absente ou répétée. Consulte les missions.')
+   return
+  }
+  const points=lignes.map(x=>{
+   const trace=trace60(x)
+   const date=typeof x.review?.due==='string'?Date.parse(x.review.due):NaN
+   const echeance=Number.isFinite(date)?date:Infinity
+   const rang=x.ownerActionRequired===true?0:trace?.[0]==='Échec'?1:x.review?2:trace?.[0]==='Résultat'?3:trace?4:5
+   return {x,trace,echeance,rang}
+  }).filter(y=>y.rang<5).sort((a,b)=>a.rang-b.rang||a.echeance-b.echeance)
+  const revues=points.filter(y=>y.x.review)
+  const ecart=!Number.isSafeInteger(p.due)||!Number.isSafeInteger(p.seen)||p.due>p.seen||p.due!==revues.length||revues.some(y=>y.echeance===Infinity||y.echeance>Date.parse(r.retrievedAt))
+  const liste=detail(suivi,'Vérifications sur les fiches · '+points.length)
+  node(liste,'small','Décisions, échecs repérés, revues par échéance, résultats puis réponses. Chaque fiche apparaît une fois. Lecture locale, sans relance.')
+  if(ecart)node(suivi,'p','Revues à rapprocher · '+revues.length+' visibles. Vérifie les dates et le total avant de conclure.')
+  if(!points.length)node(liste,'p','Aucun de ces repères sur les fiches chargées. Des obligations peuvent rester ouvertes.')
+  for(const {x,trace,echeance} of points){
+   const titres=[x.ownerActionRequired===true?'Décision':'',trace?.[0],x.review?'Revue':''].filter(Boolean)
+   const fiche=detail(liste,titres.join(' · ')+' — '+(x.title||'Titre absent'))
+   if(x.review)node(fiche,'small',echeance===Infinity?'Échéance à préciser':'Échéance · '+stamp(x.review.due)+' (Paris)')
+   if(x.review?.step)node(fiche,'p',x.review.step)
+   if(x.nextAction&&x.nextAction!==x.review?.step)node(fiche,'p',x.nextAction)
+   if(trace)node(fiche,'strong',trace[1])
+   if(!trace)node(fiche,'strong',x.ownerActionRequired===true?'Quel accord exact reste à vérifier ?':'Quelle preuve récente change la suite de cette fiche ?')
+  }
  }
  const choix=node(zone,'div');choix.className='choix58'
  const titre=node(zone,'h3')
@@ -1276,12 +1335,15 @@ function univers58(parent,r,champ){
   for(const {x} of proches.slice(0,3)){
    const d=detail(liens,x.title)
    node(d,'p',x.review?.step||x.nextAction||'Suite à vérifier.')
+   const controle=trace60(x)
+   if(controle)node(d,'strong',controle[1])
+   if(x.review?.due)node(d,'small','Revue · '+stamp(x.review.due)+' (Paris)')
    node(d,'small','Fiche · '+stamp(x.updatedAt))
   }
  }
  function resume(){
   bilan.replaceChildren()
-  guider59()
+  guider59();controles60()
   const p=r.pilot||{}
   date.textContent='Lecture · '+stamp(r.retrievedAt)+' (Paris)'
   if(!frais){node(bilan,'strong','Bilan à actualiser');return}
@@ -1307,16 +1369,27 @@ function univers58(parent,r,champ){
   if(!texte.trim()){node(resultat,'p','Le brouillon est vide.');return}
   const phrases=texte.match(/[^.!?…\n]*[.!?…\n]+|[^.!?…\n]+$/gu)||[]
   if(phrases.join('')!==texte){node(resultat,'p','Découpage incomplet. Conserve le texte original.');return}
-  let limites=0,interrogations=0
+  let limites=0,interrogations=0,numero=0
+  const aRelire=[]
   for(const phrase of phrases){
+   numero++
    const forme=phrase.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
-   if(/(?:^|[^a-z0-9])(?:aucun(?:e|es|s)?|sans|jamais|interdi[a-z]*|refus[a-z]*|pas|sauf|uniquement|exclusivement|seulement|ne|non|rien|ni|nul(?:le|les|s)?|hors|stop|arrete[a-z]*|attend[a-z]*|suspend[a-z]*|bloque[a-z]*|annule[a-z]*|revoque[a-z]*|interromp[a-z]*|defense|evite[a-z]*|avant|limite[a-z]*|maximum|plafond|condition|accord|autorisation)(?![a-z0-9])|(?:^|[^a-z0-9])n\s*['’‘ʼ`´]\s*[a-z]/u.test(forme))limites++
+   if(/(?:^|[^a-z0-9])(?:aucun(?:e|es|s)?|sans|jamais|interdi[a-z]*|refus[a-z]*|pas|sauf|uniquement|exclusivement|seulement|ne|non|rien|ni|nul(?:le|les|s)?|hors|stop|arrete[a-z]*|attend[a-z]*|suspend[a-z]*|bloque[a-z]*|annule[a-z]*|revoque[a-z]*|interromp[a-z]*|defense|evite[a-z]*|avant|limite[a-z]*|maximum|plafond|condition|accord|autorisation)(?![a-z0-9])|(?:^|[^a-z0-9])n\s*['’‘ʼ`´]\s*[a-z]/u.test(forme)){
+    limites++
+    if(aRelire.length<4)aRelire.push(numero)
+   }
    if(phrase.includes('?'))interrogations++
   }
   node(resultat,'p','Passages repérés · '+phrases.length+' · '+(limites?'Limites possibles · '+limites:'Des limites peuvent avoir échappé au repérage. Relis le texte avant toute décision.')+' · questions possibles · '+interrogations)
+  if(limites)node(resultat,'p','Limites à relire dans le texte · passage'+(limites>1?'s ':' ')+aRelire.join(', ')+(limites>aRelire.length?'…':'')+'. Vérifie aussi les exceptions et les corrections.')
   const t=terms04(texte)
   const pistes=sujets.filter(s=>terms04(s[1]).some(m=>t.includes(m)))
   node(resultat,'p',pistes.length?'Pôles possibles · '+pistes.map(s=>s[0]).join(' · '):'Sens à préciser. Aucun rapprochement automatique.')
+  if(pistes.length){
+   const voies=node(resultat,'div')
+   for(const s of pistes.slice(0,4))action(voies,'Examiner · '+s[0],()=>{verifier();choisir59(sujets.indexOf(s))})
+   if(pistes.length>4)node(resultat,'small','Quatre raccourcis affichés. Tous les pôles restent disponibles plus haut.')
+  }
   node(resultat,'small','La ponctuation et les mots peuvent être trompeurs. Seul ton texte fait foi. Aucune autorisation déduite.')
  }
  lire.ontoggle=()=>{if(lire.open)analyser();else resultat.replaceChildren()}
@@ -1400,7 +1473,7 @@ function talk(r){
   const live=node(el,'div')
   const retire=()=>{if(live.hidden)return;live.hidden=true;live.replaceChildren();archive.hidden=false;resultBox(archive,x,true)}
   if(ok&&current35(x)&&answered35(x)&&!x.stopped){
-   archive.hidden=true;resultBox(live,x);if(x.kind!=='bilan')links04(live,x.text)
+   archive.hidden=true;resultBox(live,x,false,x.kind==='bilan'&&canaux59(x.result,r.pilot).doute);if(x.kind!=='bilan')links04(live,x.text)
    archive35.push(retire);watch35.set(x,retire)
   }else{
    if(!answered35(x))node(el,'small',x.status==='ERREUR'?'Analyse en erreur.':x.status==='A_QUALIFIER'?'Qualification à vérifier.':'Réponse non confirmée.')
