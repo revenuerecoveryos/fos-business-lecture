@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; img-src 'self' data:; script-src 'sha256-SeVxyGIW3sT/fi9vld199v04LIU2f1G3gsI2Wqr+TY8='; style-src 'sha256-1onJPhrAUEy1QnRnL9OYHlkkOSr69AlZO6PnfD8hbMY='; connect-src https://zqdtyixpezjofhuiaeaq.supabase.co; form-action 'none'; base-uri 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070e10"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" sizes="32x32" href="/fos32.png"><link rel="apple-touch-icon" href="/fos192.png"><title>FOS Business · Pilotage</title>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; img-src 'self' data:; script-src 'sha256-/O8q9cR+fFi0AokXZH309AAeYUjViDn9XrVVKJ3UQOA='; style-src 'sha256-1onJPhrAUEy1QnRnL9OYHlkkOSr69AlZO6PnfD8hbMY='; connect-src https://zqdtyixpezjofhuiaeaq.supabase.co; form-action 'none'; base-uri 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070e10"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" sizes="32x32" href="/fos32.png"><link rel="apple-touch-icon" href="/fos192.png"><title>FOS Business · Pilotage</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#f5fbfb;background:radial-gradient(ellipse at top left,#103436,transparent 55%),#070e10;min-height:100vh;font:16px/1.5 system-ui;overflow-wrap:anywhere;color-scheme:dark}main{max-width:670px;margin:auto;padding:24px 18px 50px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}strong{font-size:29px;letter-spacing:-1px}b,h1{color:#ffdc9b}small,footer,p{color:#bdd1d2}small,footer{font-size:14px}h1{font-size:clamp(26px,6vw,36px);line-height:1.16;margin:32px 0 12px;letter-spacing:-1px}h2{font-size:21px;margin:12px 0}article,details{background:#101d20;border:1px solid #38585c;border-radius:20px;padding:18px;margin:12px 0}button,input{font:inherit;width:100%;border-radius:14px;padding:12px;min-height:48px;color:inherit;background:#091417;border:1px solid #5b8385;margin:6px 0 12px}button{background:#123338;border-color:#509e9e;color:#a6fbf3;cursor:pointer;font-weight:650}button:disabled{opacity:.55}button.on{color:#072224;background:#88eee3}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ffd585}summary{cursor:pointer;font-weight:650;min-height:32px}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}nav button{font-size:14px;padding:9px 2px}.row button{width:auto;font-size:14px;margin:4px 0}p{white-space:pre-wrap;margin:8px 0 14px}#msg{color:#ffdc9b}#msg:empty{margin:0}footer{margin-top:24px;border-top:1px solid #325054;padding-top:12px}em{font-style:normal;color:#98f1e7}label{display:block;margin-top:12px}[hidden]{display:none!important}
 
@@ -204,7 +204,7 @@ body.dawn #view .voice .vox38 button{background:#243553;color:white}
 #view .voice h2{margin-bottom:10px}
 #view .voice details[open]>summary:after{content:'−'}
 #view .voice summary:focus-visible,button:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
-</style><main hidden><header><strong>FOS<span>✦</span></strong><small>BUSINESS · 41</small><button id="switch20" aria-label="Changer de thème">Clair</button></header><div id="sky20"><h1>Mon espace<br><b>FOS Business</b></h1></div><p role="status" id="msg"></p>
+</style><main hidden><header><strong>FOS<span>✦</span></strong><small>BUSINESS · 44</small><button id="switch20" aria-label="Changer de thème">Clair</button></header><div id="sky20"><h1>Mon espace<br><b>FOS Business</b></h1></div><p role="status" id="msg"></p>
 <section id="login"><h1>Bienvenue <span>✦</span></h1><article id="quick" hidden><button class="on" id="unlock">Déverrouiller FOS</button><small>Ou utilise ton code e-mail ci-dessous.</small></article>
 <article><label for="email">Mon adresse professionnelle</label><input id="email" type="email" autocomplete="email" required placeholder="nom@exemple.fr">
 <button id="send" class="on">Recevoir un code par e-mail</button>
@@ -544,6 +544,7 @@ async function chemin25(file,mission){
  const h=await hash(new TextEncoder().encode((await hash(bytes))+'|'+(mission||'')))
  return [h.slice(0,8),h.slice(8,12),h.slice(12,16),h.slice(16,20),h.slice(20,32)].join('-')+'.'+types25[file.type]
 }
+const incertains43=new Set()
 function outils25(a,input,r){
  const id=epoch,ok=()=>id===epoch&&!!access&&!!work
  const panel=detail(a,'Déposer un fichier privé');panel.className='p25'
@@ -556,11 +557,16 @@ function outils25(a,input,r){
  node(select,'option','Sans rattachement').value=''
  for(const w of r.items)if(w.id)node(select,'option',w.title).value=w.id
  const status=node(panel,'p');status.setAttribute('role','status')
+ const retour=action(panel,'Revenir à mon brouillon',()=>{
+  if(!ok()||pending||input.disabled)return
+  input.focus?.();input.scrollIntoView?.({block:'center'})
+ })
+ retour.hidden=true
  let file=null,round=0
  input.selection25=()=>!!file
  const send=action(panel,'Déposer dans mon espace privé',upload,'on');send.disabled=true
  const cancel=action(panel,'Retirer la sélection',reset);cancel.hidden=true
- function reset(){round++;file=null;pick.value='';preview.replaceChildren();send.disabled=true;cancel.hidden=true;status.textContent=''}
+ function reset(){retour.hidden=true;round++;file=null;pick.value='';preview.replaceChildren();send.disabled=true;cancel.hidden=true;status.textContent=''}
  async function choose(f){
   if(waiting||!ok())return
   reset();const seq=round;panel.open=true
@@ -588,14 +594,16 @@ function outils25(a,input,r){
   busy(true);send.disabled=cancel.disabled=pick.disabled=select.disabled=true;status.textContent='Dépôt en cours…'
   const headers={apikey:pub,Authorization:'Bearer '+access}
   const opts={credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer'}
-  let stage=0
+  let stage=0,path
   try{
    const user=await fetch(base+'/auth/v1/user',{...opts,headers,signal:AbortSignal.timeout(12000)})
    if(!user.ok||!ok())throw Error()
    const uid=(await user.json()).id
    if(!/^[a-f0-9-]{36}$/.test(uid)||!ok())throw Error()
-   const path=uid+'/'+await chemin25(f,mid)
+   path=uid+'/'+await chemin25(f,mid)
    if(!ok())return
+   if(incertains43.has(path)){reset();status.textContent='Ce dépôt reste incertain. Aucun nouvel envoi. Ouvre « Retrouver mes fichiers et courriers » puis « Mes fichiers récents ».';return}
+   incertains43.add(path)
    stage=1
    const response=await fetch(base+'/storage/v1/object/fos-owner-inputs-v1/'+path,{...opts,method:'POST',headers:{...headers,'Content-Type':f.type,'x-upsert':'false'},body:f,signal:AbortSignal.timeout(45000)})
    if(!ok())return
@@ -608,8 +616,9 @@ function outils25(a,input,r){
    const rec=await rpc('register_attachment',{p_path:path,p_original_name:(f.name||'Capture.'+types25[f.type]).slice(0,240),p_size:f.size,p_mime:f.type,p_work_id:mid})
    if(!ok())return
    if(rec.scope!=='OWNER_FOS_ATTACHMENT_ONLY'||!rec.id||rec.status!=='RECU_NON_ANALYSE'||rec.workId!==mid)throw Error()
-   reset();status.textContent='Reçu dans FOS Business'+(mid?' et rattaché à la mission':'')+'. Analyse non effectuée.'
-  }catch{if(ok())status.textContent=stage===0?'Accès non confirmé. Aucun dépôt lancé.':stage===1?'Dépôt non confirmé. Consulte tes fichiers avant de réessayer.':'Fichier présent. Rattachement non confirmé. Vérifie tes fichiers avant de réessayer.'}
+   incertains43.delete(path);reset();status.textContent='Reçu dans FOS Business'+(mid?' et rattaché à la mission':'')+'. '+"Le dépôt du fichier ne lance pas l'analyse. Pour obtenir une réponse, précise ta demande et copie un extrait non sensible."+' Dans ton brouillon, décris le point utile sans données personnelles ni secrets.'
+   retour.hidden=false
+  }catch{if(ok()&&stage>0)reset();if(ok())status.textContent=stage===0?'Accès non confirmé. Aucun dépôt lancé.':stage===1?'Dépôt non confirmé. Vérifie Mes fichiers récents. Si le doute persiste, ne redépose pas le fichier.':'Fichier présent. Rattachement non confirmé. Vérifie Mes fichiers récents sans refaire le dépôt.'}
   finally{if(ok()){busy(false);send.disabled=!file;cancel.disabled=pick.disabled=select.disabled=false}}
  }
  const library=detail(a,'Retrouver mes fichiers et courriers');library.className='p25'
@@ -622,7 +631,7 @@ function outils25(a,input,r){
  readAction(library,'Mes fichiers récents',async fresh=>{
   const x=await rpc('attachments');if(!fresh())return
   if(x.scope!=='OWNER_FOS_ATTACHMENTS_ONLY'||!Array.isArray(x.items))throw Error()
-  result.replaceChildren();node(result,'small',x.items.length?'10 derniers dépôts au maximum':'Aucun dépôt enregistré.')
+  result.replaceChildren();node(result,'small',x.items.length?'10 derniers dépôts au maximum. Un fichier absent de cette liste peut être plus ancien.':'Aucun dépôt visible dans cette liste.')
   for(const z of x.items){node(result,'p',z.name);node(result,'small',stamp(z.createdAt)+' · '+(z.state==='RECU_NON_ANALYSE'?'Reçu, non analysé':z.state||'État à vérifier')+(z.workId?' · Mission liée':''))}
  })
  readAction(library,'Mes documents texte',async fresh=>{
@@ -649,7 +658,7 @@ function outils25(a,input,r){
  action(resume,'Copier ma phrase',async()=>{try{await navigator.clipboard.writeText(reprise25);if(ok())say('Phrase copiée.')}catch{if(ok())say('Sélectionne la phrase pour la copier.')}})
 }
 
-function voix38(parent,input){
+function voix38(parent,input,pdf){
  const wrap=document.createElement('div')
  wrap.className='vox38'
  parent.append(wrap)
@@ -661,14 +670,14 @@ function voix38(parent,input){
  }
  const mic=el('button','Dicter en français'), typing=el('button','Écrire au clavier')
  mic.type=typing.type='button'
- const label=el('small',''),partial=el('div','')
+ const label=el('small','Le premier appui vérifie la dictée locale sans ouvrir le micro. Le second lance la dictée.'),partial=el('div','')
  label.setAttribute('role','status')
  label.setAttribute('aria-live','polite')
  partial.setAttribute('aria-live','off')
  typing.hidden=true
  let session=null,ready=false
  input.dictating38=()=>!!session
- const usable=()=>wrap.isConnected&&input.isConnected&&!input.disabled&&!document.hidden&&!wrap.closest?.('[hidden],details:not([open])')
+ const usable=()=>!pdf?.open&&wrap.isConnected&&input.isConnected&&!input.disabled&&!document.hidden&&!wrap.closest?.('[hidden],details:not([open])')
  typing.onclick=()=>input.focus()
  function finish(s,text,abort=true){
   if(session!==s)return
@@ -685,8 +694,16 @@ function voix38(parent,input){
   label.textContent=text
   typing.hidden=false
  }
+ const aide44='Ferme le volet PDF en touchant son titre pour dicter dans le brouillon. Tes pages resteront ici.'
+ const pause44=()=>{
+  if(session)finish(session,'Dictée interrompue. Vérifie les derniers mots. '+aide44)
+  else if(pdf?.open){ready=false;mic.textContent='Dicter en français';label.textContent=aide44}
+
+ }
+ pdf?.addEventListener?.('toggle',()=>{if(pdf.open){if(session||!label.textContent.includes(aide44))pause44()}else if(!session)label.textContent='Dicte dans le brouillon puis relis avant l’envoi.'})
  const unavailable='Dictée locale indisponible ici. Tu peux écrire au clavier.'
  mic.onclick=async()=>{
+  if(pdf?.open)return pause44()
   if(session){
    const s=session
    if(!s.started||s.closing)return finish(s,'Arrêt demandé. Vérifie ton brouillon.')
@@ -701,7 +718,7 @@ function voix38(parent,input){
   if(!usable())return
   const s=session={count:0,base:input.value}
   typing.hidden=true
-  s.hide=()=>finish(s,'Dictée interrompue. Vérifie les derniers mots.')
+  s.hide=()=>{if(session!==s)return;if(pdf?.open)pause44();else finish(s,'Dictée interrompue. Vérifie les derniers mots.')}
   document.addEventListener('visibilitychange',s.hide)
   input.addEventListener?.('input',s.hide)
   window.addEventListener('pagehide',s.hide)
@@ -830,7 +847,7 @@ function documents38(parent){
  function preview(){
   if(!pages[i])return
   paint(ctx,bg,pages[i]);ctx.fillStyle='#007566';ctx.fillRect(x-4,y-32,6,40)
-  if(input.value.trim()&&!draw(ctx,line()))msg.textContent='Ligne trop longue pour cet emplacement.'
+  if(input.value.trim())msg.textContent=draw(ctx,line())?'Valide la ligne ou vide le champ pour changer de page ou créer le PDF.':'Ligne trop longue pour cet emplacement. Décale-la ou réduis sa taille.'
   controls()
  }
  input.oninput=()=>{invalidate();msg.textContent='';preview()}
@@ -986,7 +1003,7 @@ function talk(r){
  action(buttons,'Poser ma question',()=>submit04('question'), 'on');action(buttons,'Suivre toutes les 15 min',()=>submit04('suivi'));
  const note=node(a,'small','Ta question reste dans ton espace privé. Le suivi la réexamine toutes les 15 min. Aucun envoi externe.');note.id='privacy35';note.hidden=buttons.hidden;
  node(a,'small','Espace professionnel · sans données personnelles ni secrets.').className='safe35'
- if(!pending)voix38(micro,input)
+ if(!pending)voix38(micro,input,pdf)
  const files=node(a,'div');files.className='choix38';outils25(files,input,r);
  const guide=detail(a,'Comment FOS travaille pour moi')
  for(const [name,info] of [
@@ -1053,6 +1070,15 @@ function talk(r){
  node(view,'small','Les suivis actifs et les derniers échanges sont affichés, jusqu’à 59 entrées. Actualise pour lire les nouveaux résultats.');
 }
 
+function conseil42(r){
+ const {livePaidOrders:p,liveDelivered:d,livePaidWebhookSessions:w}=r
+ if(![p,d,w].every(n=>Number.isSafeInteger(n)&&n>=0))return 'Relevé incomplet. Actualise les chiffres avant de conclure.'
+ if(!p&&!d&&!w)return 'Aucun paiement ni livraison visible ici. Si tu attends une commande, vérifie aussi son canal de vente.'
+ if(p!==d&&p!==w)return 'Les totaux diffèrent. Vérifie chaque commande et sa livraison, puis rapproche les sessions de paiement avant toute action.'
+ if(p!==d)return 'Les totaux diffèrent. Compare les références de commande avec les preuves de livraison avant tout renvoi.'
+ if(p!==w)return 'Les sessions et les commandes payées diffèrent. Compare leurs références avant de compter une vente.'
+ return 'Même avec des totaux identiques, vérifie la preuve de livraison de chaque commande avant de la clôturer.'
+}
 async function show(t,before=null,ownerOnly=false){
 if($('question04')?.dictating38?.())return say('Termine ta dictée avant de changer de page.')
  if(protect38())return
@@ -1060,7 +1086,9 @@ if($('question04')?.dictating38?.())return say('Termine ta dictée avant de chan
 try{
 if(t==='tasks'||t==='talk'){let r=await rpc('business_work');if(epoch!==id)return;if(r.scope!=='OWNER_FOS_BUSINESS_WORK_ONLY'||!Array.isArray(r.items))throw Error();
 work=r.items;read35=r.fil;if(t==="talk")talk(r);else dashboard(r,ownerOnly)}
-if(t==='sales'){let r=await rpc('commerce_evidence');if(epoch!==id)return;if(r.scope!=='INTERNAL_LEDGER_ONLY')throw Error();node(view,'h2','Commandes réelles');node(view,'small','Registre interne · '+stamp(r.observedAt));for(const [k,l] of [['livePaidOrders','Commandes payées'],['liveDelivered','Livraisons'],['livePaidWebhookSessions','Sessions de paiement confirmées']]){let a=node(view,'article');node(a,'strong',Number.isInteger(r[k])?r[k]:'—');node(a,'p',l)}node(view,'p','Tests exclus. Ces nombres ne donnent ni le bénéfice ni le solde bancaire.')}
+if(t==='sales'){let r=await rpc('commerce_evidence');if(epoch!==id)return;if(r.scope!=='INTERNAL_LEDGER_ONLY')throw Error();node(view,'h2','Commandes réelles');node(view,'small','Registre interne · '+stamp(r.observedAt));for(const [k,l] of [['livePaidOrders','Commandes payées'],['liveDelivered','Livraisons'],['livePaidWebhookSessions','Sessions de paiement confirmées']]){let a=node(view,'article');node(a,'strong',Number.isSafeInteger(r[k])&&r[k]>=0?r[k]:'—');node(a,'p',l);if(k==='livePaidOrders'){
+const aide=a;node(aide,'strong','Un paiement ne prouve pas la livraison.');node(aide,'p',!r.observedAt||!Number.isFinite(Date.parse(r.observedAt))?'Date du relevé inconnue. Actualise les chiffres avant de conclure.':conseil42(r));node(aide,'small','Les sessions de paiement servent au contrôle. Ne les additionne pas aux commandes.')
+}}node(view,'p','Tests exclus. Ces nombres ne donnent ni le bénéfice ni le solde bancaire.')}
 if(t==='chat'){let r=await rpc('ai_archive_page',{p_before_key:before});if(epoch!==id)return;if(r.scope!=='OWNER_FOS_CHAT_ONLY'||!Array.isArray(r.messages))throw Error();node(view,'h2','Archives des échanges antérieurs');if(!r.messages.length)node(view,'p','Aucun échange sur cette page.');for(let x of r.messages.reverse()){let d=node(view,'details');node(d,'summary',x.prompt||'Demande');node(d,'small',stamp(x.createdAt));node(d,'p',x.answer||'Réponse non disponible')}if(r.nextBeforeKey)node(view,'button','Échanges précédents').onclick=()=>{show('chat',r.nextBeforeKey);window.scrollTo(0,0)}}
 ready06();$('login').hidden=true;$('email').value='';$('home').hidden=false;for(let k of ['talk','tasks','sales','chat']){$(k).className=k===t?'on':'';$(k).setAttribute('aria-pressed',String(k===t))}say('');return read35
 }catch(e){if(epoch!==id)return;if(!work||['401','403'].includes(e.message))clearAll('Lecture propriétaire non confirmée. Espace fermé.');else{view.replaceChildren();say('Lecture indisponible. Actualise pour réessayer.')}}finally{if(epoch===id)busy(false)}}
