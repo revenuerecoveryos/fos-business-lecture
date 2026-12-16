@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; img-src 'self' data:; script-src 'sha256-91NyXVo2fFITiV/INqShOYPxgq2xyXBCTubDrVnrNKc='; style-src 'sha256-1onJPhrAUEy1QnRnL9OYHlkkOSr69AlZO6PnfD8hbMY='; connect-src https://zqdtyixpezjofhuiaeaq.supabase.co; form-action 'none'; base-uri 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070e10"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" sizes="32x32" href="/fos32.png"><link rel="apple-touch-icon" href="/fos192.png"><title>FOS Business · Pilotage</title>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; img-src 'self' data:; script-src 'sha256-SeVxyGIW3sT/fi9vld199v04LIU2f1G3gsI2Wqr+TY8='; style-src 'sha256-1onJPhrAUEy1QnRnL9OYHlkkOSr69AlZO6PnfD8hbMY='; connect-src https://zqdtyixpezjofhuiaeaq.supabase.co; form-action 'none'; base-uri 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070e10"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" sizes="32x32" href="/fos32.png"><link rel="apple-touch-icon" href="/fos192.png"><title>FOS Business · Pilotage</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#f5fbfb;background:radial-gradient(ellipse at top left,#103436,transparent 55%),#070e10;min-height:100vh;font:16px/1.5 system-ui;overflow-wrap:anywhere;color-scheme:dark}main{max-width:670px;margin:auto;padding:24px 18px 50px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}strong{font-size:29px;letter-spacing:-1px}b,h1{color:#ffdc9b}small,footer,p{color:#bdd1d2}small,footer{font-size:14px}h1{font-size:clamp(26px,6vw,36px);line-height:1.16;margin:32px 0 12px;letter-spacing:-1px}h2{font-size:21px;margin:12px 0}article,details{background:#101d20;border:1px solid #38585c;border-radius:20px;padding:18px;margin:12px 0}button,input{font:inherit;width:100%;border-radius:14px;padding:12px;min-height:48px;color:inherit;background:#091417;border:1px solid #5b8385;margin:6px 0 12px}button{background:#123338;border-color:#509e9e;color:#a6fbf3;cursor:pointer;font-weight:650}button:disabled{opacity:.55}button.on{color:#072224;background:#88eee3}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ffd585}summary{cursor:pointer;font-weight:650;min-height:32px}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}nav button{font-size:14px;padding:9px 2px}.row button{width:auto;font-size:14px;margin:4px 0}p{white-space:pre-wrap;margin:8px 0 14px}#msg{color:#ffdc9b}#msg:empty{margin:0}footer{margin-top:24px;border-top:1px solid #325054;padding-top:12px}em{font-style:normal;color:#98f1e7}label{display:block;margin-top:12px}[hidden]{display:none!important}
 
@@ -204,7 +204,7 @@ body.dawn #view .voice .vox38 button{background:#243553;color:white}
 #view .voice h2{margin-bottom:10px}
 #view .voice details[open]>summary:after{content:'−'}
 #view .voice summary:focus-visible,button:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
-</style><main hidden><header><strong>FOS<span>✦</span></strong><small>BUSINESS · 38</small><button id="switch20" aria-label="Changer de thème">Clair</button></header><div id="sky20"><h1>Mon espace<br><b>FOS Business</b></h1></div><p role="status" id="msg"></p>
+</style><main hidden><header><strong>FOS<span>✦</span></strong><small>BUSINESS · 41</small><button id="switch20" aria-label="Changer de thème">Clair</button></header><div id="sky20"><h1>Mon espace<br><b>FOS Business</b></h1></div><p role="status" id="msg"></p>
 <section id="login"><h1>Bienvenue <span>✦</span></h1><article id="quick" hidden><button class="on" id="unlock">Déverrouiller FOS</button><small>Ou utilise ton code e-mail ci-dessous.</small></article>
 <article><label for="email">Mon adresse professionnelle</label><input id="email" type="email" autocomplete="email" required placeholder="nom@exemple.fr">
 <button id="send" class="on">Recevoir un code par e-mail</button>
@@ -919,7 +919,7 @@ function matched35(rows,key,kind){
 function receipt35(rows,attempt){
  if(!attempt||attempt.refusal35||attempt.invalid35)return null
  const row=matched35(rows,attempt.existing35||attempt.key,attempt.kind)
- if(!attempt.existing35)return row
+ if(!attempt.existing35)return row&&typeof row.text==='string'&&row.text===attempt.msg?row:null
  return row&&attempt.kind==='suivi'&&(row.stopped===null||row.stopped===false)&&typeof row.text==='string'&&row.text.toLocaleLowerCase('fr-FR')===attempt.msg.toLocaleLowerCase('fr-FR')?row:null
 }
 function answered35(x){return !!x&&x.status==='ANALYSE'&&typeof x.result?.answer==='string'&&!!x.result.answer.trim()}
@@ -971,7 +971,7 @@ function talk(r){
  
  const caption=node(a,'label');caption.id='compose35';caption.setAttribute('for','question04');
  const input=node(a,'textarea');input.id='question04';input.maxLength=1100;input.rows=2;input.placeholder='Que faut-il vérifier pour vendre davantage ?';input.setAttribute('aria-label','Ta demande professionnelle');
- if(receipt35(data,pending)){highlight=pending.existing35||pending.key;draft='';pending=null}
+ if(receipt35(data,pending)){highlight=pending.existing35||pending.key;if(draft===pending.msg)draft='';pending=null}
  input.value=draft;input.oninput=()=>{draft=input.value};
  const examples=document.createElement('div');examples.className='chips';
  for(const [label,sample] of [['Priorités','Quelles sont les priorités et les revues en retard ?'],['Ventes','Que manque-t-il pour comprendre les ventes par canal ?'],['Marge','Simule ma marge avec prix 4,90 coût 2,00']])action(examples,label,()=>{if(input.value||pending){say('Ton texte est conservé. Vide le champ avant de choisir un exemple.');return}input.value=draft=sample;input.oninput();input.focus()});
@@ -998,8 +998,8 @@ function talk(r){
  ]){node(guide,'strong',name);node(guide,'p',info)}
  const ideas=detail(a,'Exemples de questions');ideas.append(examples);
  if(pending){node(a,'p',pending.refusal35||'Demande non confirmée. Vérifie le fil sans la renvoyer.');if(!pending.refusal35)action(a,'Vérifier la réception',()=>show('talk'));
- action(a,'Rétablir le texte sans renvoyer',()=>{input.value=draft=pending.msg;input.oninput();input.focus()});
- action(a,'Abandonner la tentative locale',()=>{if(protect38())return;pending=null;highlight=null;draft='';talkReset()})}
+ action(a,'Rétablir le texte sans renvoyer',()=>{if(input.value&&input.value!==pending.msg)return say('Ton nouveau brouillon est conservé. Vide le champ avant de rétablir le texte.');input.value=draft=pending.msg;input.oninput();input.focus()});
+ action(a,'Abandonner la tentative locale',()=>{if(protect38())return;if(draft===pending.msg)draft='';pending=null;highlight=null;talkReset()})}
  input.redraw35=talkReset;function talkReset(){if(protect38())return;view.replaceChildren();talk(r)}
  const archive35=[],watch35=new Map()
  function render35(el,x){
