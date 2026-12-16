@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; img-src 'self' data:; script-src 'sha256-/O8q9cR+fFi0AokXZH309AAeYUjViDn9XrVVKJ3UQOA='; style-src 'sha256-1onJPhrAUEy1QnRnL9OYHlkkOSr69AlZO6PnfD8hbMY='; connect-src https://zqdtyixpezjofhuiaeaq.supabase.co; form-action 'none'; base-uri 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070e10"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" sizes="32x32" href="/fos32.png"><link rel="apple-touch-icon" href="/fos192.png"><title>FOS Business · Pilotage</title>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; img-src 'self' data:; script-src 'sha256-lFIcN0CFDxvMogwg7CprTgZzom2a07ScRtWxq3UD1o4='; style-src 'sha256-kR06k4olFmeJkcdhnCgjjD4qBEZN15nigKjZL7UooyY='; connect-src https://zqdtyixpezjofhuiaeaq.supabase.co; form-action 'none'; base-uri 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070e10"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" sizes="32x32" href="/fos32.png"><link rel="apple-touch-icon" href="/fos192.png"><title>FOS Business · Pilotage</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#f5fbfb;background:radial-gradient(ellipse at top left,#103436,transparent 55%),#070e10;min-height:100vh;font:16px/1.5 system-ui;overflow-wrap:anywhere;color-scheme:dark}main{max-width:670px;margin:auto;padding:24px 18px 50px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}strong{font-size:29px;letter-spacing:-1px}b,h1{color:#ffdc9b}small,footer,p{color:#bdd1d2}small,footer{font-size:14px}h1{font-size:clamp(26px,6vw,36px);line-height:1.16;margin:32px 0 12px;letter-spacing:-1px}h2{font-size:21px;margin:12px 0}article,details{background:#101d20;border:1px solid #38585c;border-radius:20px;padding:18px;margin:12px 0}button,input{font:inherit;width:100%;border-radius:14px;padding:12px;min-height:48px;color:inherit;background:#091417;border:1px solid #5b8385;margin:6px 0 12px}button{background:#123338;border-color:#509e9e;color:#a6fbf3;cursor:pointer;font-weight:650}button:disabled{opacity:.55}button.on{color:#072224;background:#88eee3}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ffd585}summary{cursor:pointer;font-weight:650;min-height:32px}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}nav button{font-size:14px;padding:9px 2px}.row button{width:auto;font-size:14px;margin:4px 0}p{white-space:pre-wrap;margin:8px 0 14px}#msg{color:#ffdc9b}#msg:empty{margin:0}footer{margin-top:24px;border-top:1px solid #325054;padding-top:12px}em{font-style:normal;color:#98f1e7}label{display:block;margin-top:12px}[hidden]{display:none!important}
 
@@ -204,7 +204,10 @@ body.dawn #view .voice .vox38 button{background:#243553;color:white}
 #view .voice h2{margin-bottom:10px}
 #view .voice details[open]>summary:after{content:'−'}
 #view .voice summary:focus-visible,button:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
-</style><main hidden><header><strong>FOS<span>✦</span></strong><small>BUSINESS · 44</small><button id="switch20" aria-label="Changer de thème">Clair</button></header><div id="sky20"><h1>Mon espace<br><b>FOS Business</b></h1></div><p role="status" id="msg"></p>
+#view .docs38 b{color:var(--ink)}
+#view .vox38 textarea:empty{display:block;width:100%;margin:8px 0}
+#view .vox38 div{min-width:0}
+</style><main hidden><header><strong>FOS<span>✦</span></strong><small>BUSINESS · 47</small><button id="switch20" aria-label="Changer de thème">Clair</button></header><div id="sky20"><h1>Mon espace<br><b>FOS Business</b></h1></div><p role="status" id="msg"></p>
 <section id="login"><h1>Bienvenue <span>✦</span></h1><article id="quick" hidden><button class="on" id="unlock">Déverrouiller FOS</button><small>Ou utilise ton code e-mail ci-dessous.</small></article>
 <article><label for="email">Mon adresse professionnelle</label><input id="email" type="email" autocomplete="email" required placeholder="nom@exemple.fr">
 <button id="send" class="on">Recevoir un code par e-mail</button>
@@ -321,6 +324,7 @@ function resultBox(box,x,history=false){
  if(r.reviews?.length){const d=detail(box,'Revues · '+r.reviews.length);for(const v of r.reviews){node(d,'em',v.title);node(d,'p',v.step);node(d,'small',v.reason)}}
 }
 async function submit04(kind,key){
+ if($('question04')?.overflow47?.())return say('Copie puis efface la phrase hors brouillon avant de continuer.')
  if($('question04')?.dictating38?.())return say('Termine la dictée puis relis ton texte.')
  if(protect38())return
  if(kind!=='stop'&&$('question04')?.selection25?.())return say('Le fichier est encore sur ton appareil. Dépose-le ou retire la sélection avant de continuer.')
@@ -677,6 +681,7 @@ function voix38(parent,input,pdf){
  typing.hidden=true
  let session=null,ready=false
  input.dictating38=()=>!!session
+ input.overflow47=()=>!!wrap.querySelector?.('textarea')
  const usable=()=>!pdf?.open&&wrap.isConnected&&input.isConnected&&!input.disabled&&!document.hidden&&!wrap.closest?.('[hidden],details:not([open])')
  typing.onclick=()=>input.focus()
  function finish(s,text,abort=true){
@@ -703,6 +708,7 @@ function voix38(parent,input,pdf){
  pdf?.addEventListener?.('toggle',()=>{if(pdf.open){if(session||!label.textContent.includes(aide44))pause44()}else if(!session)label.textContent='Dicte dans le brouillon puis relis avant l’envoi.'})
  const unavailable='Dictée locale indisponible ici. Tu peux écrire au clavier.'
  mic.onclick=async()=>{
+  if(wrap.querySelector?.('textarea')){label.textContent='Copie puis efface la phrase hors brouillon avant de reprendre la dictée.';return}
   if(pdf?.open)return pause44()
   if(session){
    const s=session
@@ -761,7 +767,15 @@ function voix38(parent,input,pdf){
      s.count++
      if(!words)continue
      const next=s.base+(s.base&&!/\s$/.test(s.base)?' ':'')+words
-     if(input.maxLength>0&&next.length>input.maxLength)return finish(s,'La dernière phrase dépasse la limite. Elle n’a pas été ajoutée.')
+     if(input.maxLength>0&&next.length>input.maxLength){
+      finish(s,'Brouillon plein. Ta dernière phrase reste à copier ci-dessous avant de quitter cette page.')
+      const box=el('div',''),title=document.createElement('label'),saved=document.createElement('textarea'),clear=document.createElement('button')
+      title.textContent='Phrase hors brouillon · non envoyée'
+      saved.value=words;saved.readOnly=true;saved.rows=3;title.append(saved)
+      clear.type='button';clear.textContent='Effacer cette phrase';clear.onclick=()=>{saved.value='';box.remove()}
+      box.append(title);box.append(clear);saved.focus?.();saved.select?.()
+      return
+     }
      input.value=s.base=next
      input.oninput?.()
      input.scrollTop=input.scrollHeight
@@ -804,6 +818,7 @@ function documents38(parent){
  add(edit,'small','Touche la page pour placer le repère. Saisis une ligne, puis valide. Le repère disparaît à l’export.')
  const label=add(edit,'label','Texte à placer')
  const input=add(label,'input');input.type='text';input.autocomplete='off';input.maxLength=160;input.placeholder='Ex. Référence du dossier'
+ add(edit,'small','Le contrôle repère les chevauchements entre tes lignes ajoutées. Vérifie aussi le texte de la capture.')
  const positioning=add(edit,'details');add(positioning,'summary','Position et taille')
  function range(title,max,min,value){
   const l=add(positioning,'label',title),r=add(l,'input');r.type='range';r.min=min;r.max=max;r.value=value;r.oninput=()=>{x=+rx.value;y=+ry.value;preview()};return r
@@ -811,8 +826,13 @@ function documents38(parent){
  const rx=range('Depuis la gauche',W-30,12,x),ry=range('Depuis le haut',H-64,60,y),size=range('Taille du texte',56,18,28)
  const tools=row(edit)
  const line=()=>({x,y,v:input.value.trim(),s:+size.value})
+ const conflit=l=>pages[i].lines.some(o=>{
+  const largeur=t=>{ctx.font=t.s+'px sans-serif';return ctx.measureText(t.v).width}
+  return l.x<o.x+largeur(o)&&o.x<l.x+largeur(l)&&l.y-l.s<o.y+o.s/4&&o.y-o.s<l.y+l.s/4
+ })
  const place=btn(tools,'Valider la ligne',()=>{
   const l=line();if(!l.v)return
+  if(conflit(l)){msg.textContent='Deux lignes se chevauchent. Touche un autre endroit ou ajoute une page après avoir vidé le champ.';return}
   if(!draw(ctx,l)){msg.textContent='Décale la ligne à gauche, raccourcis-la ou réduis sa taille.';return}
   pages[i].lines.push(l);input.value='';ry.value=y=Math.min(H-64,y+l.s+14);invalidate();preview();msg.textContent='Ligne ajoutée.'
  })
@@ -847,7 +867,7 @@ function documents38(parent){
  function preview(){
   if(!pages[i])return
   paint(ctx,bg,pages[i]);ctx.fillStyle='#007566';ctx.fillRect(x-4,y-32,6,40)
-  if(input.value.trim())msg.textContent=draw(ctx,line())?'Valide la ligne ou vide le champ pour changer de page ou créer le PDF.':'Ligne trop longue pour cet emplacement. Décale-la ou réduis sa taille.'
+  if(input.value.trim())msg.textContent=conflit(line())?'Une ligne se trouve déjà ici. Touche une zone libre.':draw(ctx,line())?'Valide la ligne ou vide le champ pour changer de page ou créer le PDF.':'Ligne trop longue pour cet emplacement. Décale-la ou réduis sa taille.'
   controls()
  }
  input.oninput=()=>{invalidate();msg.textContent='';preview()}
@@ -992,11 +1012,16 @@ function talk(r){
  input.value=draft;input.oninput=()=>{draft=input.value};
  const examples=document.createElement('div');examples.className='chips';
  for(const [label,sample] of [['Priorités','Quelles sont les priorités et les revues en retard ?'],['Ventes','Que manque-t-il pour comprendre les ventes par canal ?'],['Marge','Simule ma marge avec prix 4,90 coût 2,00']])action(examples,label,()=>{if(input.value||pending){say('Ton texte est conservé. Vide le champ avant de choisir un exemple.');return}input.value=draft=sample;input.oninput();input.focus()});
- const preview=node(a,'div');
+ const preview=node(a,'div');preview.setAttribute('aria-live','polite');
  const updatePreview=()=>{preview.replaceChildren();if(/prix|marge|coût|cout|rentab/i.test(input.value)){
- const hit=input.value.replaceAll(',','.').match(/prix[ :=]+([0-9]{1,7}(?:[.][0-9]{1,2})?)[^0-9]+co[uû]t[ :=]+([0-9]{1,7}(?:[.][0-9]{1,2})?)(?:[^0-9.]|$)/i);
- if(hit){const cents=Math.round(Number(hit[1])*100)-Math.round(Number(hit[2])*100);
- node(preview,'p','Simulation · '+(cents/100).toLocaleString('fr-FR',{style:'currency',currency:'EUR'})+' par vente après le coût indiqué. Hors autres charges.')}
+ const hit=input.value.trim().match(/^(?:simule ma marge avec )?prix[ :=]+([0-9]{1,9}(?:[.,][0-9]{1,2})?)\s*€?\s+(?:et\s+)?co[uû]t[ :=]+([0-9]{1,9}(?:[.,][0-9]{1,2})?)\s*€?[?]?$/iu);
+ if(hit){
+ const cents=t=>Math.round(Number(t.replace(',','.'))*100)
+ if(cents(hit[1])>0)node(preview,'p','Simulation · '+((cents(hit[1])-cents(hit[2]))/100).toLocaleString('fr-FR',{style:'currency',currency:'EUR'})+' par vente après le coût indiqué. Hors autres charges.')
+ else node(preview,'small','Indique un prix positif pour simuler ta marge.')
+ }else if(/prix/i.test(input.value)&&/co[uû]t/i.test(input.value)&&/\d/.test(input.value)){
+ node(preview,'small','Pour éviter un calcul incomplet, indique un seul prix et un coût total en euros. Exemple · prix 10 coût 3. Tu peux aussi garder ta question telle quelle.')
+ }
  }};
  assist05(a,input,ok?data:[],ok?r:{neutral35:true},updatePreview);
  const buttons=node(a,'div');buttons.className='actions';buttons.id='submit35';buttons.hidden=!!pending||!input.value.trim();
@@ -1080,6 +1105,7 @@ function conseil42(r){
  return 'Même avec des totaux identiques, vérifie la preuve de livraison de chaque commande avant de la clôturer.'
 }
 async function show(t,before=null,ownerOnly=false){
+if($('question04')?.overflow47?.())return say('Copie puis efface la phrase hors brouillon avant de changer de page.')
 if($('question04')?.dictating38?.())return say('Termine ta dictée avant de changer de page.')
  if(protect38())return
  let read35=null;let id=++epoch;busy(true);tab=t;say('Lecture en cours…');view.replaceChildren();
