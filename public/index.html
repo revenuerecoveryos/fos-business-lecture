@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; img-src 'self' data:; script-src 'sha256-QcfvwNWRBqQw733aDZCf8bv6C6OmTUuhuvYXXl9B++k='; style-src 'sha256-KbzCqVlXGuPSZdZ24CiJrTlGRBlFhYRutNkjB3Y08MM='; connect-src https://zqdtyixpezjofhuiaeaq.supabase.co; form-action 'none'; base-uri 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070e10"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" sizes="32x32" href="/fos32.png"><link rel="apple-touch-icon" href="/fos192.png"><title>FOS Business · Pilotage</title>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; img-src 'self' data:; script-src 'sha256-BEQTfu2m6ua76klk61UaF3p7jYi8US35MN7GuGLW510='; style-src 'sha256-CGgWl2rem3/nMZ04VHSyZFX9npLCL5+pwOYnI1wKtmg='; connect-src https://zqdtyixpezjofhuiaeaq.supabase.co; form-action 'none'; base-uri 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070e10"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" sizes="32x32" href="/fos32.png"><link rel="apple-touch-icon" href="/fos192.png"><title>FOS Business · Pilotage</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#f5fbfb;background:radial-gradient(ellipse at top left,#103436,transparent 55%),#070e10;min-height:100vh;font:16px/1.5 system-ui;overflow-wrap:anywhere;color-scheme:dark}main{max-width:670px;margin:auto;padding:24px 18px 50px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}strong{font-size:29px;letter-spacing:-1px}b,h1{color:#ffdc9b}small,footer,p{color:#bdd1d2}small,footer{font-size:14px}h1{font-size:clamp(26px,6vw,36px);line-height:1.16;margin:32px 0 12px;letter-spacing:-1px}h2{font-size:21px;margin:12px 0}article,details{background:#101d20;border:1px solid #38585c;border-radius:20px;padding:18px;margin:12px 0}button,input{font:inherit;width:100%;border-radius:14px;padding:12px;min-height:48px;color:inherit;background:#091417;border:1px solid #5b8385;margin:6px 0 12px}button{background:#123338;border-color:#509e9e;color:#a6fbf3;cursor:pointer;font-weight:650}button:disabled{opacity:.55}button.on{color:#072224;background:#88eee3}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ffd585}summary{cursor:pointer;font-weight:650;min-height:32px}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}nav button{font-size:14px;padding:9px 2px}.row button{width:auto;font-size:14px;margin:4px 0}p{white-space:pre-wrap;margin:8px 0 14px}#msg{color:#ffdc9b}#msg:empty{margin:0}footer{margin-top:24px;border-top:1px solid #325054;padding-top:12px}em{font-style:normal;color:#98f1e7}label{display:block;margin-top:12px}[hidden]{display:none!important}
 
@@ -234,7 +234,12 @@ body.dawn #view .voice .vox38 button{background:#243553;color:white}
 #univers58 .suivi60 strong{color:var(--glow);font-size:15px;line-height:1.6}
 #univers58 .suivi60>p{border-left:2px solid var(--glow);padding-left:12px}
 #univers58 .suivi60 p{line-height:1.5;font-size:15px}
-</style><main hidden><header><strong>FOS<span>✦</span></strong><small>BUSINESS · 60</small><button id="switch20" aria-label="Changer de thème">Clair</button></header><div id="sky20"><h1>Mon espace<br><b>FOS Business</b></h1></div><p role="status" id="msg"></p>
+#view #univers58 details[open]>summary:after{content:'−'}
+#view #univers58 summary:after{flex:none}
+#view #univers58 .suivi60 strong,#view #univers58 strong.repere61{display:block;letter-spacing:normal;line-height:1.55;font-size:16px;overflow-wrap:anywhere}
+#view #univers58 .repere61{border-inline-start:3px solid currentColor;padding-inline-start:12px;margin:12px 0}
+#view #univers58 .etapes61 summary{line-height:1.5;min-height:44px;white-space:normal;overflow-wrap:anywhere}
+</style><main hidden><header><strong>FOS<span>✦</span></strong><small>BUSINESS · 61</small><button id="switch20" aria-label="Changer de thème">Clair</button></header><div id="sky20"><h1>Mon espace<br><b>FOS Business</b></h1></div><p role="status" id="msg"></p>
 <section id="login"><h1>Bienvenue <span>✦</span></h1><article id="quick" hidden><button class="on" id="unlock">Déverrouiller FOS</button><small>Ou utilise ton code e-mail ci-dessous.</small></article>
 <article><label for="email">Mon adresse professionnelle</label><input id="email" type="email" autocomplete="email" required placeholder="nom@exemple.fr">
 <button id="send" class="on">Recevoir un code par e-mail</button>
@@ -1223,6 +1228,25 @@ function univers58(parent,r,champ){
  function trace60(x){
   return x?.state==='A_QUALIFIER'&&x.proof==='DECLARE'&&x.ownerActionRequired===false?traces60.get(x.nextAction):undefined
  }
+ function vigilance61(x){
+  const debut=v=>typeof v==='string'?v.normalize('NFC').split(/(?:^|\n)Historique conservé(?:\r?\n|$)/u)[0].trim():''
+  const suite=debut(x?.nextAction)
+  const actuel=suite.match(/^FOS · \d{2}\/\d{2} \d{2}:\d{2} Paris · (.+)$/u)?.[1]||''
+  const pause=/^Maintenir la suspension(?:\s|[.])/u.test(debut(x?.review?.step))||/(?:^| · )Liaison volontairement désactivée(?:[.]|$)/u.test(suite)
+  const invalide=actuel==='Contrôle · preuve insuffisante. Isoler l’écart, aucun rejeu.'
+  const manque=/^\d+\/\d+ lues\. Sans preuve · \S/u.test(actuel)
+  const avis=[]
+  if(pause)avis.push('Suspension à préserver. Ne relance rien.')
+  if(invalide||manque){
+   if(x.proof==='PROUVE')avis.push('Fiche marquée « prouvée ». Vérifie la portée de cette mention.')
+   avis.push(invalide?'Contrôle insuffisant. Écarte ce reçu de la décision, sans rejouer l’action.':'Source manquante. Vérifie ce point avant de conclure.')
+  }
+  return avis.join(' ')
+ }
+ function montrer61(parent,x){
+  const texte=vigilance61(x)
+  if(texte)node(parent,'strong',texte).className='repere61'
+ }
  function controles60(){
   suivi.replaceChildren()
   if(!frais)return
@@ -1236,18 +1260,21 @@ function univers58(parent,r,champ){
    const trace=trace60(x)
    const date=typeof x.review?.due==='string'?Date.parse(x.review.due):NaN
    const echeance=Number.isFinite(date)?date:Infinity
-   const rang=x.ownerActionRequired===true?0:trace?.[0]==='Échec'?1:x.review?2:trace?.[0]==='Résultat'?3:trace?4:5
+   const rang=x.ownerActionRequired===true?0:trace?.[0]==='Échec'?1:(x.review||vigilance61(x))?2:trace?.[0]==='Résultat'?3:trace?4:5
    return {x,trace,echeance,rang}
   }).filter(y=>y.rang<5).sort((a,b)=>a.rang-b.rang||a.echeance-b.echeance)
   const revues=points.filter(y=>y.x.review)
   const ecart=!Number.isSafeInteger(p.due)||!Number.isSafeInteger(p.seen)||p.due>p.seen||p.due!==revues.length||revues.some(y=>y.echeance===Infinity||y.echeance>Date.parse(r.retrievedAt))
+  const sensibles=points.filter(y=>vigilance61(y.x))
+  if(sensibles.length)node(suivi,'p','À relire · '+sensibles.length+' sur '+lignes.length+' fiches chargées. Repérage par formulations connues. D’autres cas peuvent échapper au contrôle.')
   const liste=detail(suivi,'Vérifications sur les fiches · '+points.length)
-  node(liste,'small','Décisions, échecs repérés, revues par échéance, résultats puis réponses. Chaque fiche apparaît une fois. Lecture locale, sans relance.')
+  node(liste,'small','Décisions, échecs repérés, revues par échéance et points à relire, résultats puis réponses. Chaque fiche apparaît une fois. Lecture locale, sans relance.')
   if(ecart)node(suivi,'p','Revues à rapprocher · '+revues.length+' visibles. Vérifie les dates et le total avant de conclure.')
   if(!points.length)node(liste,'p','Aucun de ces repères sur les fiches chargées. Des obligations peuvent rester ouvertes.')
   for(const {x,trace,echeance} of points){
-   const titres=[x.ownerActionRequired===true?'Décision':'',trace?.[0],x.review?'Revue':''].filter(Boolean)
+   const titres=[x.ownerActionRequired===true?'Décision':'',trace?.[0],x.review?'Revue':'',vigilance61(x)?'À relire':''].filter(Boolean)
    const fiche=detail(liste,titres.join(' · ')+' — '+(x.title||'Titre absent'))
+   montrer61(fiche,x)
    if(x.review)node(fiche,'small',echeance===Infinity?'Échéance à préciser':'Échéance · '+stamp(x.review.due)+' (Paris)')
    if(x.review?.step)node(fiche,'p',x.review.step)
    if(x.nextAction&&x.nextAction!==x.review?.step)node(fiche,'p',x.nextAction)
@@ -1274,6 +1301,18 @@ function univers58(parent,r,champ){
   const a=ordre59(),p=r.pilot
   if(actif===12||actif===2){
    ligne(a.diagnostic)
+   const chemin=detail(signal,'Où manque la preuve de vente ?')
+   chemin.className='etapes61'
+   node(chemin,'small','Ouvre le dernier fait vérifié pour voir la suite à contrôler. Garde la même offre, le même canal et la même période.')
+   for(const [fait,suite] of [
+    ['Visibilité','Relie la présentation de l’offre à un clic de sortie. Écarte les essais internes.'],
+    ['Clic de sortie','Cherche l’arrivée correspondante sur la page du bon produit. Distingue les doublons et les visites sans origine connue.'],
+    ['Arrivée','Cherche un début de commande attribuable. Une visite seule ne révèle pas une intention d’achat.'],
+    ['Début de commande','Rapproche article, prix, règlement confirmé et droit d’accès. Une commande en attente reste incertaine.'],
+    ['Règlement','Relie le droit à la version et à l’empreinte du lot livré. Les seuls noms de fichiers ne suffisent pas.'],
+    ['Remise','Vérifie la réception et la réouverture de la bonne édition. Un lien envoyé ne prouve aucune des deux.'],
+    ['Réouverture','Compare retours, remboursements et coûts au montant encaissé. Distingue nouvel achat et nouvel accès au même lot.']
+   ])node(detail(chemin,fait),'p',suite)
    if(!a.mesurer){ligne('Une donnée absente ne signifie jamais zéro visite.');return}
    const suite=[...a.sources,...a.manques.filter(c=>!a.sources.includes(c))]
    for(const c of suite){
@@ -1291,6 +1330,7 @@ function univers58(parent,r,champ){
    ligne('Niveaux inscrits sur les fiches chargées')
    for(const [k,l] of [['DECLARE','Déclarées'],['DOCUMENTE','Documentées'],['TESTE','Testées'],['PROUVE','Prouvées']])ligne(l+' · '+a.niveau(k))
    if(a.reliquat)ligne('Autres ou inconnues · '+a.reliquat)
+   if(a.lignes.some(x=>x.proof==='PROUVE'&&vigilance61(x)))ligne('Une mention « prouvée » au moins demande une relecture. Consulte les vérifications par fiche.')
    ligne('Usage effectif à vérifier séparément.')
   }else if(actif===16||actif===7){
    ligne('Bénéfice réel indéterminé dans cette lecture. Toute simulation de marge reste une hypothèse.')
@@ -1334,6 +1374,7 @@ function univers58(parent,r,champ){
   node(liens,'small',proches.length?'Titres proches par mots-clés · '+Math.min(3,proches.length)+' sur '+proches.length+'. À confirmer.':'Aucun titre rapproché par mots-clés. Une mission peut exister sous un autre nom.')
   for(const {x} of proches.slice(0,3)){
    const d=detail(liens,x.title)
+   montrer61(d,x)
    node(d,'p',x.review?.step||x.nextAction||'Suite à vérifier.')
    const controle=trace60(x)
    if(controle)node(d,'strong',controle[1])
