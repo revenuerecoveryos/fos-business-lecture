@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; img-src 'self' data:; script-src 'sha256-YfkNPBMYhbTIFDGWjaJGo/I0NCXVSf1RkpInIHBX/PI='; style-src 'sha256-LQShBjxiDJ+6RCYPIA5syzd8j3zVKAI8vbFKznBsdP4='; connect-src https://zqdtyixpezjofhuiaeaq.supabase.co; form-action 'none'; base-uri 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070e10"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" sizes="32x32" href="/fos32.png"><link rel="apple-touch-icon" href="/fos192.png"><title>FOS Business · Pilotage</title>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; img-src 'self' data:; script-src 'sha256-yinAxyKvwQDBuhJBe+CY40oaxv43UYFp9N0MNh3P9+s='; style-src 'sha256-fq/R8WWk8bSVFqwHAKFiVNjVYV+jzqO4zI6lO/fQCQY='; connect-src https://zqdtyixpezjofhuiaeaq.supabase.co; form-action 'none'; base-uri 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070e10"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" sizes="32x32" href="/fos32.png"><link rel="apple-touch-icon" href="/fos192.png"><title>FOS Business · Pilotage</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#f5fbfb;background:radial-gradient(ellipse at top left,#103436,transparent 55%),#070e10;min-height:100vh;font:16px/1.5 system-ui;overflow-wrap:anywhere;color-scheme:dark}main{max-width:670px;margin:auto;padding:24px 18px 50px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}strong{font-size:29px;letter-spacing:-1px}b,h1{color:#ffdc9b}small,footer,p{color:#bdd1d2}small,footer{font-size:14px}h1{font-size:clamp(26px,6vw,36px);line-height:1.16;margin:32px 0 12px;letter-spacing:-1px}h2{font-size:21px;margin:12px 0}article,details{background:#101d20;border:1px solid #38585c;border-radius:20px;padding:18px;margin:12px 0}button,input{font:inherit;width:100%;border-radius:14px;padding:12px;min-height:48px;color:inherit;background:#091417;border:1px solid #5b8385;margin:6px 0 12px}button{background:#123338;border-color:#509e9e;color:#a6fbf3;cursor:pointer;font-weight:650}button:disabled{opacity:.55}button.on{color:#072224;background:#88eee3}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ffd585}summary{cursor:pointer;font-weight:650;min-height:32px}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}nav button{font-size:14px;padding:9px 2px}.row button{width:auto;font-size:14px;margin:4px 0}p{white-space:pre-wrap;margin:8px 0 14px}#msg{color:#ffdc9b}#msg:empty{margin:0}footer{margin-top:24px;border-top:1px solid #325054;padding-top:12px}em{font-style:normal;color:#98f1e7}label{display:block;margin-top:12px}[hidden]{display:none!important}
 
@@ -1259,7 +1259,71 @@ body main #home>.row button#refresh:before{width:17px;height:17px}
 }
 @media(forced-colors:active){body main #home>.row button#refresh{color:ButtonText}}
 
-</style><main hidden><header><strong>FOS<span>✦</span></strong><small>BUSINESS · 75</small><button id="switch20" aria-label="Changer de thème">Clair</button></header><div id="sky20"><h1>Mon espace<br><b>FOS Business</b></h1></div><p role="status" id="msg"></p>
+/* Liserés et fonds opaques. Le dessin du 10 octobre reste le seul décor. */
+body:has(main #home){
+ --fond76:linear-gradient(146deg,#14191a 0%,#0b0f10 64%,#080909);
+ --metal76:linear-gradient(128deg,#716653 0%,#fff0cc 12%,#766d5e 28%,#4c5455 52%,#363838 64%,#c9ac83 90%,#665441);
+ --champ76:linear-gradient(112deg,#ddac71,#ffebbf 48%,#edbb8f 87%,#d99d79);
+ --ombre76:0 10px 24px #0004,inset 0 1px 0 #f4f4ff12,inset 0 0 0 1px #ffffff08;
+ --encre76:#f2d6a5;--note76:#c9d1cf;--nuit76:#07090a;--bord76:#394746
+}
+body.dawn:has(main #home){
+ --fond76:linear-gradient(153deg,#fff,#fffcf7 65%,#fbf7f1);
+ --metal76:linear-gradient(139deg,#927452,#dbc6a9 24%,#b5b9b8 72%,#ae8960);
+ --ombre76:0 7px 21px #40290d0b,inset 0 1px 0 white;
+ --encre76:#734110;--note76:#425455;--nuit76:#fff;--bord76:#768a89
+}
+@media not (forced-colors:active){
+ body:not(.dawn):has(main #home){background:radial-gradient(ellipse 75% 290px at 85% -155px,#33271c6e,transparent),#050708}
+ body:is(.dawn,:not(.dawn)) main:has(#home) #login article,
+ body:is(.dawn,:not(.dawn)) main #home #view #panneau69,
+ body:is(.dawn,:not(.dawn)) main #home #view article.voice{
+  border:1.5px solid transparent;border-radius:23px;background:var(--fond76) padding-box,var(--metal76) border-box;box-shadow:var(--ombre76)
+ }
+ body main #login label[for]{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.17px}
+ body main #login label[for]:before{display:block;color:var(--encre76);font:560 13px/1.3 system-ui;letter-spacing:1px;font-variant-numeric:tabular-nums;padding-right:10px;border-right:1px solid var(--bord76)}
+ body main #login label[for=email]:before{content:'01'}
+ body main #login label[for=code]:before{content:'02'}
+ body:is(.dawn,:not(.dawn)) main #login article input:is(#email,#code){background:var(--nuit76);border:1px solid var(--bord76);border-radius:13px;font-size:17px}
+ body:is(.dawn,:not(.dawn)) main #login article input:is(#email,#code):focus{outline:2px solid var(--mint71);outline-offset:1px}
+ body:is(.dawn,:not(.dawn)) main #login article input#code:not(:placeholder-shown){letter-spacing:.18em;font-variant-numeric:tabular-nums}
+ body main #login article small{display:block;line-height:1.45;color:var(--note76)}
+ body:is(.dawn,:not(.dawn)) main #login article button:is(#enter,#unlock):enabled,
+ body:is(.dawn,:not(.dawn)) main #home #view article.voice button#submit04:enabled{color:#201506;background:var(--champ76);box-shadow:inset 0 1px 0 #fff8,0 5px 16px #89572319;border:1px solid #c49863}
+ body main #login article #send:enabled{border:1px solid var(--bord69)}
+ body main #login details,body main #installBox details{border-radius:14px}
+ body main #home #view #accueil69 .liens69 button{border-radius:14px;text-decoration:none;letter-spacing:-.15px}
+ body main #home #view #accueil69 .liens69 button[aria-expanded=true]{box-shadow:inset 0 -2px var(--mint71)}
+ body main #home #view #accueil69 .rubrique69{display:flex;align-items:center;gap:11px}
+ body main #home #view #accueil69 .rubrique69:after{content:'';height:1px;flex:1;background:linear-gradient(90deg,var(--bord76),transparent)}
+ body main #home #view #duo69 button.carte69:is(#argent69,#priorites69){
+   --accent76:#1fd4d71c;border:1.6px solid transparent;
+   background:radial-gradient(ellipse at 12% 0%,var(--accent76),transparent 44%) padding-box,var(--fond76) padding-box,var(--metal76) border-box;
+   box-shadow:var(--ombre76)
+ }
+ body main #home #view #duo69 button.carte69#argent69{--accent76:#ec63901d;padding-top:16px}
+ body main #home #view #duo69 button.carte69 .legende69{margin-top:7px;line-height:1.44;color:var(--note76)}
+ body main #home #view #duo69 button.carte69:after{color:var(--encre76)}
+ body main #home #view #duo69 button.carte69 strong{letter-spacing:-.67px}
+ body main #home #view #panneau69 :is(#session76,#etatTexte76){display:block;font-size:14px;line-height:1.45;margin:6px 0;color:var(--mint71);font-variant-numeric:tabular-nums}
+ body main #home #view #panneau69 #etatTexte76{color:var(--encre76)}
+ body main #home #view #panneau69 #session76:before{display:inline-block;content:'';width:8px;height:8px;border:1.5px solid currentColor;border-radius:50%;margin-right:8px}
+ body main #home #view .voice #direct63 .reprise74{font-size:clamp(18px,4.7vw,22px);line-height:1.25}
+ body main #home #view article.voice #point70{border-color:var(--encre76)}
+ body main #home #view article.voice #point70 summary{line-height:1.4}
+}
+body main #home #view #panneau69 :is(#session76,#etatTexte76)[hidden]{display:none}
+body main #home #view #accueil69 button:focus-visible,body main #login button:focus-visible{outline:2px solid var(--mint71);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){
+ body main #home #view #panneau69:not([hidden]){animation:ouvrir76 .16s ease-out}
+ @keyframes ouvrir76{from{opacity:.82}to{opacity:1}}
+}
+@media not (forced-colors:active){
+ body:is(.dawn,:not(.dawn)) main:has(#home:not([hidden])) header:after{border:1.5px solid transparent;background:var(--fond76) padding-box,var(--metal76) border-box;box-shadow:var(--ombre76)}
+ body main #login article small[hidden]{display:none}
+}
+
+</style><main hidden><header><strong>FOS<span>✦</span></strong><small>BUSINESS · 76</small><button id="switch20" aria-label="Changer de thème">Clair</button></header><div id="sky20"><h1>Mon espace<br><b>FOS Business</b></h1></div><p role="status" id="msg"></p>
 <section id="login"><h1>Bienvenue <span>✦</span></h1><article id="quick" hidden><button class="on" id="unlock">Déverrouiller FOS</button><small>Ou utilise ton code e-mail ci-dessous.</small></article>
 <article><label for="email">Mon adresse professionnelle</label><input id="email" type="email" autocomplete="email" required placeholder="nom@exemple.fr">
 <button id="send" class="on">Recevoir un code par e-mail</button>
@@ -3395,6 +3459,9 @@ function accueil69(r,mine){
     bouton69(panneau,'Actualiser dans FOS','actualiser74',actualiser67)
     node(panneau,'strong').id='choixReprise74'
     choixReprise74()
+    node(panneau,'small').id='session76'
+    node(panneau,'small').id='etatTexte76'
+    session76()
     node(panneau,'p','Sur Android, tirer vers le bas peut effacer le brouillon et sa copie temporaire. La reprise concerne uniquement ton accès.')
     bouton69(panneau,'Régler mon accès','reprise69',()=>{$('device20').open=true;aller('device20')})
     bouton69(panneau,'Protéger mon texte','proteger69',()=>{const d=$('versions54')?.querySelector?.('details');if(d)d.open=true;aller('versions54')})
@@ -3595,7 +3662,7 @@ function diagnostic70(){
   while(d.children.length>1)d.lastElementChild.remove()
   const standard=window.matchMedia?.('(display-mode: standalone)')?.matches
   const attendu=window.location?.origin==='https://fos-business-lecture.onrender.com'
-  node(d,'p','FOS Business · 75')
+  node(d,'p','FOS Business · 76')
   node(d,'p',attendu?'Adresse du site de lecture reconnue.':'Adresse du site de lecture non confirmée.')
   node(d,'p',standard?'Affichage autonome.':'Affichage autonome non confirmé.')
   node(d,'p',$('keep20').checked?'Reprise demandée dans cet onglet.':'Reprise après rechargement désactivée.')
@@ -3848,6 +3915,50 @@ function aide75(texte){
 }
 const guide75='Termine ta dictée ou ton document. Touche « Actualiser » en haut, sous les deux flèches, ou « Aide » puis « Actualiser dans FOS ». Tirer vers le bas peut recharger la page et effacer ton brouillon.'
 
+// Ce témoin reprend l'horloge existante et le travail en mémoire. Aucun texte n'est recopié.
+function delai76(fin,instant){
+ const t=fin-instant
+ if(!Number.isFinite(t)||t<=0||t>1800000)return ''
+ const minutes=Math.ceil(t/60000)
+ return t<60000?'Moins d’une minute avant verrouillage':'Verrouillage dans '+minutes+' min au plus'
+}
+function session76(){
+ const ligne=$('session76')
+ if(!ligne)return
+ const t=access&&!document.hidden?delai76(until20,Date.now()):''
+ if(ligne.textContent!==t)ligne.textContent=t
+ ligne.hidden=!t
+ const texte=$('etatTexte76')
+ if(!texte)return
+ const q=$('question04')
+ let a=''
+ if(t){
+  if(q?.dictating38?.())a='Dictée en cours. Termine-la avant de quitter.'
+  else if(q?.overflow47?.())a='Une phrase reste à récupérer avant de quitter.'
+  else if($('doc38')?.dirty38?.())a='Ton document est ouvert. Télécharge les pages à garder.'
+  else if(copie54&&q?.value===copie54)a='Ton texte et sa copie sont identiques, en mémoire seulement.'
+  else if(copie54)a='Une copie temporaire existe. Vérifie la version à garder.'
+  else if(q?.value||draft)a='Ton brouillon est en mémoire, sans copie temporaire.'
+ }
+ if(texte.textContent!==a)texte.textContent=a
+ texte.hidden=!a
+}
+function conseil76(texte){
+ const t=match62(texte).replace(/[^a-z0-9]+/g,' ').trim().replace(/^(?:(?:astra|bonjour|dis moi|stp|s il te plait) )+/,'').replace(/ (?:s il te plait|stp)$/,'')
+ if(!t||t.length>120)return null
+ if(/^(?:combien de temps (?:il me reste|me reste t il|reste t il|j ai|il reste)(?: avant (?:le )?(?:verrouillage|la deconnexion))?|quand (?:ca se verrouille|fos se verrouille|ma session expire)|ma session dure combien de temps|duree de ma session|temps restant avant verrouillage)$/.test(t))
+  return ['Durée de ma session','Ouvre « Aide » sous Bonjour pour voir le temps restant. Le compteur se met à jour sur place.','FOS se verrouille aussi au retour après une minute en arrière-plan. Garde une copie durable avant de quitter.']
+ if(/^(?:(?:comment|ou|je veux|je voudrais|comment je peux|comment faire pour) )?(?:(?:activer|trouver|utiliser|regler) (?:le|mon) micro|(?:utiliser|activer|lancer) la dictee|dicter(?: un message| en francais| ma question| mon texte)?|te parler|parler a (?:fos|astra)|(?:la dictee|le micro) (?:ne )?(?:marche|fonctionne) (?:pas|plus))(?: dans fos| sur android)?$/.test(t))
+  return ['Dicter dans FOS','Dans « Conversation FOS », touche « Dicter ». FOS vérifie si ton appareil reconnaît le français hors ligne.','Si « Activer le micro » apparaît, touche-le pour dicter une minute au maximum. Sinon, écris au clavier. Relis le texte avant de poser ta question.']
+ if(/^(?:comment |ou |je veux |je voudrais |comment je peux )?(?:enregistrer|garder|proteger|sauvegarder|recuperer|retrouver) (?:mon|le) (?:brouillon|texte|message)(?: dans fos| avant de quitter| apres (?:la )?fermeture)?$/.test(t))
+  return ['Garder mon texte','Ouvre « Aide » puis « Protéger mon texte ». « Garder cette version » crée une copie temporaire dans cet onglet.','Le verrouillage, la fermeture et le rechargement effacent les deux versions. Pour garder le texte plus longtemps, copie-le dans un document privé avant de quitter.']
+ if(/^(?:(?:comment|ou|je veux|je voudrais|comment je peux) )?(?:creer|faire|preparer|remplir|telecharger|garder) (?:un|mon|le) (?:pdf|document pdf|formulaire|formulaire pdf)(?: dans fos| sur android)?$/.test(t))
+  return ['Préparer un PDF','Ouvre « Aide », puis « Fichiers et PDF » et « Créer un PDF ou remplir une capture ».','Place le texte toi-même sur la capture. Télécharge les pages à garder avant de quitter. Déposer un fichier ne le fait pas lire à la conversation.']
+ if(/^(?:mes notifications|ou sont mes (?:notifications|alertes|reponses)|(?:est ce que )?(?:tu peux me prevenir|tu me previens|tu m envoies une notification|je vais recevoir une notification)(?: quand (?:c est pret|tu as fini))?|(?:comment |je veux )?(?:activer|recevoir|voir) (?:les|des|mes) (?:notifications|alertes)(?: (?:sur android|de fos|dans fos))?)$/.test(t))
+  return ['Retrouver une réponse','Sur l’accueil, touche « Actualiser », puis « Mes réponses ». Pour les questions en cours, ouvre « Mes recherches ».','Le suivi peut réexaminer une question toutes les 15 minutes. Il ne garantit aucune notification sur ton téléphone.']
+ return null
+}
+
 function point74(texte,r){
  if(parler70(texte))return null
  const v=match62(texte).replace(/[^a-z0-9]+/g,' ').trim().replace(/^(?:dis moi |astra |alors |bon )+/,'').replace(/ (?:s il te plait|stp)$/,'')
@@ -3866,7 +3977,7 @@ function point74(texte,r){
 }
 
 function lecture70(destination,valeur,info,r){
- const local74=aide75(valeur)||point74(valeur,r)
+ const local74=aide75(valeur)||point74(valeur,r)||conseil76(valeur)
  const precis71=local74||comprendre71(valeur,r)||demande72(valeur,r)||(demande73(valeur)&&comprendre71('Pourquoi ces retards ?',r))
  const genre=precis71?'lecture':parler70(valeur)
  if(!genre||!fresh35(r))return false
@@ -4583,7 +4694,7 @@ window.addEventListener?.('resize',recadrer66)
 window.visualViewport?.addEventListener?.('resize',recadrer66)
 
 installer67()
-window.setInterval?.(()=>{expire67();quota20();$('brief35')?.check35?.();if(access&&Date.now()>=until20)clearAll('Session verrouillée.')},1000)
+window.setInterval?.(()=>{expire67();quota20();$('brief35')?.check35?.();if(access&&Date.now()>=until20)clearAll('Session verrouillée.');session76()},1000)
 
 document.querySelector('main').hidden=false;recover20();
 </script></html>
