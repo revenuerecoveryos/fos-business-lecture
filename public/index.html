@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; img-src 'self' data:; script-src 'sha256-YqkgHSWQHn2eUJnRRfiNUEuImBu+gkyLb/8uXUh1F54='; style-src 'sha256-qZoqdlOpvfsHV8pMX4+FMvPNGzmpQFQ/J0KnqndaHkY='; connect-src https://zqdtyixpezjofhuiaeaq.supabase.co; form-action 'none'; base-uri 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070e10"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" sizes="32x32" href="/fos32.png"><link rel="apple-touch-icon" href="/fos192.png"><title>FOS Business · Pilotage</title>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; img-src 'self' data:; script-src 'sha256-YfkNPBMYhbTIFDGWjaJGo/I0NCXVSf1RkpInIHBX/PI='; style-src 'sha256-LQShBjxiDJ+6RCYPIA5syzd8j3zVKAI8vbFKznBsdP4='; connect-src https://zqdtyixpezjofhuiaeaq.supabase.co; form-action 'none'; base-uri 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070e10"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" sizes="32x32" href="/fos32.png"><link rel="apple-touch-icon" href="/fos192.png"><title>FOS Business · Pilotage</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#f5fbfb;background:radial-gradient(ellipse at top left,#103436,transparent 55%),#070e10;min-height:100vh;font:16px/1.5 system-ui;overflow-wrap:anywhere;color-scheme:dark}main{max-width:670px;margin:auto;padding:24px 18px 50px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}strong{font-size:29px;letter-spacing:-1px}b,h1{color:#ffdc9b}small,footer,p{color:#bdd1d2}small,footer{font-size:14px}h1{font-size:clamp(26px,6vw,36px);line-height:1.16;margin:32px 0 12px;letter-spacing:-1px}h2{font-size:21px;margin:12px 0}article,details{background:#101d20;border:1px solid #38585c;border-radius:20px;padding:18px;margin:12px 0}button,input{font:inherit;width:100%;border-radius:14px;padding:12px;min-height:48px;color:inherit;background:#091417;border:1px solid #5b8385;margin:6px 0 12px}button{background:#123338;border-color:#509e9e;color:#a6fbf3;cursor:pointer;font-weight:650}button:disabled{opacity:.55}button.on{color:#072224;background:#88eee3}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ffd585}summary{cursor:pointer;font-weight:650;min-height:32px}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}nav button{font-size:14px;padding:9px 2px}.row button{width:auto;font-size:14px;margin:4px 0}p{white-space:pre-wrap;margin:8px 0 14px}#msg{color:#ffdc9b}#msg:empty{margin:0}footer{margin-top:24px;border-top:1px solid #325054;padding-top:12px}em{font-style:normal;color:#98f1e7}label{display:block;margin-top:12px}[hidden]{display:none!important}
 
@@ -1239,7 +1239,27 @@ body main #home #view #direct63:has(.reprise74)>small:first-child{color:var(--or
 body main #home #view #direct63:has(.reprise74)>small:last-child{display:block;margin-top:12px;padding-top:10px;border-top:1px solid var(--edge)}
 body main #home #view #direct63:has(.reprise74) .etape74{color:var(--mint71);font-size:16px;line-height:1.4;margin-top:9px}
 
-</style><main hidden><header><strong>FOS<span>✦</span></strong><small>BUSINESS · 74</small><button id="switch20" aria-label="Changer de thème">Clair</button></header><div id="sky20"><h1>Mon espace<br><b>FOS Business</b></h1></div><p role="status" id="msg"></p>
+/* Le vrai libellé reste visible, y compris si le pictogramme est indisponible. */
+body:has(main #home){--f69:78px}
+body main #home>.row button#refresh{
+ flex-direction:column;gap:2px;color:#d9fffa;line-height:1;
+ font:550 13px/1 system-ui,sans-serif;letter-spacing:-.25px
+}
+body main #home>.row button#refresh:after{display:none}
+body main #home>.row button#refresh:before{width:17px;height:17px}
+@media(max-width:365px){body:has(main #home){--f69:72px}}
+@media(max-width:339px){
+ body:has(main #home){--f69:68px}
+ body main #home>.row button#refresh{font-size:12px}
+}
+@media(max-width:309px){
+ body main #home>.row button#refresh{width:68px}
+ body:is(.dawn,:not(.dawn)) main:has(#home:not([hidden])) header strong{font-size:21px}
+ body:is(.dawn,:not(.dawn)) main:has(#home:not([hidden])) header strong span{font-size:16px}
+}
+@media(forced-colors:active){body main #home>.row button#refresh{color:ButtonText}}
+
+</style><main hidden><header><strong>FOS<span>✦</span></strong><small>BUSINESS · 75</small><button id="switch20" aria-label="Changer de thème">Clair</button></header><div id="sky20"><h1>Mon espace<br><b>FOS Business</b></h1></div><p role="status" id="msg"></p>
 <section id="login"><h1>Bienvenue <span>✦</span></h1><article id="quick" hidden><button class="on" id="unlock">Déverrouiller FOS</button><small>Ou utilise ton code e-mail ci-dessous.</small></article>
 <article><label for="email">Mon adresse professionnelle</label><input id="email" type="email" autocomplete="email" required placeholder="nom@exemple.fr">
 <button id="send" class="on">Recevoir un code par e-mail</button>
@@ -3137,7 +3157,7 @@ function questions63(r){
  }
  const consulter=k=>{
   if(!fresh35(r))return ['Bilan à actualiser','Actualise avant de décider.']
-  if(k==='mobile')return ['Actualiser sans sortir','Termine ta dictée ou ton document, puis touche les deux flèches en haut. Tirer vers le bas peut recharger la page et effacer ton brouillon. Dans « Secours », vérifie la reprise de l’accès ou ouvre « Protéger mon texte ».']
+  if(k==='mobile')return ['Actualiser sans sortir',guide75]
   if(k==='documents')return ['Tes fichiers','Ouvre « Fichiers et PDF ». Tu peux préparer un PDF ici. Pour garder tes pages, télécharge ton document avant de quitter. Un fichier déposé doit encore être examiné.']
   if(k==='acces')return ['Accès après achat',acces66()]
   if(k==='revues')return ['Qui s’en charge ?',personnes()]
@@ -3335,7 +3355,7 @@ function accueil69(r,mine){
  const membres=[]
  const raccourcis=new Map()
  const raccourci=(id,texte)=>bouton69(racc,texte,id+'69',()=>ouvrir(id))
- const boutons={aide:raccourci('aide','Secours'),recherches:raccourci('recherches','Mes recherches'),reponses:raccourci('reponses','Mes réponses'),priorites:prio,argent}
+ const boutons={aide:raccourci('aide','Aide'),recherches:raccourci('recherches','Mes recherches'),reponses:raccourci('reponses','Mes réponses'),priorites:prio,argent}
  for(const [k,b] of Object.entries(boutons)){
   b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls',b===prio||b===argent?choix.id:panneau.id)
  }
@@ -3368,15 +3388,15 @@ function accueil69(r,mine){
   }
   panneau.hidden=false
   const head=node(panneau,'div');head.className='entete69'
-  node(head,'h3',actif.textContent)
+  node(head,'h3',k==='aide'?'Aide et accès':actif.textContent)
   bouton69(head,'Fermer','fermer69',()=>{const retour=actif;fermer();retour?.focus?.()})
   if(k==='aide'){
-    node(panneau,'p','Termine ta dictée ou ton document. Utilise ce bouton ou les deux flèches en haut.').className='guide74'
+    node(panneau,'p','Termine ta dictée ou ton document. Pour garder ton brouillon, touche le bouton ci-dessous ou « Actualiser » en haut.').className='guide74'
     bouton69(panneau,'Actualiser dans FOS','actualiser74',actualiser67)
     node(panneau,'strong').id='choixReprise74'
     choixReprise74()
-    node(panneau,'p','Tirer vers le bas peut recharger la page. Même avec la reprise, tu risques de perdre le brouillon et sa copie temporaire.')
-    bouton69(panneau,'Régler la reprise','reprise69',()=>{$('device20').open=true;aller('device20')})
+    node(panneau,'p','Sur Android, tirer vers le bas peut effacer le brouillon et sa copie temporaire. La reprise concerne uniquement ton accès.')
+    bouton69(panneau,'Régler mon accès','reprise69',()=>{$('device20').open=true;aller('device20')})
     bouton69(panneau,'Protéger mon texte','proteger69',()=>{const d=$('versions54')?.querySelector?.('details');if(d)d.open=true;aller('versions54')})
     bouton69(panneau,'Fichiers et PDF','documents69',()=>{const z=$('doc38')?.closest?.('details.choix38');if(z){z.open=true;z.scrollIntoView?.({block:'start'})}})
   }else if(k==='recherches'){
@@ -3575,7 +3595,7 @@ function diagnostic70(){
   while(d.children.length>1)d.lastElementChild.remove()
   const standard=window.matchMedia?.('(display-mode: standalone)')?.matches
   const attendu=window.location?.origin==='https://fos-business-lecture.onrender.com'
-  node(d,'p','FOS Business · 74')
+  node(d,'p','FOS Business · 75')
   node(d,'p',attendu?'Adresse du site de lecture reconnue.':'Adresse du site de lecture non confirmée.')
   node(d,'p',standard?'Affichage autonome.':'Affichage autonome non confirmé.')
   node(d,'p',$('keep20').checked?'Reprise demandée dans cet onglet.':'Reprise après rechargement désactivée.')
@@ -3806,6 +3826,28 @@ function fiches72(dst,valeur,r){
 }
 
 // Ne consulte que le bilan déjà chargé. Aucun lancement, aucun transfert du brouillon.
+// Guide local. Aucun accès à une messagerie, aucune lecture de compte.
+function aide75(texte){
+ const t=match62(texte).replace(/[^a-z0-9]+/g,' ').trim().replace(/^(?:(?:bonjour|astra|dis moi|stp|s il te plait) )+/,'').replace(/ (?:s il te plait|stp)$/,'')
+ if(!t||t.length>180)return null
+ if(/\b(?:gmail|outlook)\b/.test(t)&&(/\b(?:connecte[ers]?|connectees?|connexion|brancher?|relie[ers]?|reliees?|lier?|associer?|ajouter?|acces|acceder|autoriser?|configurer?|synchroniser?|consulter?|lire|ouvrir)\b/.test(t)||/^(?:gmail|outlook)(?: et (?:gmail|outlook))?$/.test(t)))
+  return ['Gmail et Outlook','Ces deux messageries ne sont pas reliées à cet espace FOS. Je ne peux pas les connecter ici.','Ne partage aucun code ni mot de passe dans la conversation.']
+ if(/^(?:lis|lire|ouvre|affiche|montre moi|consulte|peux tu lire|peux tu consulter) (?:tous )?(?:mes|les) (?:e mails|mails|courriels|emails)(?: (?:sur |dans |de )?(?:gmail|outlook|google|pro|professionnels))?$/.test(t))
+  return ['Mes courriels','Je ne peux pas relever tes boîtes mail dans cette version de FOS.','Tu peux retrouver les documents déjà déposés dans « Mes documents ». Ne partage aucun code ni mot de passe.']
+ if(/^(?:(?:je suis|j ai ete|me voila) (?:encore |toujours )?deconnectee?|(?:fos|ca) me deconnecte|je n arrive (?:pas|plus) a me (?:re)?connecter|comment (?:je peux |faire pour )?me (?:re)?connecter)(?: de fos| a fos| sur android)?$/.test(t))
+  return ['Rouvrir FOS','Sur l’écran de connexion, choisis « Déverrouiller FOS » si le bouton apparaît. Sinon, utilise la connexion par e-mail uniquement sur cet écran.','Ne partage jamais ton code. Une fois dans FOS, ouvre « Aide » puis « Régler mon accès ».']
+ if(/\b(?:reactualise|reactualiser|actualise|actualiser|actualisation|recharge|rechargement|rafraichis|rafraichir|rafraichissement|tire vers le bas|glisse vers le bas)\b/.test(t)&&/\b(?:deconnecte|deconnectee|reconnecter|code|connexion|perds mon texte|perds mon brouillon)\b/.test(t)&&!/\b(?:banque|gmail|outlook|client|stripe|etsy)\b/.test(t))
+  return ['Actualiser sans quitter FOS',guide75,'Pour reprendre ton accès après un rechargement, ouvre « Aide » puis « Régler mon accès ». Cette option est réservée à ton appareil privé et ne sauvegarde pas le texte.']
+ if(/^(?:.*\b(?:secours|aide)\b.*)$/.test(t)&&!/\b(?:financiere|sociale|financement|impot|client|entreprise|aides|aide moi|tiers|dossier|budget|vente|chiffre|produit|sante|demande d aide)\b/.test(t)&&(/^(?:secours|aide)$/.test(t)||/\b(?:ou|quoi|sert|trouve|trouver|vois|bouton|ouvrir|comprendre|comprends)\b/.test(t)))
+  return ['Où est « Secours » ?','Sur l’accueil, « Secours » s’appelle maintenant « Aide ». C’est le premier bouton sous Bonjour, à gauche de « Mes recherches ».','Ouvre « Aide » pour actualiser FOS, régler ton accès ou protéger ton texte.']
+ if(/^(?:(?:comment|ou|je veux|je voudrais|comment je peux|comment faire pour) )?(?:(?:regler|proteger|garder|reprendre|retrouver|securiser|configurer) (?:mon|l) acces|(?:activer|regler) la reprise|rester connectee?|(?:eviter de|ne plus) me deconnecter)(?: sur android| a fos| sur mon telephone)?$/.test(t))
+  return ['Protéger mon accès','Sur l’accueil, ouvre « Aide » puis « Régler mon accès ». Sur ton téléphone privé uniquement, lis les conditions avant de cocher « Reprendre mon accès après rechargement ».','Même onglet, moins de 60 secondes, sans prolonger les 30 minutes. Le brouillon reste en mémoire seulement. Verrouille avant de partir.']
+ if(/^(?:(?:ou|comment|je veux|comment faire pour|comment je peux) )?(?:actualiser|rafraichir|recharger)(?: fos| la page)?(?: sans (?:perdre (?:mon|le) (?:texte|brouillon)|me deconnecter)| sur android)?$/.test(t))
+  return ['Pour garder ton texte',guide75]
+ return null
+}
+const guide75='Termine ta dictée ou ton document. Touche « Actualiser » en haut, sous les deux flèches, ou « Aide » puis « Actualiser dans FOS ». Tirer vers le bas peut recharger la page et effacer ton brouillon.'
+
 function point74(texte,r){
  if(parler70(texte))return null
  const v=match62(texte).replace(/[^a-z0-9]+/g,' ').trim().replace(/^(?:dis moi |astra |alors |bon )+/,'').replace(/ (?:s il te plait|stp)$/,'')
@@ -3824,7 +3866,7 @@ function point74(texte,r){
 }
 
 function lecture70(destination,valeur,info,r){
- const local74=point74(valeur,r)
+ const local74=aide75(valeur)||point74(valeur,r)
  const precis71=local74||comprendre71(valeur,r)||demande72(valeur,r)||(demande73(valeur)&&comprendre71('Pourquoi ces retards ?',r))
  const genre=precis71?'lecture':parler70(valeur)
  if(!genre||!fresh35(r))return false
@@ -3832,7 +3874,7 @@ function lecture70(destination,valeur,info,r){
  if(precis71)ligne=precis71
  if(genre==='point'){const p=synthese70(r);ligne=['Ton point',p[0]+' '+p[1]]}
  if(genre==='decision'){const [a,b]=synthese70(r);ligne=b?info.consulter('decision'):['Ton avis',a]}
- if(genre==='reprise')ligne=['Pour garder ton texte','Termine ta dictée ou ton document, puis touche les deux flèches en haut. Tirer vers le bas peut recharger la page et effacer ton brouillon. Dans « Secours », vérifie la reprise de l’accès ou ouvre « Protéger mon texte ».']
+ if(genre==='reprise')ligne=['Pour garder ton texte',guide75]
  if(genre==='retrouver')ligne=['Pour retrouver tes échanges','Sur l’accueil, ouvre « Mes réponses » ou « Mes recherches ». Les échanges plus anciens sont dans « Conversations ». Pour tes fichiers, ouvre « Mes documents ».']
  node(destination,'small','Astra · Lecture locale')
  const fait72=ligne[0]==='Pourquoi ces retards ?'&&fiches72(destination,valeur,r)
@@ -4089,7 +4131,7 @@ function aideGeste69(){
  $('access20').textContent='Régler la reprise et l’accès rapide'
  const guide=document.createElement('p'), etat=document.createElement('small')
  guide.className='geste69'
- guide.textContent='Touche les deux flèches pour actualiser FOS, même si cette case est décochée. Tirer vers le bas peut recharger la page et effacer ton brouillon.'
+ guide.textContent='Pour garder ton texte, touche « Actualiser » en haut, même si la case est décochée. Sur Android, évite de tirer la page vers le bas.'
  etat.id='etatReprise69'
  etat.setAttribute('role','status')
  label.before(guide)
